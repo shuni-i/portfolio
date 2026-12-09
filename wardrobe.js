@@ -222,6 +222,10 @@
   background:radial-gradient(ellipse at 50% 43%,#8988f3 0%,#6e6de0 53%,var(--wardrobe-violet) 76%)}
 .wardrobe-viewport{display:grid;place-items:center;overflow:hidden}
 .wardrobe-viewport .wardrobe-char{--s:.5}
+.wardrobe-save-overlay{position:fixed;inset:0;z-index:2147483647;box-sizing:border-box;width:100%;height:100%;
+  max-width:none;max-height:none;display:grid;place-items:center;overflow:hidden;margin:0;padding:0;border:0;
+  background:transparent;pointer-events:none}
+.wardrobe-save-overlay .wardrobe-char{transform-origin:center;filter:drop-shadow(0 12px 24px rgb(22 18 64 / .38))}
 .wardrobe-look-actions{display:grid;justify-items:center;padding-top:8px}
 .wardrobe-look-actions button{border:0;border-radius:12px;background:#ff4bec;color:#271146;padding:9px 19px;font-weight:700;box-shadow:0 4px #b226aa}
 .wardrobe .wardrobe-status{font-size:12px;line-height:1.4;color:white;min-height:1.4em;margin:7px 4px 2px;text-align:center}
@@ -275,6 +279,54 @@
 @media (prefers-reduced-motion:reduce){.wardrobe-fig .wardrobe-char{transition:none}}
 `;
     document.head.append(style);
+  }
+
+  function celebrateSavedLook(stage) {
+    document.querySelector(".wardrobe-save-overlay")?.remove();
+
+    const start = stage.getBoundingClientRect();
+    const overlay = document.createElement("div");
+    overlay.className = "wardrobe-save-overlay";
+    overlay.setAttribute("aria-hidden", "true");
+
+    const character = stage.cloneNode(true);
+    character.removeAttribute("role");
+    character.removeAttribute("aria-label");
+    const scale = Math.min(window.innerWidth / 660, window.innerHeight / 840, 1.12);
+    character.style.setProperty("--s", scale);
+    overlay.append(character);
+
+    if (typeof overlay.showPopover === "function") overlay.popover = "manual";
+    document.body.append(overlay);
+    overlay.showPopover?.();
+
+    const end = character.getBoundingClientRect();
+    const dx = start.left + (start.width - end.width) / 2 - end.left;
+    const dy = start.top + (start.height - end.height) / 2 - end.top;
+    const zoom = start.width / end.width;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const duration = reducedMotion ? 950 : 2200;
+    const timings = { duration, fill: "both" };
+
+    overlay.animate([
+      { backgroundColor: "transparent", offset: 0 },
+      { backgroundColor: "rgb(25 18 58 / .50)", offset: .22 },
+      { backgroundColor: "rgb(25 18 58 / .50)", offset: .78 },
+      { backgroundColor: "transparent", offset: 1 }
+    ], timings);
+
+    const movement = [
+      { transform: `translate(${dx}px, ${dy}px) scale(${zoom})`, opacity: .2, offset: 0, easing: "ease-out" },
+      { transform: "translateY(-12px) rotate(-4deg) scale(1.04)", opacity: 1, offset: .25, easing: "ease-in-out" },
+      { transform: "translateY(2px) rotate(3deg)", opacity: 1, offset: .47, easing: "ease-in-out" },
+      { transform: "translateY(-9px) rotate(-2deg)", opacity: 1, offset: .65, easing: "ease-in-out" },
+      { transform: "translateY(0) rotate(0)", opacity: 1, offset: .81, easing: "ease-in" },
+      { transform: "translateY(12px) scale(.96)", opacity: 0, offset: 1 }
+    ];
+    const fade = [{ opacity: 0 }, { opacity: 1, offset: .18 }, { opacity: 1, offset: .78 }, { opacity: 0 }];
+    const animation = character.animate(reducedMotion ? fade : movement, timings);
+    const removeOverlay = () => overlay.remove();
+    animation.finished.then(removeOverlay, removeOverlay);
   }
 
   function initWardrobe(root) {
@@ -455,7 +507,9 @@
           status.textContent = "Образ сохранён в этом браузере";
         } catch {
           status.textContent = "Браузер не разрешил сохранить образ";
+          return;
         }
+        celebrateSavedLook(stage);
         return;
       }
       status.textContent = "";
