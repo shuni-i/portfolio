@@ -8,7 +8,7 @@
     { name: "Каштановый", swatch: "#3A1A14" },
     { name: "Светлый", swatch: "#E1B943" }
   ];
-  const CATEGORIES = { base: "Сеты", top: "Верх одежды", bottom: "Штаны", hat: "Шапки", wep: "Оружие" };
+  const CATEGORIES = { base: "Сеты", top: "Костюм", bottom: "Штаны", hat: "Шапки", wep: "Оружие" };
   const CLOTHING = {
     boy: {
       top: {
@@ -198,7 +198,7 @@
 .wardrobe button{font:inherit;cursor:pointer}
 .wardrobe button:disabled,.wardrobe fieldset:disabled button{cursor:default}
 .wardrobe [hidden]{display:none}
-.wardrobe-parade{padding:20px;border-radius:18px;background:#2d2b60;color:#fff}
+.wardrobe-parade{margin-top:20px;padding:20px;border-radius:18px;background:#2d2b60;color:#fff}
 .wardrobe-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .wardrobe .wardrobe-stat,.wardrobe .wardrobe-hint{margin:0;color:#dedcf8;font-size:13px}
 .wardrobe-sw,.wardrobe-modes{display:flex;width:max-content;max-width:100%;padding:4px;gap:4px;border-radius:12px;background:var(--wardrobe-ink)}
@@ -212,22 +212,22 @@
 .wardrobe-fig:hover .wardrobe-char{transform:translateY(-4px)}
 .wardrobe-char{--s:.28;position:relative;display:block;width:calc(600px * var(--s));height:calc(740px * var(--s));overflow:hidden}
 .wardrobe-char img{position:absolute;left:calc(-200px * var(--s));top:calc(-40px * var(--s));width:calc(1000px * var(--s));height:auto;max-width:none}
-.wardrobe-fig .wardrobe-char{transition:transform .2s ease}
-.wardrobe-fit{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
-  grid-template-areas:"header header" "controls stage";margin-top:20px;padding:20px;
+.wardrobe-fig .wardrobe-char{--s:.37;transition:transform .2s ease}
+.wardrobe-fit{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;
+  grid-template-areas:"header header" "controls stage";padding:20px;
   border-radius:18px;background:var(--wardrobe-violet);color:#222344}
 .wardrobe-fit-head{grid-area:header;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.wardrobe-stage{grid-area:stage;min-width:0;height:426px;display:grid;grid-template-rows:minmax(0,1fr) auto;
+.wardrobe-stage{grid-area:stage;min-width:0;height:535px;display:grid;grid-template-rows:minmax(0,1fr) auto;
   overflow:hidden;border-radius:14px;
   background:radial-gradient(ellipse at 50% 43%,#8988f3 0%,#6e6de0 53%,var(--wardrobe-violet) 76%)}
-.wardrobe-viewport{display:grid;place-items:center;overflow:hidden}
+.wardrobe-viewport{display:grid;grid-template: minmax(0,1fr) / minmax(0,1fr);place-items:center;overflow:hidden}
 .wardrobe-viewport .wardrobe-char{--s:.5}
 .wardrobe-save-overlay{position:fixed;inset:0;z-index:2147483647;box-sizing:border-box;width:100%;height:100%;
   max-width:none;max-height:none;display:grid;place-items:center;overflow:hidden;margin:0;padding:0;border:0;
   background:transparent;pointer-events:none}
 .wardrobe-save-overlay .wardrobe-char{transform-origin:center;filter:drop-shadow(0 12px 24px rgb(22 18 64 / .38))}
 .wardrobe-look-actions{display:grid;justify-items:center;padding-top:8px}
-.wardrobe-look-actions button{border:0;border-radius:12px;background:#ff4bec;color:#271146;padding:9px 19px;font-weight:700;box-shadow:0 4px #b226aa}
+.wardrobe-look-actions button{border:0;border-radius:12px;background:#a92593;color:#fff;padding:9px 19px;font-weight:700;box-shadow:0 4px #78186c}
 .wardrobe .wardrobe-status{font-size:12px;line-height:1.4;color:white;min-height:1.4em;margin:7px 4px 2px;text-align:center}
 .wardrobe-control{grid-area:controls;min-width:0;display:flex;flex-direction:column;padding:12px;background:#fff;border-radius:14px}
 .wardrobe-categories{display:flex;flex-wrap:wrap;gap:4px;padding:4px;margin-bottom:8px;border-radius:10px;background:var(--wardrobe-ink)}
@@ -265,7 +265,7 @@
   .wardrobe-parade{padding:14px}
   .wardrobe-fit{grid-template-columns:minmax(0,1fr);grid-template-areas:"header" "stage" "controls";gap:10px;padding:12px}
   .wardrobe-fit-head{justify-content:center}
-  .wardrobe-stage{height:clamp(260px,48dvh,400px)}
+  .wardrobe-stage{height:clamp(320px,calc(62.4dvh - 18px),502px)}
   .wardrobe-control{padding:8px}
   .wardrobe-categories button{font-size:13px;padding-inline:7px}
   .wardrobe-panel{max-height:294px}
@@ -342,10 +342,6 @@
     const nameOf = id => getSet(gender, id)?.n || "Без предмета";
 
     root.innerHTML = `
-      <section class="wardrobe-scene wardrobe-parade" aria-label="Парад костюмов">
-        <div class="wardrobe-head"><p class="wardrobe-stat"></p><div class="wardrobe-sw"></div></div>
-        <div class="wardrobe-row"></div><p class="wardrobe-hint">Выберите героя, чтобы примерить его костюм.</p>
-      </section>
       <section class="wardrobe-fit" aria-label="Примерочная">
         <header class="wardrobe-fit-head">
           <div class="wardrobe-modes" role="group" aria-label="Раздел примерочной">
@@ -369,6 +365,10 @@
             <button type="button" data-action="reset">Сбросить</button>
           </div>
         </div>
+      </section>
+      <section class="wardrobe-scene wardrobe-parade" aria-label="Парад костюмов">
+        <div class="wardrobe-head"><p class="wardrobe-stat"></p><div class="wardrobe-sw"></div></div>
+        <div class="wardrobe-row"></div><p class="wardrobe-hint">Выберите героя, чтобы примерить его костюм.</p>
       </section>
       <details class="wardrobe-reference">
         <summary>Как гардероб выглядит в игре</summary>
@@ -558,7 +558,7 @@
 
     new ResizeObserver(([entry]) => {
       const { width, height } = entry.contentRect;
-      const scale = Math.min(width / 600, height / 740);
+      const scale = Math.min(width / 520, height / 740);
       stage.style.setProperty("--s", scale.toFixed(4));
     }).observe(stage.parentElement);
     drawParade();
