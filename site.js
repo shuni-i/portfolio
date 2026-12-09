@@ -1,8 +1,8 @@
 /* ====== ВСЁ СОДЕРЖИМОЕ САЙТА РЕДАКТИРУЕТСЯ ЗДЕСЬ ====== */
 const SITE = {
-  name: "Ваше Имя",
+  name: "ЩЕДРОВА АЛЕКСАНДРА/SHUNI",
   contacts: [
-    { label: "Email", href: "mailto:hello@example.com" },
+    { label: "Email", href: "sashashedrova@gmail.com" },
     { label: "Instagram", href: "https://instagram.com/" },
     { label: "Behance", href: "https://behance.net/" }
   ],
