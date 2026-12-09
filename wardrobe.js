@@ -139,7 +139,7 @@
 
   function crop(url, [left, top, right, bottom]) {
     const scale = 52 / Math.max(right - left, bottom - top);
-    return `<img class="wd-crop" alt="" src="${url}"
+    return `<img class="wardrobe-crop" alt="" src="${url}"
       style="width:${1000 * scale}px; left:calc(50% - ${(left + right) * scale / 2}px);
       top:calc(50% - ${(top + bottom) * scale / 2}px)">`;
   }
@@ -181,7 +181,98 @@
     ["create", "Создание персонажа"]
   ];
 
+  // Load the wardrobe styles together with its markup on every site version.
+  function installWardrobeStyles() {
+    if (document.getElementById("wardrobe-styles")) return;
+    const style = document.createElement("style");
+    style.id = "wardrobe-styles";
+    style.textContent = `
+/* Примерочная */
+.wardrobe[data-wardrobe]{margin:8px 0 28px;--wardrobe-violet:#6464d6;--wardrobe-ink:#3d3d80;--wardrobe-tile:#eae8f0;container-type:inline-size}
+.wardrobe button{font:inherit;cursor:pointer}
+.wardrobe button:disabled,.wardrobe fieldset:disabled button{cursor:default}
+.wardrobe [hidden]{display:none}
+.wardrobe-parade{padding:20px;border-radius:18px;background:#2d2b60;color:#fff}
+.wardrobe-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.wardrobe .wardrobe-stat,.wardrobe .wardrobe-hint{margin:0;color:#dedcf8;font-size:13px}
+.wardrobe-sw,.wardrobe-modes{display:flex;width:max-content;max-width:100%;padding:4px;gap:4px;border-radius:12px;background:var(--wardrobe-ink)}
+.wardrobe-sw button,.wardrobe-modes button{border:0;border-radius:8px;padding:6px 11px;background:transparent;color:white;font-weight:600;white-space:nowrap}
+.wardrobe-sw button{font-size:13px}
+.wardrobe-sw button[aria-pressed="true"],.wardrobe-modes button[aria-pressed="true"]{background:#fff;color:var(--wardrobe-ink)}
+.wardrobe-parade button:focus-visible,.wardrobe-fit-head button:focus-visible,.wardrobe-look-actions button:focus-visible{outline-color:#fff}
+.wardrobe-row{display:flex;gap:4px;overflow-x:auto;padding:8px 0 10px;margin:8px 0;scroll-snap-type:x proximity;scrollbar-color:#a29ee1 #34336b}
+.wardrobe-fig{flex:none;scroll-snap-align:start;background:none;border:0;padding:2px;color:#fff}
+.wardrobe-fig span:last-child{display:block;color:#e9e6ff;font-size:13px}
+.wardrobe-fig:hover .wardrobe-char{transform:translateY(-4px)}
+.wardrobe-char{--s:.28;position:relative;display:block;width:calc(600px * var(--s));height:calc(740px * var(--s));overflow:hidden}
+.wardrobe-char img{position:absolute;left:calc(-200px * var(--s));top:calc(-40px * var(--s));width:calc(1000px * var(--s));height:auto;max-width:none}
+.wardrobe-fig .wardrobe-char{transition:transform .2s ease}
+.wardrobe-fit{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;
+  grid-template-areas:"header header" "controls stage";margin-top:20px;padding:20px;
+  border-radius:18px;background:var(--wardrobe-violet);color:#222344}
+.wardrobe-fit-head{grid-area:header;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.wardrobe-stage{grid-area:stage;min-width:0;height:426px;display:grid;grid-template-rows:minmax(0,1fr) auto;
+  overflow:hidden;border-radius:14px;
+  background:radial-gradient(ellipse at 50% 43%,#8988f3 0%,#6e6de0 53%,var(--wardrobe-violet) 76%)}
+.wardrobe-viewport{display:grid;place-items:center;overflow:hidden}
+.wardrobe-viewport .wardrobe-char{--s:.5}
+.wardrobe-look-actions{display:grid;justify-items:center;padding-top:8px}
+.wardrobe-look-actions button{border:0;border-radius:12px;background:#ff4bec;color:#271146;padding:9px 19px;font-weight:700;box-shadow:0 4px #b226aa}
+.wardrobe .wardrobe-status{font-size:12px;line-height:1.4;color:white;min-height:1.4em;margin:7px 4px 2px;text-align:center}
+.wardrobe-control{grid-area:controls;min-width:0;display:flex;flex-direction:column;padding:12px;background:#fff;border-radius:14px}
+.wardrobe-categories{display:flex;flex-wrap:wrap;gap:4px;padding:4px;margin-bottom:8px;border-radius:10px;background:var(--wardrobe-ink)}
+.wardrobe-categories button{flex:1 1 auto;min-width:max-content;padding:6px 5px;border:0;border-radius:7px;background:transparent;color:white;font-weight:600}
+.wardrobe-categories button[aria-pressed="true"]{background:white;color:var(--wardrobe-ink)}
+.wardrobe-panel{flex:1;min-height:0;max-height:318px;overflow:auto;padding:5px 4px;scrollbar-color:var(--wardrobe-ink) var(--wardrobe-tile)}
+.wardrobe-panel h3{font-size:15px;line-height:1.3;margin:0 0 8px}
+.wardrobe-panel .wardrobe-grid+h3{margin-top:15px}
+.wardrobe-panel .wardrobe-lock{margin:0 0 9px;color:#626184;font-size:13px}
+.wardrobe-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:0;border:0;padding:0;min-width:0}
+.wardrobe-grid button{position:relative;min-width:0;height:76px;padding:0;overflow:hidden;border:2px solid transparent;border-radius:10px;
+  background:var(--wardrobe-tile);color:var(--wardrobe-ink);font-weight:600}
+.wardrobe-grid button:not(:disabled):hover,.wardrobe-grid button[aria-pressed="true"]{border-color:var(--wardrobe-ink)}
+.wardrobe-grid button[aria-pressed="true"]{background:#dfddff}
+.wardrobe-grid button[aria-pressed="true"]::after{content:"✓";position:absolute;right:4px;top:2px;background:#fff;
+  border-radius:50%;width:17px;line-height:17px;font-weight:700;font-size:12px;color:var(--wardrobe-ink)}
+.wardrobe-grid .wardrobe-char{--s:.103;margin:-8px auto 0;left:50%;margin-left:calc(-300px * var(--s))}
+.wardrobe-grid .wardrobe-crop{position:absolute;height:auto;max-width:none}
+.wardrobe-tile-label{position:absolute;inset:auto 0 0;padding:1px 2px;background:#fffE;color:#30305b;line-height:1.15;font-size:10px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wardrobe-hair-grid button{display:grid;place-items:center;height:auto;aspect-ratio:1;max-height:96px}
+.wardrobe-hair-grid img{width:100%;height:100%;object-fit:contain}
+.wardrobe-original,.wardrobe-actions button{border:1px solid #dad7ee;border-radius:8px;padding:5px 10px;background:#fff;color:var(--wardrobe-ink)}
+.wardrobe .wardrobe-original,.wardrobe .wardrobe-actions button{font-size:13px}
+.wardrobe-original{margin-top:12px}
+.wardrobe-original[aria-pressed="true"],.wardrobe-original:hover,.wardrobe-actions button:hover{background:#eae8ff}
+.wardrobe-actions{display:flex;gap:5px;flex-wrap:wrap;padding-top:10px}
+.wardrobe-reference{margin-top:18px;border-top:1px solid var(--line)}
+.wardrobe-reference summary{padding:10px 0;cursor:pointer}
+.wardrobe-reference>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wardrobe-reference figure{margin:0}
+.wardrobe-reference img{width:100%;border-radius:8px}
+@container (max-width:610px){
+  .wardrobe-parade{padding:14px}
+  .wardrobe-fit{grid-template-columns:minmax(0,1fr);grid-template-areas:"header" "stage" "controls";gap:10px;padding:12px}
+  .wardrobe-fit-head{justify-content:center}
+  .wardrobe-stage{height:clamp(260px,48dvh,400px)}
+  .wardrobe-control{padding:8px}
+  .wardrobe-categories button{font-size:13px;padding-inline:7px}
+  .wardrobe-panel{max-height:294px}
+  .wardrobe-reference>div{grid-template-columns:1fr}
+}
+@media (max-width:390px){
+  .wardrobe-modes button{font-size:14px}
+  .wardrobe-fit-head{gap:6px}
+  .wardrobe-grid{gap:4px}
+  .wardrobe-grid .wardrobe-char{--s:.09}
+}
+@media (prefers-reduced-motion:reduce){.wardrobe-fig .wardrobe-char{transition:none}}
+`;
+    document.head.append(style);
+  }
+
   function initWardrobe(root) {
+    installWardrobeStyles();
     let saved;
     try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch {}
     const looks = { boy: readSaved("boy", saved?.boy), girl: readSaved("girl", saved?.girl) };
@@ -193,35 +284,35 @@
     const nameOf = id => getSet(gender, id)?.n || "Без предмета";
 
     root.innerHTML = `
-      <section class="wd-scene wd-parade" aria-label="Парад костюмов">
-        <div class="wd-head"><p class="wd-stat"></p><div class="wd-sw"></div></div>
-        <div class="wd-row"></div><p class="wd-hint">Выберите героя, чтобы примерить его костюм.</p>
+      <section class="wardrobe-scene wardrobe-parade" aria-label="Парад костюмов">
+        <div class="wardrobe-head"><p class="wardrobe-stat"></p><div class="wardrobe-sw"></div></div>
+        <div class="wardrobe-row"></div><p class="wardrobe-hint">Выберите героя, чтобы примерить его костюм.</p>
       </section>
-      <section class="wd-fit" aria-label="Примерочная">
-        <header class="wd-fit-head">
-          <div class="wd-modes" role="group" aria-label="Раздел примерочной">
+      <section class="wardrobe-fit" aria-label="Примерочная">
+        <header class="wardrobe-fit-head">
+          <div class="wardrobe-modes" role="group" aria-label="Раздел примерочной">
             <button type="button" data-mode="clothes">Одежда</button>
             <button type="button" data-mode="appearance">Внешность</button>
           </div>
-          <div class="wd-sw"></div>
+          <div class="wardrobe-sw"></div>
         </header>
-        <div class="wd-stage">
-          <div class="wd-viewport"><div class="wd-char" role="img"></div></div>
-          <div class="wd-look-actions">
+        <div class="wardrobe-stage">
+          <div class="wardrobe-viewport"><div class="wardrobe-char" role="img"></div></div>
+          <div class="wardrobe-look-actions">
             <button type="button" data-action="save">Сохранить образ</button>
-            <p class="wd-status" role="status"></p>
+            <p class="wardrobe-status" role="status"></p>
           </div>
         </div>
-        <div class="wd-control">
-          <div class="wd-categories" role="group" aria-label="Категории одежды"></div>
-          <div class="wd-panel"></div>
-          <div class="wd-actions">
+        <div class="wardrobe-control">
+          <div class="wardrobe-categories" role="group" aria-label="Категории одежды"></div>
+          <div class="wardrobe-panel"></div>
+          <div class="wardrobe-actions">
             <button type="button" data-action="random">Случайный образ</button>
             <button type="button" data-action="reset">Сбросить</button>
           </div>
         </div>
       </section>
-      <details class="wd-reference">
+      <details class="wardrobe-reference">
         <summary>Как гардероб выглядит в игре</summary>
         <div>${references.map(([id, caption]) => `<figure>
           <a href="${BASE}screens/${id}.webp" target="_blank" rel="noopener">
@@ -230,19 +321,19 @@
         </figure>`).join("")}</div>
       </details>`;
 
-    const parade = $(".wd-parade", root);
-    const row = $(".wd-row", parade);
-    const fit = $(".wd-fit", root);
-    const stage = $(".wd-char", fit);
-    const ctrl = $(".wd-control", fit);
-    const panel = $(".wd-panel", ctrl);
-    const categories = $(".wd-categories", ctrl);
-    const status = $(".wd-status", fit);
+    const parade = $(".wardrobe-parade", root);
+    const row = $(".wardrobe-row", parade);
+    const fit = $(".wardrobe-fit", root);
+    const stage = $(".wardrobe-char", fit);
+    const ctrl = $(".wardrobe-control", fit);
+    const panel = $(".wardrobe-panel", ctrl);
+    const categories = $(".wardrobe-categories", ctrl);
+    const status = $(".wardrobe-status", fit);
 
     const switcher = `
       <button type="button" data-gender="boy">Мальчик</button>
       <button type="button" data-gender="girl">Девочка</button>`;
-    root.querySelectorAll(".wd-sw").forEach(group => {
+    root.querySelectorAll(".wardrobe-sw").forEach(group => {
       group.innerHTML = switcher;
       group.setAttribute("role", "group");
       group.setAttribute("aria-label", "Персонаж");
@@ -252,9 +343,9 @@
 
     function drawParade() {
       const list = sets();
-      $(".wd-stat", parade).innerHTML = `<b>${list.length}</b> сетов · <b>${list.filter(set => set.h).length}</b> шапок · <b>${list.filter(set => set.w).length}</b> видов оружия`;
-      row.innerHTML = list.map(set => `<button type="button" class="wd-fig" data-outfit="${set.id}">
-        <span class="wd-char">${layers(gender, own(set))}</span><span>${set.n}</span>
+      $(".wardrobe-stat", parade).innerHTML = `<b>${list.length}</b> сетов · <b>${list.filter(set => set.h).length}</b> шапок · <b>${list.filter(set => set.w).length}</b> видов оружия`;
+      row.innerHTML = list.map(set => `<button type="button" class="wardrobe-fig" data-outfit="${set.id}">
+        <span class="wardrobe-char">${layers(gender, own(set))}</span><span>${set.n}</span>
       </button>`).join("");
       row.scrollLeft = 0;
     }
@@ -267,12 +358,12 @@
       const garment = isGarment(key);
       const locked = garment ? !canMixClothing(gender, base.id) :
         !mixed && ((key === "hat" && base.lh) || (key === "wep" && base.lw));
-      const tileLabel = set => `<span class="wd-tile-label">${set.n}</span>`;
+      const tileLabel = set => `<span class="wardrobe-tile-label">${set.n}</span>`;
       let items;
       if (key === "base") {
         items = WD[gender].map(set => button(
           set.n, `data-base="${set.id}"`, !mixed && state.base === set.id,
-          `<span class="wd-char">${layers(gender, own(set))}</span>${tileLabel(set)}`
+          `<span class="wardrobe-char">${layers(gender, own(set))}</span>${tileLabel(set)}`
         )).join("");
       } else if (garment) {
         items = button("Без предмета", 'data-garment="blank"', state[key] === "blank", "∅");
@@ -295,8 +386,8 @@
         "Этот костюм доступен целиком. Выберите другой сет, чтобы комбинировать одежду." :
         "Для этого сета предмет входит в костюм.";
       return `<h3>${heading}</h3>
-        ${locked ? `<p class="wd-lock">${lockMessage}</p>` : ""}
-        <fieldset class="wd-grid" aria-label="${CATEGORIES[key]}" ${locked ? "disabled" : ""}>${items}</fieldset>`;
+        ${locked ? `<p class="wardrobe-lock">${lockMessage}</p>` : ""}
+        <fieldset class="wardrobe-grid" aria-label="${CATEGORIES[key]}" ${locked ? "disabled" : ""}>${items}</fieldset>`;
     }
 
     function drawAppearance() {
@@ -308,9 +399,9 @@
       const colors = [1, 2, 3, 4].map(shade => button(
         COLOR_NAMES[shade - 1], `data-color="${shade}"`, Boolean(hair) && color === shade, thumb(hair || 1, shade)
       )).join("");
-      return `<h3>Причёска</h3><div class="wd-grid wd-hair-grid" role="group" aria-label="Причёска">${styles}</div>
-        <h3>Цвет</h3><div class="wd-grid wd-hair-grid" role="group" aria-label="Цвет волос">${colors}</div>
-        <button class="wd-original" type="button" data-hair="0" aria-pressed="${hair === 0}">Исходный вид</button>`;
+      return `<h3>Причёска</h3><div class="wardrobe-grid wardrobe-hair-grid" role="group" aria-label="Причёска">${styles}</div>
+        <h3>Цвет</h3><div class="wardrobe-grid wardrobe-hair-grid" role="group" aria-label="Цвет волос">${colors}</div>
+        <button class="wardrobe-original" type="button" data-hair="0" aria-pressed="${hair === 0}">Исходный вид</button>`;
     }
 
     function drawFit({ keepScroll = true } = {}) {
