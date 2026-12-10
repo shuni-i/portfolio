@@ -1,14 +1,14 @@
-/* «Метаигра»: парад костюмов и примерочная. Данные сетов — в WD ниже. */
+/* Metagame wardrobe and costume lineup. Set data is stored in WD. */
 (function () {
-  const WD = {"boy":[{"id":"blank","n":"Болванка","h":0,"w":0,"c":"#009ab2","hb":null,"wb":null,"lh":1,"lw":0},{"id":"s01","n":"Эльф","h":1,"w":0,"c":"#98af28","hb":[303,141,606,302],"wb":null,"lh":0,"lw":0},{"id":"s02","n":"Джинн","h":1,"w":0,"c":"#1645b2","hb":[376,129,600,318],"wb":null,"lh":0,"lw":0},{"id":"s03","n":"Призрак","h":1,"w":1,"c":"#f7dc6a","hb":[345,108,648,432],"wb":[607,242,755,633],"lh":0,"lw":0},{"id":"s04","n":"Садовник","h":1,"w":1,"c":"#e86001","hb":[369,109,634,357],"wb":[597,417,739,593],"lh":0,"lw":0},{"id":"s05","n":"Пират","h":1,"w":1,"c":"#c23e22","hb":[343,117,630,411],"wb":[589,429,713,577],"lh":0,"lw":0},{"id":"s06","n":"Кот","h":1,"w":1,"c":"#583ba9","hb":[335,153,679,403],"wb":[595,319,728,632],"lh":0,"lw":0},{"id":"s07","n":"Аквамен","h":0,"w":0,"c":"#60ccac","hb":null,"wb":null,"lh":1,"lw":1},{"id":"s08","n":"Паладин","h":1,"w":0,"c":"#6cdafb","hb":[372,112,611,396],"wb":null,"lh":0,"lw":0},{"id":"s09","n":"Сет 9","h":0,"w":0,"c":"#fe6d00","hb":null,"wb":null,"lh":1,"lw":1},{"id":"s10","n":"Волшебник","h":0,"w":0,"c":"#0453ae","hb":null,"wb":null,"lh":1,"lw":1},{"id":"s11","n":"Летучая мышь","h":1,"w":1,"c":"#6838bd","hb":[421,150,579,273],"wb":[606,428,686,585],"lh":0,"lw":0},{"id":"s12","n":"Снежный","h":1,"w":1,"c":"#468cf8","hb":[386,143,598,273],"wb":[564,290,717,646],"lh":0,"lw":0},{"id":"s13","n":"Единорог","h":1,"w":0,"c":"#163177","hb":[397,115,621,301],"wb":null,"lh":0,"lw":0},{"id":"s14","n":"Сет 14","h":0,"w":0,"c":"#fe6d00","hb":null,"wb":null,"lh":1,"lw":1},{"id":"s15","n":"Жук","h":1,"w":1,"c":"#007d31","hb":[378,124,622,364],"wb":[583,436,683,588],"lh":0,"lw":0},{"id":"s16","n":"Гонщик","h":1,"w":1,"c":"#e32545","hb":[378,168,630,390],"wb":[631,430,783,563],"lh":0,"lw":0},{"id":"s17","n":"Дракон","h":1,"w":1,"c":"#a5231d","hb":[303,111,647,393],"wb":[597,337,701,548],"lh":0,"lw":0},{"id":"s18","n":"Робот","h":1,"w":0,"c":"#f5cf1f","hb":[351,163,613,396],"wb":null,"lh":0,"lw":0},{"id":"s19","n":"Иллюзионист","h":1,"w":1,"c":"#5a2f7b","hb":[346,104,634,319],"wb":[597,399,702,569],"lh":0,"lw":0}],"girl":[{"id":"blank","n":"Болванка","h":0,"w":0,"c":"#009ab2","hb":null,"wb":null,"lh":1,"lw":0},{"id":"s01","n":"Эльф","h":1,"w":0,"c":"#98af28","hb":[303,168,606,324],"wb":null,"lh":0,"lw":0},{"id":"s02","n":"Джинн","h":1,"w":0,"c":"#1645b2","hb":[376,156,600,345],"wb":null,"lh":0,"lw":0},{"id":"s03","n":"Призрак","h":1,"w":1,"c":"#f8dc6a","hb":[345,135,648,459],"wb":[607,269,755,660],"lh":0,"lw":0},{"id":"s04","n":"Садовник","h":1,"w":1,"c":"#e86001","hb":[369,137,634,384],"wb":[597,444,739,620],"lh":0,"lw":0},{"id":"s05","n":"Пират","h":1,"w":1,"c":"#c23e22","hb":[343,144,630,438],"wb":[589,456,713,604],"lh":0,"lw":0},{"id":"s06","n":"Кот","h":0,"w":0,"c":"#583ba9","hb":null,"wb":null,"lh":1,"lw":1},{"id":"s07","n":"Аквамен","h":1,"w":1,"c":"#60ccac","hb":[311,133,659,403],"wb":[585,342,733,672],"lh":0,"lw":0},{"id":"s08","n":"Паладин","h":1,"w":0,"c":"#72defb","hb":[374,127,602,411],"wb":null,"lh":0,"lw":0},{"id":"s09","n":"Феникс","h":1,"w":0,"c":"#fe6d00","hb":[346,142,651,376],"wb":null,"lh":0,"lw":0},{"id":"s10","n":"Волшебник","h":1,"w":0,"c":"#b42d93","hb":[286,148,675,335],"wb":null,"lh":0,"lw":0},{"id":"s11","n":"Летучая мышь","h":1,"w":0,"c":"#6838be","hb":[422,177,579,300],"wb":null,"lh":0,"lw":0},{"id":"s12","n":"Снежный","h":1,"w":0,"c":"#5d9efa","hb":[421,156,586,314],"wb":null,"lh":0,"lw":0},{"id":"s13","n":"Единорог","h":1,"w":1,"c":"#f272fc","hb":[415,170,589,299],"wb":[592,473,703,616],"lh":0,"lw":0},{"id":"s14","n":"Феникс","h":1,"w":0,"c":"#fe6c00","hb":[348,163,642,371],"wb":null,"lh":0,"lw":0},{"id":"s15","n":"Жук","h":1,"w":1,"c":"#d65c9e","hb":[374,139,631,356],"wb":[595,471,691,620],"lh":0,"lw":0},{"id":"s16","n":"Гонщик","h":1,"w":1,"c":"#e32445","hb":[378,196,630,418],"wb":[631,458,783,591],"lh":0,"lw":0},{"id":"s17","n":"Дракон","h":1,"w":1,"c":"#ac2720","hb":[303,138,647,420],"wb":[597,364,701,575],"lh":0,"lw":0},{"id":"s18","n":"Робот","h":1,"w":0,"c":"#f5ce1f","hb":[351,190,613,423],"wb":null,"lh":0,"lw":0},{"id":"s19","n":"Иллюзионист","h":1,"w":1,"c":"#612c7e","hb":[346,131,634,346],"wb":[597,426,702,596],"lh":0,"lw":0}]};
+  const WD = {"boy":[{"id":"blank","n":"base character","h":0,"w":0,"c":"#009ab2","hb":null,"wb":null,"lh":1,"lw":0},{"id":"s01","n":"elf","h":1,"w":0,"c":"#98af28","hb":[303,141,606,302],"wb":null,"lh":0,"lw":0},{"id":"s02","n":"genie","h":1,"w":0,"c":"#1645b2","hb":[376,129,600,318],"wb":null,"lh":0,"lw":0},{"id":"s03","n":"ghost","h":1,"w":1,"c":"#f7dc6a","hb":[345,108,648,432],"wb":[607,242,755,633],"lh":0,"lw":0},{"id":"s04","n":"gardener","h":1,"w":1,"c":"#e86001","hb":[369,109,634,357],"wb":[597,417,739,593],"lh":0,"lw":0},{"id":"s05","n":"pirate","h":1,"w":1,"c":"#c23e22","hb":[343,117,630,411],"wb":[589,429,713,577],"lh":0,"lw":0},{"id":"s06","n":"cat","h":1,"w":1,"c":"#583ba9","hb":[335,153,679,403],"wb":[595,319,728,632],"lh":0,"lw":0},{"id":"s07","n":"aquaman","h":0,"w":0,"c":"#60ccac","hb":null,"wb":null,"lh":1,"lw":1},{"id":"s08","n":"paladin","h":1,"w":0,"c":"#6cdafb","hb":[372,112,611,396],"wb":null,"lh":0,"lw":0},{"id":"s09","n":"set 9","h":0,"w":0,"c":"#fe6d00","hb":null,"wb":null,"lh":1,"lw":1},{"id":"s10","n":"wizard","h":0,"w":0,"c":"#0453ae","hb":null,"wb":null,"lh":1,"lw":1},{"id":"s11","n":"bat","h":1,"w":1,"c":"#6838bd","hb":[421,150,579,273],"wb":[606,428,686,585],"lh":0,"lw":0},{"id":"s12","n":"snow outfit","h":1,"w":1,"c":"#468cf8","hb":[386,143,598,273],"wb":[564,290,717,646],"lh":0,"lw":0},{"id":"s13","n":"unicorn","h":1,"w":0,"c":"#163177","hb":[397,115,621,301],"wb":null,"lh":0,"lw":0},{"id":"s14","n":"set 14","h":0,"w":0,"c":"#fe6d00","hb":null,"wb":null,"lh":1,"lw":1},{"id":"s15","n":"beetle","h":1,"w":1,"c":"#007d31","hb":[378,124,622,364],"wb":[583,436,683,588],"lh":0,"lw":0},{"id":"s16","n":"racer","h":1,"w":1,"c":"#e32545","hb":[378,168,630,390],"wb":[631,430,783,563],"lh":0,"lw":0},{"id":"s17","n":"dragon","h":1,"w":1,"c":"#a5231d","hb":[303,111,647,393],"wb":[597,337,701,548],"lh":0,"lw":0},{"id":"s18","n":"robot","h":1,"w":0,"c":"#f5cf1f","hb":[351,163,613,396],"wb":null,"lh":0,"lw":0},{"id":"s19","n":"illusionist","h":1,"w":1,"c":"#5a2f7b","hb":[346,104,634,319],"wb":[597,399,702,569],"lh":0,"lw":0}],"girl":[{"id":"blank","n":"base character","h":0,"w":0,"c":"#009ab2","hb":null,"wb":null,"lh":1,"lw":0},{"id":"s01","n":"elf","h":1,"w":0,"c":"#98af28","hb":[303,168,606,324],"wb":null,"lh":0,"lw":0},{"id":"s02","n":"genie","h":1,"w":0,"c":"#1645b2","hb":[376,156,600,345],"wb":null,"lh":0,"lw":0},{"id":"s03","n":"ghost","h":1,"w":1,"c":"#f8dc6a","hb":[345,135,648,459],"wb":[607,269,755,660],"lh":0,"lw":0},{"id":"s04","n":"gardener","h":1,"w":1,"c":"#e86001","hb":[369,137,634,384],"wb":[597,444,739,620],"lh":0,"lw":0},{"id":"s05","n":"pirate","h":1,"w":1,"c":"#c23e22","hb":[343,144,630,438],"wb":[589,456,713,604],"lh":0,"lw":0},{"id":"s06","n":"cat","h":0,"w":0,"c":"#583ba9","hb":null,"wb":null,"lh":1,"lw":1},{"id":"s07","n":"aquaman","h":1,"w":1,"c":"#60ccac","hb":[311,133,659,403],"wb":[585,342,733,672],"lh":0,"lw":0},{"id":"s08","n":"paladin","h":1,"w":0,"c":"#72defb","hb":[374,127,602,411],"wb":null,"lh":0,"lw":0},{"id":"s09","n":"phoenix","h":1,"w":0,"c":"#fe6d00","hb":[346,142,651,376],"wb":null,"lh":0,"lw":0},{"id":"s10","n":"wizard","h":1,"w":0,"c":"#b42d93","hb":[286,148,675,335],"wb":null,"lh":0,"lw":0},{"id":"s11","n":"bat","h":1,"w":0,"c":"#6838be","hb":[422,177,579,300],"wb":null,"lh":0,"lw":0},{"id":"s12","n":"snow outfit","h":1,"w":0,"c":"#5d9efa","hb":[421,156,586,314],"wb":null,"lh":0,"lw":0},{"id":"s13","n":"unicorn","h":1,"w":1,"c":"#f272fc","hb":[415,170,589,299],"wb":[592,473,703,616],"lh":0,"lw":0},{"id":"s14","n":"phoenix","h":1,"w":0,"c":"#fe6c00","hb":[348,163,642,371],"wb":null,"lh":0,"lw":0},{"id":"s15","n":"beetle","h":1,"w":1,"c":"#d65c9e","hb":[374,139,631,356],"wb":[595,471,691,620],"lh":0,"lw":0},{"id":"s16","n":"racer","h":1,"w":1,"c":"#e32445","hb":[378,196,630,418],"wb":[631,458,783,591],"lh":0,"lw":0},{"id":"s17","n":"dragon","h":1,"w":1,"c":"#ac2720","hb":[303,138,647,420],"wb":[597,364,701,575],"lh":0,"lw":0},{"id":"s18","n":"robot","h":1,"w":0,"c":"#f5ce1f","hb":[351,190,613,423],"wb":null,"lh":0,"lw":0},{"id":"s19","n":"illusionist","h":1,"w":1,"c":"#612c7e","hb":[346,131,634,346],"wb":[597,426,702,596],"lh":0,"lw":0}]};
   const BASE = "images/projects/wardrobe/";
   const HAIR_COLORS = [
-    { name: "Тёмный", swatch: "#3A2A48" },
-    { name: "Рыжий", swatch: "#ED5A28" },
-    { name: "Каштановый", swatch: "#3A1A14" },
-    { name: "Светлый", swatch: "#E1B943" }
+    { name: "dark", swatch: "#3A2A48" },
+    { name: "ginger", swatch: "#ED5A28" },
+    { name: "chestnut", swatch: "#3A1A14" },
+    { name: "blond", swatch: "#E1B943" }
   ];
-  const CATEGORIES = { base: "Сеты", top: "Костюм", bottom: "Штаны", hat: "Шапки", wep: "Оружие" };
+  const CATEGORIES = { base: "sets", top: "tops", bottom: "pants", hat: "hats", wep: "weapons" };
   const CLOTHING = {
     boy: {
       top: {
@@ -180,69 +180,63 @@
   const button = (name, data, selected, content = name, extra = "") =>
     `<button type="button" ${data} title="${name}" aria-label="${name}" aria-pressed="${selected}" ${extra}>${content}</button>`;
 
-  const references = [
-    ["desktop", "Гардероб на широком экране"],
-    ["mobile", "Компактный макет гардероба"],
-    ["appearance", "Вкладка «Внешность»"],
-    ["create", "Создание персонажа"]
-  ];
-
   // Load the wardrobe styles together with its markup on every site version.
   function installWardrobeStyles() {
     if (document.getElementById("wardrobe-styles")) return;
     const style = document.createElement("style");
     style.id = "wardrobe-styles";
     style.textContent = `
-/* Примерочная */
-.wardrobe[data-wardrobe]{margin:8px 0 28px;--wardrobe-violet:#6464d6;--wardrobe-ink:#3d3d80;--wardrobe-tile:#eae8f0;container-type:inline-size}
+/* fitting room */
+.wardrobe[data-wardrobe]{margin:8px 0 28px;--wardrobe-blue:#172bc9;--wardrobe-ink:#152678;--wardrobe-tile:#edf0ff;container-type:inline-size}
 .wardrobe button{font:inherit;cursor:pointer}
 .wardrobe button:disabled,.wardrobe fieldset:disabled button{cursor:default}
 .wardrobe [hidden]{display:none}
-.wardrobe-parade{margin-top:20px;padding:20px;border-radius:18px;background:#2d2b60;color:#fff}
+.wardrobe-parade{margin-top:20px;padding:20px;border:2px solid var(--ink);background:#182e9c;color:#fff}
 .wardrobe-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.wardrobe .wardrobe-stat,.wardrobe .wardrobe-hint{margin:0;color:#dedcf8;font-size:13px}
-.wardrobe-sw,.wardrobe-modes{display:flex;width:max-content;max-width:100%;padding:4px;gap:4px;border-radius:12px;background:var(--wardrobe-ink)}
-.wardrobe-sw button,.wardrobe-modes button{border:0;border-radius:8px;padding:6px 11px;background:transparent;color:white;font-weight:600;white-space:nowrap}
+.wardrobe .wardrobe-stat,.wardrobe .wardrobe-hint{margin:0;color:#e3e8ff;font-size:13px}
+.wardrobe-sw,.wardrobe-modes{display:flex;width:max-content;max-width:100%;padding:4px;gap:4px;border:1px solid var(--wardrobe-ink);background:var(--wardrobe-ink)}
+.wardrobe-sw button,.wardrobe-modes button{border:0;padding:6px 11px;background:transparent;color:white;font-weight:600;white-space:nowrap}
 .wardrobe-sw button{font-size:13px}
 .wardrobe-sw button[aria-pressed="true"],.wardrobe-modes button[aria-pressed="true"]{background:#fff;color:var(--wardrobe-ink)}
 .wardrobe-parade button:focus-visible,.wardrobe-fit-head button:focus-visible,.wardrobe-look-actions button:focus-visible{outline-color:#fff}
-.wardrobe-row{display:flex;gap:4px;overflow-x:auto;padding:8px 0 10px;margin:8px 0;scroll-snap-type:x proximity;scrollbar-color:#a29ee1 #34336b}
+.wardrobe-row{display:flex;gap:4px;overflow-x:auto;padding:8px 0 10px;margin:8px 0;scroll-snap-type:x proximity;scrollbar-color:#bac6ff #243d9c}
 .wardrobe-fig{flex:none;scroll-snap-align:start;background:none;border:0;padding:2px;color:#fff}
-.wardrobe-fig span:last-child{display:block;color:#e9e6ff;font-size:13px}
+.wardrobe-fig span:last-child{display:block;color:#edf0ff;font-size:13px}
 .wardrobe-fig:hover .wardrobe-char{transform:translateY(-4px)}
 .wardrobe-char{--s:.28;position:relative;display:block;width:calc(600px * var(--s));height:calc(740px * var(--s));overflow:hidden}
 .wardrobe-char img{position:absolute;left:calc(-200px * var(--s));top:calc(-40px * var(--s));width:calc(1000px * var(--s));height:auto;max-width:none}
 .wardrobe-fig .wardrobe-char{--s:.37;transition:transform .2s ease}
 .wardrobe-fit{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;
   grid-template-areas:"header header" "controls stage";padding:20px;
-  border-radius:18px;background:var(--wardrobe-violet);color:#222344}
+  border:2px solid var(--ink);background:var(--wardrobe-blue);color:#162568}
 .wardrobe-fit-head{grid-area:header;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .wardrobe-stage{grid-area:stage;min-width:0;height:535px;display:grid;grid-template-rows:minmax(0,1fr) auto;
-  overflow:hidden;border-radius:14px;
-  background:radial-gradient(ellipse at 50% 43%,#8988f3 0%,#6e6de0 53%,var(--wardrobe-violet) 76%)}
+  overflow:hidden;border:1px solid #172c96;
+  background:radial-gradient(ellipse at 50% 43%,#8eaaff 0%,#536ee9 53%,var(--wardrobe-blue) 92%)}
 .wardrobe-viewport{display:grid;grid-template: minmax(0,1fr) / minmax(0,1fr);place-items:center;overflow:hidden}
 .wardrobe-viewport .wardrobe-char{--s:.5}
 .wardrobe-save-overlay{position:fixed;inset:0;z-index:2147483647;box-sizing:border-box;width:100%;height:100%;
   max-width:none;max-height:none;display:grid;place-items:center;overflow:hidden;margin:0;padding:0;border:0;
   background:transparent;pointer-events:none}
-.wardrobe-save-overlay .wardrobe-char{transform-origin:center;filter:drop-shadow(0 12px 24px rgb(22 18 64 / .38))}
+.wardrobe-save-overlay .wardrobe-char{transform-origin:center;filter:drop-shadow(0 12px 24px rgb(14 31 107 / .38))}
 .wardrobe-look-actions{display:grid;justify-items:center;padding-top:8px}
-.wardrobe-look-actions button{border:0;border-radius:12px;background:#a92593;color:#fff;padding:9px 19px;font-weight:700;box-shadow:0 4px #78186c}
+.wardrobe-look-actions button{border:1px solid var(--ink);background:var(--orange);color:var(--ink);padding:7px 16px;font:700 18px/1.2 var(--site-font);box-shadow:2px 2px var(--ink)}
+.wardrobe-look-actions button:hover{background:#ffc18a}
 .wardrobe .wardrobe-status{font-size:12px;line-height:1.4;color:white;min-height:1.4em;margin:7px 4px 2px;text-align:center}
-.wardrobe-control{grid-area:controls;min-width:0;display:flex;flex-direction:column;padding:12px;background:#fff;border-radius:14px}
-.wardrobe-categories{display:flex;flex-wrap:wrap;gap:4px;padding:4px;margin-bottom:8px;border-radius:10px;background:var(--wardrobe-ink)}
-.wardrobe-categories button{flex:1 1 auto;min-width:max-content;padding:6px 5px;border:0;border-radius:7px;background:transparent;color:white;font-weight:600}
+.wardrobe-control{grid-area:controls;min-width:0;display:flex;flex-direction:column;align-self:stretch;padding:12px;background:#fff;border:1px solid var(--wardrobe-ink);min-height:0}
+.wardrobe-categories{display:flex;flex-wrap:wrap;gap:4px;padding:4px;margin-bottom:8px;background:var(--wardrobe-ink)}
+.wardrobe-categories button{flex:1 1 auto;min-width:max-content;padding:6px 5px;border:0;background:transparent;color:white;font-weight:600}
 .wardrobe-categories button[aria-pressed="true"]{background:white;color:var(--wardrobe-ink)}
-.wardrobe-panel{flex:1;min-height:0;max-height:318px;overflow:auto;padding:5px 4px;scrollbar-color:var(--wardrobe-ink) var(--wardrobe-tile)}
+.wardrobe-panel{flex:1;min-height:0;max-height:345px;overflow:auto;padding:6px;scrollbar-color:var(--wardrobe-ink) var(--wardrobe-tile)}
 .wardrobe-panel h3{font-size:15px;line-height:1.3;margin:0 0 8px}
 .wardrobe-panel .wardrobe-grid+h3{margin-top:15px}
 .wardrobe-panel .wardrobe-lock{margin:0 0 9px;color:#626184;font-size:13px}
 .wardrobe-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:0;border:0;padding:0;min-width:0}
-.wardrobe-grid button{position:relative;min-width:0;width:100%;aspect-ratio:1;padding:0;overflow:hidden;border:2px solid transparent;border-radius:10px;
+.wardrobe-grid button{position:relative;min-width:0;width:100%;aspect-ratio:1;padding:0;overflow:hidden;border:2px solid transparent;
   background:var(--wardrobe-tile);color:var(--wardrobe-ink);font-weight:600}
 .wardrobe-grid button:not(:disabled):hover,.wardrobe-grid button[aria-pressed="true"]{border-color:var(--wardrobe-ink)}
-.wardrobe-grid button[aria-pressed="true"]{background:#dfddff}
-.wardrobe-grid button[aria-pressed="true"]::after{content:"✓";position:absolute;right:4px;top:2px;background:#fff;
+.wardrobe-grid button[aria-pressed="true"]{background:#d9e1ff}
+.wardrobe-grid button[aria-pressed="true"]::after{content:"+";position:absolute;right:4px;top:2px;background:#fff;
   border-radius:50%;width:17px;line-height:17px;font-weight:700;font-size:12px;color:var(--wardrobe-ink)}
 .wardrobe-grid .wardrobe-char{width:100%;height:100%}
 .wardrobe-grid .wardrobe-char img{width:125%;left:-12.5%;top:-6%}
@@ -250,26 +244,24 @@
 .wardrobe-tile-label{position:absolute;inset:auto 0 0;padding:1px 2px;background:#fffE;color:#30305b;line-height:1.15;font-size:10px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wardrobe-hair-grid img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.wardrobe-color-grid button[aria-pressed]{background:var(--hair-color)}
-.wardrobe-original,.wardrobe-actions button{border:1px solid #dad7ee;border-radius:8px;padding:5px 10px;background:#fff;color:var(--wardrobe-ink)}
+.wardrobe-hair-grid{max-width:360px}
+.wardrobe-color-grid{max-width:235px}
+.wardrobe-color-grid button[aria-pressed]{height:38px;aspect-ratio:auto;background:var(--hair-color)}
+.wardrobe-original,.wardrobe-actions button{border:1px solid var(--wardrobe-ink);padding:5px 10px;background:#efeff3;color:var(--wardrobe-ink)}
 .wardrobe .wardrobe-original,.wardrobe .wardrobe-actions button{font-size:13px}
-.wardrobe-original{margin-top:12px}
-.wardrobe-original[aria-pressed="true"],.wardrobe-original:hover,.wardrobe-actions button:hover{background:#eae8ff}
+.wardrobe-original{align-self:start;margin:7px 6px 2px}
+.wardrobe-control[data-view="appearance"]{align-self:center}
+.wardrobe-control[data-view="appearance"] .wardrobe-panel{flex:0 1 auto;min-height:92px}
+.wardrobe-original[aria-pressed="true"],.wardrobe-original:hover,.wardrobe-actions button:hover{background:#e6ebff}
 .wardrobe-actions{display:flex;gap:5px;flex-wrap:wrap;padding-top:10px}
-.wardrobe-reference{margin-top:18px;border-top:1px solid var(--line)}
-.wardrobe-reference summary{padding:10px 0;cursor:pointer}
-.wardrobe-reference>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.wardrobe-reference figure{margin:0}
-.wardrobe-reference img{width:100%;border-radius:8px}
 @container (max-width:610px){
   .wardrobe-parade{padding:14px}
   .wardrobe-fit{grid-template-columns:minmax(0,1fr);grid-template-areas:"header" "stage" "controls";gap:10px;padding:12px}
   .wardrobe-fit-head{justify-content:center}
-  .wardrobe-stage{height:clamp(320px,calc(62.4dvh - 18px),502px)}
+  .wardrobe-stage{position:sticky;top:0;z-index:2;height:clamp(175px,62dvh,530px)}
   .wardrobe-control{padding:8px}
-  .wardrobe-categories button{font-size:13px;padding-inline:7px}
-  .wardrobe-panel{max-height:294px}
-  .wardrobe-reference>div{grid-template-columns:1fr}
+  .wardrobe-categories button{font-size:12px;padding-inline:5px}
+  .wardrobe-panel{max-height:clamp(115px,34dvh,300px)}
 }
 @media (max-width:390px){
   .wardrobe-modes button{font-size:14px}
@@ -310,8 +302,8 @@
 
     overlay.animate([
       { backgroundColor: "transparent", offset: 0 },
-      { backgroundColor: "rgb(25 18 58 / .50)", offset: .22 },
-      { backgroundColor: "rgb(25 18 58 / .50)", offset: .78 },
+      { backgroundColor: "rgb(14 31 107 / .50)", offset: .22 },
+      { backgroundColor: "rgb(14 31 107 / .50)", offset: .78 },
       { backgroundColor: "transparent", offset: 1 }
     ], timings);
 
@@ -339,45 +331,38 @@
     const look = () => looks[gender];
     const sets = () => WD[gender].slice(1);
     const active = () => getSet(gender, look().base);
-    const nameOf = id => getSet(gender, id)?.n || "Без предмета";
+    const nameOf = id => getSet(gender, id)?.n || "none";
 
     root.innerHTML = `
-      <section class="wardrobe-fit" aria-label="Примерочная">
+      <section class="wardrobe-fit" aria-label="fitting room">
         <header class="wardrobe-fit-head">
-          <div class="wardrobe-modes" role="group" aria-label="Раздел примерочной">
-            <button type="button" data-mode="clothes">Одежда</button>
-            <button type="button" data-mode="appearance">Внешность</button>
+          <div class="wardrobe-modes" role="group" aria-label="fitting room tabs">
+            <button type="button" data-mode="clothes">clothes</button>
+            <button type="button" data-mode="appearance">appearance</button>
           </div>
           <div class="wardrobe-sw"></div>
         </header>
         <div class="wardrobe-stage">
           <div class="wardrobe-viewport"><div class="wardrobe-char" role="img"></div></div>
           <div class="wardrobe-look-actions">
-            <button type="button" data-action="save">Сохранить образ</button>
+            <button type="button" data-action="save">save look</button>
             <p class="wardrobe-status" role="status"></p>
           </div>
         </div>
         <div class="wardrobe-control">
-          <div class="wardrobe-categories" role="group" aria-label="Категории одежды"></div>
+          <div class="wardrobe-categories" role="group" aria-label="clothing categories"></div>
           <div class="wardrobe-panel"></div>
+          <button class="wardrobe-original" type="button" data-hair="0" hidden>original look</button>
           <div class="wardrobe-actions">
-            <button type="button" data-action="random">Случайный образ</button>
-            <button type="button" data-action="reset">Сбросить</button>
+            <button type="button" data-action="random">random look</button>
+            <button type="button" data-action="reset">reset</button>
           </div>
         </div>
       </section>
-      <section class="wardrobe-scene wardrobe-parade" aria-label="Парад костюмов">
+      <section class="wardrobe-scene wardrobe-parade" aria-label="costume lineup">
         <div class="wardrobe-head"><p class="wardrobe-stat"></p><div class="wardrobe-sw"></div></div>
-        <div class="wardrobe-row"></div><p class="wardrobe-hint">Выберите героя, чтобы примерить его костюм.</p>
-      </section>
-      <details class="wardrobe-reference">
-        <summary>Как гардероб выглядит в игре</summary>
-        <div>${references.map(([id, caption]) => `<figure>
-          <a href="${BASE}screens/${id}.webp" target="_blank" rel="noopener">
-            <img loading="lazy" src="${BASE}screens/${id}.webp" alt="${caption}">
-          </a><figcaption>${caption}</figcaption>
-        </figure>`).join("")}</div>
-      </details>`;
+        <div class="wardrobe-row"></div><p class="wardrobe-hint">select a character to try on their costume.</p>
+      </section>`;
 
     const parade = $(".wardrobe-parade", root);
     const row = $(".wardrobe-row", parade);
@@ -386,22 +371,23 @@
     const ctrl = $(".wardrobe-control", fit);
     const panel = $(".wardrobe-panel", ctrl);
     const categories = $(".wardrobe-categories", ctrl);
+    const original = $(".wardrobe-original", ctrl);
     const status = $(".wardrobe-status", fit);
 
     const switcher = `
-      <button type="button" data-gender="boy">Мальчик</button>
-      <button type="button" data-gender="girl">Девочка</button>`;
+      <button type="button" data-gender="boy">boy</button>
+      <button type="button" data-gender="girl">girl</button>`;
     root.querySelectorAll(".wardrobe-sw").forEach(group => {
       group.innerHTML = switcher;
       group.setAttribute("role", "group");
-      group.setAttribute("aria-label", "Персонаж");
+      group.setAttribute("aria-label", "character");
     });
     categories.innerHTML = Object.entries(CATEGORIES)
       .map(([key, name]) => button(name, `data-category="${key}"`, key === category)).join("");
 
     function drawParade() {
       const list = sets();
-      $(".wardrobe-stat", parade).innerHTML = `<b>${list.length}</b> сетов · <b>${list.filter(set => set.h).length}</b> шапок · <b>${list.filter(set => set.w).length}</b> видов оружия`;
+      $(".wardrobe-stat", parade).innerHTML = `<b>${list.length}</b> sets · <b>${list.filter(set => set.h).length}</b> hats · <b>${list.filter(set => set.w).length}</b> weapons`;
       row.innerHTML = list.map(set => `<button type="button" class="wardrobe-fig" data-outfit="${set.id}">
         <span class="wardrobe-char">${layers(gender, own(set))}</span><span>${set.n}</span>
       </button>`).join("");
@@ -424,7 +410,7 @@
           `<span class="wardrobe-char">${layers(gender, own(set))}</span>${tileLabel(set)}`
         )).join("");
       } else if (garment) {
-        items = button("Без предмета", 'data-garment="blank"', state[key] === "blank", "∅");
+        items = button("none", 'data-garment="blank"', state[key] === "blank", "—");
         items += sets().filter(set => hasClothing(gender, key, set.id)).map(set => button(
           set.n, `data-garment="${set.id}"`, state[key] === set.id,
           crop(sprite(gender, `${set.id}-${key}`), CLOTHING[gender][key][set.id]) + tileLabel(set)
@@ -432,17 +418,17 @@
       } else {
         const availability = key === "hat" ? "h" : "w";
         const bounds = key === "hat" ? "hb" : "wb";
-        items = button("Без предмета", 'data-piece=""', !state[key], "∅");
+        items = button("none", 'data-piece=""', !state[key], "—");
         items += sets().filter(set => set[availability]).map(set => button(
           set.n, `data-piece="${set.id}"`, state[key] === set.id,
           crop(src(gender, set.id, key), set[bounds]) + tileLabel(set)
         )).join("");
       }
-      const heading = key === "base" && mixed ? "Смешанный образ" :
-        garment && state[key] === "blank" ? "Без предмета" : nameOf(state[key]);
+      const heading = key === "base" && mixed ? "mixed look" :
+        garment && state[key] === "blank" ? "none" : nameOf(state[key]);
       const lockMessage = garment ?
-        "Этот костюм доступен целиком. Выберите другой сет, чтобы комбинировать одежду." :
-        "Для этого сета предмет входит в костюм.";
+        "this costume comes as a full set. choose another set to mix and match." :
+        "this item is part of the costume.";
       return `<h3>${heading}</h3>
         ${locked ? `<p class="wardrobe-lock">${lockMessage}</p>` : ""}
         <fieldset class="wardrobe-grid" aria-label="${CATEGORIES[key]}" ${locked ? "disabled" : ""}>${items}</fieldset>`;
@@ -452,24 +438,26 @@
       const { hair, color } = look();
       const thumb = (style, shade) => image(hairSource(gender, hairId(style, shade), "thumb"));
       const styles = [1, 2, 3, 4].map(style => button(
-        `Причёска ${style}`, `data-hair="${style}"`, hair === style, thumb(style, color)
+        `hairstyle ${style}`, `data-hair="${style}"`, hair === style, thumb(style, color)
       )).join("");
       const colors = HAIR_COLORS.map(({ name, swatch }, index) => {
         const shade = index + 1;
         return button(name, `data-color="${shade}"`, Boolean(hair) && color === shade, "",
           `style="--hair-color:${swatch}"`);
       }).join("");
-      return `<h3>Причёска</h3><div class="wardrobe-grid wardrobe-hair-grid" role="group" aria-label="Причёска">${styles}</div>
-        <h3>Цвет</h3><div class="wardrobe-grid wardrobe-color-grid" role="group" aria-label="Цвет волос">${colors}</div>
-        <button class="wardrobe-original" type="button" data-hair="0" aria-pressed="${hair === 0}">Исходный вид</button>`;
+      return `<h3>hairstyle</h3><div class="wardrobe-grid wardrobe-hair-grid" role="group" aria-label="hairstyle">${styles}</div>
+        <h3>color</h3><div class="wardrobe-grid wardrobe-color-grid" role="group" aria-label="hair color">${colors}</div>`;
     }
 
     function drawFit({ keepScroll = true } = {}) {
       const state = look();
       stage.innerHTML = layers(gender, state);
-      const outfitName = mixesClothing(state) ? "смешанный образ" : active().n;
-      stage.setAttribute("aria-label", `${gender === "girl" ? "Девочка" : "Мальчик"}, ${outfitName}`);
+      const outfitName = mixesClothing(state) ? "mixed look" : active().n;
+      stage.setAttribute("aria-label", `${gender === "girl" ? "girl" : "boy"}, ${outfitName}`);
+      ctrl.dataset.view = mode;
       categories.hidden = mode !== "clothes";
+      original.hidden = mode !== "appearance";
+      original.setAttribute("aria-pressed", state.hair === 0);
       fit.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === mode));
       categories.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.category === category));
       root.querySelectorAll("[data-gender]").forEach(b => b.setAttribute("aria-pressed", b.dataset.gender === gender));
@@ -504,9 +492,9 @@
       if (data.action === "save") {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...looks, gender }));
-          status.textContent = "Образ сохранён в этом браузере";
+          status.textContent = "look saved in this browser";
         } catch {
-          status.textContent = "Браузер не разрешил сохранить образ";
+          status.textContent = "this browser couldn’t save the look";
           return;
         }
         celebrateSavedLook(stage);

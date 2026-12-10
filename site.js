@@ -1,74 +1,69 @@
-/* ====== ВСЁ СОДЕРЖИМОЕ САЙТА РЕДАКТИРУЕТСЯ ЗДЕСЬ ====== */
+/* ====== EDIT SITE CONTENT HERE ====== */
 const SITE = {
-  name: "ЩЕДРОВА АЛЕКСАНДРА/SHUNI",
+  name: "alexandra shedrova",
+  alias: "shuni",
+  telegram: "https://t.me/shuni_i",
   contacts: [
-    { label: "Email", href: "sashashedrova@gmail.com" },
-    { label: "Instagram", href: "https://instagram.com/" },
-    { label: "Behance", href: "https://behance.net/" }
+    { label: "email me", href: "mailto:sashashedrova@gmail.com" }
   ],
   about: {
-    portrait: "images/portrait.jpg", // положите фото в папку images (необязательно)
-    text: [
-      "Я иллюстратор и дизайнер. Работаю с книгами, брендами и редакциями.",
-      "Расскажите здесь о себе: с чем работаете, где учились, с кем сотрудничали.",
-      "Открыта к новым проектам: пишите на почту."
-    ]
+    role: "illustrator and designer",
+    text: "i illustrate for books, brands, and publications. i’m open to new projects.",
+    featured: 14
   }
 };
 
-// Проекты: 3–5 штук. Картинки кладите в images/projects/
+// Store project images in images/projects/.
 const PROJECTS = [
-  { id: "pekarnya-prizov", title: "Пекарня призов", year: "", role: "",
+  { id: "pekarnya-prizov", title: "prize bakery", year: "", role: "",
     cover: "images/projects/bakery-cover.jpg",
-    intro: "Интерактивная промо-страница: ученики собирают персонажей, которые живут на этажах кондитерского дома. [Допишите: для кого проект, какая была задача.]",
+    intro: "an interactive promo where students collect characters living on different floors of a bakery.",
     blocks: [
-      { img: "images/projects/bakery-hero.webp", caption: "Главный экран" },
-      { text: "[Расскажите о своей роли и о том, как вы придумывали героев и интерьеры.]" },
-      { text: "Нажмите на силуэт, чтобы открыть персонажа." },
+      { img: "images/projects/bakery-hero.webp", caption: "original promo screen" },
+      { text: "select a silhouette to reveal the character." },
       { interactive: "bakery" }
     ] },
-  { id: "metagame-kostyumy", title: "Метаигра: костюмы и ассеты", year: "", role: "",
+  { id: "metagame-kostyumy", title: "metagame: costumes and assets", year: "", role: "",
     cover: "images/projects/wardrobe-cover.jpg",
-    intro: "[В проекте Легенды завров основная моя задача заключалась в отрисовке ассетов для главных персонажей. Помимо создания базовой линейки костюмов, нужно было понимать ключевое различие между девочками и мальчиками.]",
+    intro: "for legends of the zavrs, i illustrated the main character assets and designed a core set of costumes for both the girl and boy characters.",
     blocks: [
       { interactive: "wardrobe" },
-      { text: "[Расскажите, как устроена система: слои по частям тела, сеты, шапки, оружие, версии для мальчика и девочки.]" }
+      { text: "pick a full outfit or mix and match tops, pants, hats, and weapons. use the appearance tab to change the hairstyle and hair color." }
     ] }
 ];
 
-// Галерея личных работ. thumb — превью для сетки, img — большая версия.
-// Чтобы добавить рисунок, положите две версии в images/gallery/thumb и images/gallery/full
-// и скопируйте любую строку ниже (title можно оставить пустым).
+// Store gallery previews in images/gallery/thumb and full images in images/gallery/full.
+// Use the full image dimensions below. The title is optional.
 const GALLERY = [
-  { thumb: "images/gallery/thumb/01.jpg", img: "images/gallery/full/01.jpg", w: 873, h: 900, title: "" },
-  { thumb: "images/gallery/thumb/02.jpg", img: "images/gallery/full/02.jpg", w: 900, h: 603, title: "" },
-  { thumb: "images/gallery/thumb/03.jpg", img: "images/gallery/full/03.jpg", w: 900, h: 480, title: "" },
-  { thumb: "images/gallery/thumb/04.jpg", img: "images/gallery/full/04.jpg", w: 679, h: 900, title: "" },
-  { thumb: "images/gallery/thumb/05.jpg", img: "images/gallery/full/05.jpg", w: 900, h: 462, title: "" },
-  { thumb: "images/gallery/thumb/06.jpg", img: "images/gallery/full/06.jpg", w: 756, h: 900, title: "" },
-  { thumb: "images/gallery/thumb/07.jpg", img: "images/gallery/full/07.jpg", w: 609, h: 900, title: "" },
-  { thumb: "images/gallery/thumb/08.jpg", img: "images/gallery/full/08.jpg", w: 900, h: 506, title: "" },
-  { thumb: "images/gallery/thumb/09.jpg", img: "images/gallery/full/09.jpg", w: 900, h: 578, title: "" },
-  { thumb: "images/gallery/thumb/10.jpg", img: "images/gallery/full/10.jpg", w: 900, h: 567, title: "" },
-  { thumb: "images/gallery/thumb/11.jpg", img: "images/gallery/full/11.jpg", w: 737, h: 900, title: "" },
-  { thumb: "images/gallery/thumb/12.jpg", img: "images/gallery/full/12.jpg", w: 520, h: 900, title: "" },
-  { thumb: "images/gallery/thumb/13.jpg", img: "images/gallery/full/13.jpg", w: 900, h: 513, title: "" },
-  { thumb: "images/gallery/thumb/14.jpg", img: "images/gallery/full/14.jpg", w: 634, h: 900, title: "" },
-  { thumb: "images/gallery/thumb/15.jpg", img: "images/gallery/full/15.jpg", w: 900, h: 900, title: "" },
-  { thumb: "images/gallery/thumb/16.jpg", img: "images/gallery/full/16.jpg", w: 643, h: 900, title: "" },
-  { thumb: "images/gallery/thumb/17.jpg", img: "images/gallery/full/17.jpg", w: 643, h: 900, title: "" },
-  { thumb: "images/gallery/thumb/18.jpg", img: "images/gallery/full/18.jpg", w: 634, h: 900, title: "" },
-  { thumb: "images/gallery/thumb/19.jpg", img: "images/gallery/full/19.jpg", w: 639, h: 900, title: "" },
-  { thumb: "images/gallery/thumb/20.jpg", img: "images/gallery/full/20.jpg", w: 643, h: 900, title: "" },
-  { thumb: "images/gallery/thumb/21.jpg", img: "images/gallery/full/21.jpg", w: 643, h: 900, title: "" },
-  { thumb: "images/gallery/thumb/22.jpg", img: "images/gallery/full/22.jpg", w: 643, h: 900, title: "" },
-  { thumb: "images/gallery/thumb/23.jpg", img: "images/gallery/full/23.jpg", w: 632, h: 900, title: "" },
-  { thumb: "images/gallery/thumb/24.jpg", img: "images/gallery/full/24.jpg", w: 675, h: 900, title: "" },
-  { thumb: "images/gallery/thumb/25.jpg", img: "images/gallery/full/25.jpg", w: 900, h: 900, title: "" },
-  { thumb: "images/gallery/thumb/26.jpg", img: "images/gallery/full/26.jpg", w: 900, h: 600, title: "" },
-  { thumb: "images/gallery/thumb/27.jpg", img: "images/gallery/full/27.jpg", w: 900, h: 900, title: "" }
+  { thumb: "images/gallery/thumb/01.jpg", img: "images/gallery/full/01.jpg", w: 2329, h: 2400, title: "" },
+  { thumb: "images/gallery/thumb/02.jpg", img: "images/gallery/full/02.jpg", w: 2400, h: 1609, title: "" },
+  { thumb: "images/gallery/thumb/03.jpg", img: "images/gallery/full/03.jpg", w: 2400, h: 1279, title: "" },
+  { thumb: "images/gallery/thumb/04.jpg", img: "images/gallery/full/04.jpg", w: 1811, h: 2400, title: "" },
+  { thumb: "images/gallery/thumb/05.jpg", img: "images/gallery/full/05.jpg", w: 2287, h: 1174, title: "" },
+  { thumb: "images/gallery/thumb/06.jpg", img: "images/gallery/full/06.jpg", w: 2015, h: 2400, title: "" },
+  { thumb: "images/gallery/thumb/07.jpg", img: "images/gallery/full/07.jpg", w: 1623, h: 2400, title: "" },
+  { thumb: "images/gallery/thumb/08.jpg", img: "images/gallery/full/08.jpg", w: 1280, h: 720, title: "" },
+  { thumb: "images/gallery/thumb/09.jpg", img: "images/gallery/full/09.jpg", w: 1280, h: 822, title: "" },
+  { thumb: "images/gallery/thumb/10.jpg", img: "images/gallery/full/10.jpg", w: 1280, h: 807, title: "" },
+  { thumb: "images/gallery/thumb/11.jpg", img: "images/gallery/full/11.jpg", w: 1668, h: 2037, title: "" },
+  { thumb: "images/gallery/thumb/12.jpg", img: "images/gallery/full/12.jpg", w: 1385, h: 2400, title: "" },
+  { thumb: "images/gallery/thumb/13.jpg", img: "images/gallery/full/13.jpg", w: 1280, h: 730, title: "" },
+  { thumb: "images/gallery/thumb/14.jpg", img: "images/gallery/full/14.jpg", w: 1692, h: 2400, title: "" },
+  { thumb: "images/gallery/thumb/15.jpg", img: "images/gallery/full/15.jpg", w: 1346, h: 1346, title: "" },
+  { thumb: "images/gallery/thumb/16.jpg", img: "images/gallery/full/16.jpg", w: 768, h: 1075, title: "" },
+  { thumb: "images/gallery/thumb/17.jpg", img: "images/gallery/full/17.jpg", w: 768, h: 1075, title: "" },
+  { thumb: "images/gallery/thumb/18.jpg", img: "images/gallery/full/18.jpg", w: 1692, h: 2400, title: "" },
+  { thumb: "images/gallery/thumb/19.jpg", img: "images/gallery/full/19.jpg", w: 1704, h: 2400, title: "" },
+  { thumb: "images/gallery/thumb/20.jpg", img: "images/gallery/full/20.jpg", w: 768, h: 1075, title: "" },
+  { thumb: "images/gallery/thumb/21.jpg", img: "images/gallery/full/21.jpg", w: 768, h: 1075, title: "" },
+  { thumb: "images/gallery/thumb/22.jpg", img: "images/gallery/full/22.jpg", w: 768, h: 1075, title: "" },
+  { thumb: "images/gallery/thumb/23.jpg", img: "images/gallery/full/23.jpg", w: 1685, h: 2400, title: "" },
+  { thumb: "images/gallery/thumb/24.jpg", img: "images/gallery/full/24.jpg", w: 1800, h: 2400, title: "" },
+  { thumb: "images/gallery/thumb/25.jpg", img: "images/gallery/full/25.jpg", w: 2400, h: 2400, title: "" },
+  { thumb: "images/gallery/thumb/26.jpg", img: "images/gallery/full/26.jpg", w: 2400, h: 1600, title: "" },
+  { thumb: "images/gallery/thumb/27.jpg", img: "images/gallery/full/27.jpg", w: 2000, h: 2000, title: "" }
 ];
-/* ====== ДАЛЬШЕ МЕНЯТЬ НЕ НУЖНО ====== */
+/* ====== RENDER THE SITE ====== */
 
 const $ = s => document.querySelector(s);
 const page = document.body.dataset.page;
@@ -76,48 +71,170 @@ const ph = () => "data:image/svg+xml," + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="800" height="600" fill="#f2f2f2"/></svg>');
 const img = (src, alt = "") => `<img src="${src}" alt="${alt}" loading="lazy" onerror="this.onerror=null;this.src='${ph()}'">`;
 
-$("#top").innerHTML = `<div class="id"><div class="name">${SITE.name}</div><div class="contacts">${
-  SITE.contacts.map(c => `<a href="${c.href}">${c.label}</a>`).join("")}</div></div>`;
+const nav = [
+  ["index.html", "about", "about"],
+  ["projects.html", "projects", "projects"],
+  ["gallery.html", "gallery", "gallery"]
+];
+$("#top").innerHTML = `
+  <div class="identity">
+    <a class="name" href="index.html">${SITE.name} / ${SITE.alias}</a>
+    <div class="contacts">${SITE.contacts.map(c =>
+      `<a href="${c.href}">${c.label}</a>`
+    ).join("")}</div>
+  </div>
+  <a class="telegram-link" href="${SITE.telegram}" target="_blank" rel="noopener noreferrer" aria-label="telegram">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="12" fill="currentColor"/>
+      <path fill="white" d="M5 11.5 18.4 6.3c.6-.2.9.2.7.9l-2.3 10.7c-.1.6-.5.8-1 .5l-3.5-2.6-1.7 1.6c-.2.2-.3.3-.6.3l.3-3.5 6.3-5.7c.2-.2-.1-.3-.4-.1l-7.8 4.9-3.4-1.1c-.7-.2-.7-.5 0-.7Z"/>
+    </svg>
+  </a>`;
 
-const nav = [["index.html", "Обо мне", "about"], ["projects.html", "Проекты", "projects"], ["gallery.html", "Галерея", "gallery"]];
-$("#nav").innerHTML = nav.map(([h, t, k]) =>
-  `<a href="${h}"${k === page || (page === "project" && k === "projects") ? ' aria-current="page"' : ""}>${t}</a>`).join("");
+$("#nav").innerHTML = nav.map(([href, label, key]) =>
+  `<a href="${href}"${key === page || (page === "project" && key === "projects") ? ' aria-current="page"' : ""}>${label}</a>`
+).join("");
 
 const main = $("#main");
+const projectCards = () => `<div class="grid">${PROJECTS.map(p =>
+  `<a class="card" href="project.html?id=${p.id}">
+    ${img(p.cover)}
+    <strong>${p.title}</strong>
+  </a>`).join("")}</div>`;
 
 if (page === "about") {
-  document.title = SITE.name;
-  main.innerHTML = `<div class="about"><div>${SITE.about.text.map(t => `<p>${t}</p>`).join("")}</div>${
-    img(SITE.about.portrait, SITE.name).replace("<img", '<img class="portrait"')}</div>`;
+  document.title = SITE.name + " — " + SITE.alias;
+  const featured = GALLERY[SITE.about.featured];
+  main.innerHTML = `<section class="about">
+    <div>
+      <h1>${SITE.about.role}</h1>
+      <p>${SITE.about.text}</p>
+    </div>
+    <a class="featured-art" href="gallery.html?work=${SITE.about.featured + 1}" aria-label="view artwork in the gallery">
+      <img src="${featured.img}" width="${featured.w}" height="${featured.h}" fetchpriority="high"
+           alt="${featured.title || "blue lizard with orange accents on a black background"}">
+    </a>
+  </section>`;
 }
 
 if (page === "projects") {
-  document.title = "Проекты — " + SITE.name;
-  main.innerHTML = `<div class="grid">${PROJECTS.map(p =>
-    `<a class="card" href="project.html?id=${p.id}">${img(p.cover, p.title)}<b>${p.title}</b><span>${p.year}</span></a>`).join("")}</div>`;
+  document.title = "projects — " + SITE.name;
+  main.innerHTML = `<h1 class="visually-hidden">projects</h1>${projectCards()}`;
 }
 
 if (page === "project") {
   const p = PROJECTS.find(x => x.id === new URLSearchParams(location.search).get("id")) || PROJECTS[0];
   document.title = p.title + " — " + SITE.name;
-  main.innerHTML = `<article class="project"><h1>${p.title}</h1>${[p.year, p.role].filter(Boolean).length ? `<p class="meta">${[p.year, p.role].filter(Boolean).join(", ")}</p>` : ""}
-    <p class="lead">${p.intro}</p>${p.blocks.map(b => b.interactive ? `<div class="${b.interactive}" data-${b.interactive}></div>` : b.img
-      ? `<figure>${img(b.img, b.caption || p.title)}${b.caption ? `<figcaption>${b.caption}</figcaption>` : ""}</figure>`
-      : `<p>${b.text}</p>`).join("")}<a class="back" href="projects.html">Все проекты</a></article>`;
+  main.innerHTML = `<article class="project">
+      <h1 class="page-title">${p.title}</h1>
+      ${[p.year, p.role].filter(Boolean).length ? `<p class="meta">${[p.year, p.role].filter(Boolean).join(", ")}</p>` : ""}
+      <p class="lead">${p.intro}</p>
+      ${p.blocks.map(b => b.interactive ? `<div class="${b.interactive}" data-${b.interactive}></div>` : b.img
+        ? `<figure>${img(b.img, b.caption || p.title)}${b.caption ? `<figcaption>${b.caption}</figcaption>` : ""}</figure>`
+        : `<p>${b.text}</p>`).join("")}
+      <a class="back" href="projects.html">&lt; all projects</a>
+  </article>`;
   if (window.initBakery) document.querySelectorAll("[data-bakery]").forEach(window.initBakery);
   if (window.initWardrobe) document.querySelectorAll("[data-wardrobe]").forEach(window.initWardrobe);
 }
 
 if (page === "gallery") {
-  document.title = "Галерея — " + SITE.name;
-  main.innerHTML = `<div class="masonry">${GALLERY.map((g, i) =>
-    `<figure><button data-i="${i}" aria-label="Открыть рисунок ${i + 1}">${img(g.thumb, g.title).replace("<img", `<img width="${g.w}" height="${g.h}"`)}</button></figure>`).join("")}</div>`;
-  const lb = $("#lb"), lbImg = lb.querySelector("img"), cap = lb.querySelector("p");
+  document.title = "gallery — " + SITE.name;
+  main.innerHTML = `<h1 class="visually-hidden">gallery</h1><div class="gallery-grid">${GALLERY.map((g, i) =>
+      `<figure><button type="button" data-i="${i}" aria-label="open artwork ${i + 1}">${img(g.thumb, g.title).replace("<img", `<img width="${g.w}" height="${g.h}"`)}</button></figure>`).join("")}</div>`;
+  const lb = $("#lb");
+  lb.innerHTML = `<button type="button" data-close aria-label="close">×</button>
+  <img class="lb-art" alt="">
+  <div class="lb-controls">
+    <button type="button" data-prev aria-label="previous artwork">&lt;</button>
+    <p class="lb-count" aria-live="polite"></p>
+    <button type="button" data-next aria-label="next artwork">&gt;</button>
+  </div>`;
+  const lbImg = $(".lb-art");
+  const cap = $(".lb-count");
   let cur = 0;
-  const show = i => { cur = (i + GALLERY.length) % GALLERY.length; const g = GALLERY[cur];
-    lbImg.src = g.img; lbImg.onerror = () => { lbImg.onerror = null; lbImg.src = ph(); }; lbImg.alt = g.title; cap.textContent = g.title || ""; };
-  main.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { show(+b.dataset.i); lb.showModal(); } });
-  lb.addEventListener("click", () => lb.close());
-  document.addEventListener("keydown", e => { if (!lb.open) return;
-    if (e.key === "ArrowRight") show(cur + 1); if (e.key === "ArrowLeft") show(cur - 1); });
+
+  function show(i) {
+    cur = (i + GALLERY.length) % GALLERY.length;
+    const g = GALLERY[cur];
+    lb.style.setProperty("--art-native-width", `${g.w}px`);
+    lb.style.setProperty("--art-aspect", g.w / g.h);
+    lbImg.width = g.w;
+    lbImg.height = g.h;
+    lbImg.alt = g.title || `artwork ${cur + 1}`;
+    lbImg.onerror = () => {
+      lbImg.onerror = null;
+      lb.style.setProperty("--art-native-width", "800px");
+      lb.style.setProperty("--art-aspect", 800 / 600);
+      lbImg.src = ph();
+    };
+    lbImg.src = g.img;
+    cap.textContent = g.title || `${cur + 1} / ${GALLERY.length}`;
+  }
+
+  function openWork(i) {
+    show(i);
+    lb.showModal();
+  }
+
+  main.addEventListener("click", e => {
+    const button = e.target.closest("[data-i]");
+    if (button) openWork(Number(button.dataset.i));
+  });
+  $("[data-close]").addEventListener("click", () => lb.close());
+  $("[data-prev]").addEventListener("click", () => show(cur - 1));
+  $("[data-next]").addEventListener("click", () => show(cur + 1));
+  lb.addEventListener("click", e => { if (e.target === lb || e.target === lbImg) lb.close(); });
+  lb.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") show(cur + 1);
+    if (e.key === "ArrowLeft") show(cur - 1);
+  });
+
+  const requested = Number(new URLSearchParams(location.search).get("work"));
+  if (Number.isInteger(requested) && requested > 0 && requested <= GALLERY.length) {
+    openWork(requested - 1);
+  }
 }
+
+document.body.insertAdjacentHTML("beforeend", `
+  <div class="star-field">
+    <div class="star-drift">
+      <button class="floating-star" type="button" aria-label="catch the floating star">
+        <img src="assets/chrome-star.webp" alt="" width="480" height="480" draggable="false">
+      </button>
+    </div>
+  </div>`);
+
+const driftingStar = $(".star-drift");
+const star = $(".floating-star");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+async function dropStar() {
+  if (driftingStar.classList.contains("falling")) return;
+  driftingStar.classList.add("falling");
+  star.setAttribute("aria-disabled", "true");
+
+  const distance = Math.max(0, innerHeight - star.getBoundingClientRect().bottom - 12);
+  const bounce = Math.min(24, distance * .15);
+  const frames = reducedMotion.matches ? [{ opacity: 1 }, { opacity: 0 }] : [
+    { transform: "none", offset: 0, easing: "cubic-bezier(.5,.04,.86,.52)" },
+    { transform: `translateY(${distance}px) rotate(56deg)`, offset: .59, easing: "ease-out" },
+    { transform: `translateY(${distance - bounce}px) rotate(72deg)`, offset: .72, easing: "ease-in" },
+    { transform: `translateY(${distance}px) rotate(84deg)`, opacity: 1, offset: .83 },
+    { transform: `translateY(${distance}px) rotate(84deg)`, opacity: 0, offset: 1 }
+  ];
+
+  try {
+    await star.animate(frames, { duration: reducedMotion.matches ? 200 : 1150, fill: "backwards" }).finished;
+  } finally {
+    driftingStar.classList.remove("falling");
+    star.removeAttribute("aria-disabled");
+    star.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320 });
+  }
+}
+
+star.addEventListener("pointerdown", event => {
+  if (event.pointerType !== "mouse" || !event.isPrimary || event.button !== 0) return;
+  event.preventDefault();
+  dropStar();
+});
+star.addEventListener("click", dropStar);
