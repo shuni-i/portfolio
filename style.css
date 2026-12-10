@@ -19,6 +19,14 @@ body {
   font-synthesis: none;
   text-transform: lowercase;
 }
+body[data-project="pekarnya-prizov"] { --paper: #ffdff1; }
+body[data-project="scratch-programming"] {
+  --paper: #030b35;
+  --ink: #f2f5ff;
+  --mute: #bdc9ed;
+  --blue: #55edff;
+  --blue-shadow: #b6f7ff;
+}
 a { color: inherit; text-decoration: none; }
 button { color: inherit; font: inherit; text-transform: inherit; }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
@@ -69,6 +77,7 @@ main { min-width: 0; }
 }
 .telegram-link svg { display: block; width: 28px; height: 28px; }
 .telegram-link:hover { color: var(--blue-shadow); }
+body[data-project="scratch-programming"] .telegram-link path { fill: var(--paper); }
 
 .layout {
   display: grid;
@@ -121,6 +130,7 @@ main { min-width: 0; }
 }
 .card strong { display: block; margin-top: 9px; font-weight: 400; }
 .card:hover strong, .back:hover { color: var(--blue); text-decoration: underline; text-underline-offset: .2em; }
+.card[data-project="scratch-programming"] img { object-fit: contain; background: #030b35; }
 
 .project p { max-width: 67ch; margin: 0 0 1.2em; }
 .project .meta, .project figcaption { color: var(--mute); font-size: 15px; }
@@ -128,6 +138,19 @@ main { min-width: 0; }
 .project figure { margin: 0 0 28px; }
 .project figcaption { margin-top: 7px; }
 .back { display: inline-block; margin-top: 22px; color: var(--mute); }
+
+/* Scratch portfolio artboards and media */
+body[data-project="scratch-programming"] .project { max-width: 1120px; margin-inline: auto; }
+body[data-project="scratch-programming"] .project figure { margin: 0; }
+body[data-project="scratch-programming"] .project figure img { width: 100%; }
+.project-video { padding-block: clamp(10px, 2vw, 22px); }
+.project-video video {
+  display: block;
+  width: 92%;
+  height: auto;
+  margin-inline: auto;
+  background: #110739;
+}
 
 .gallery-grid {
   --art-gap: clamp(10px, 1.5vw, 20px);
@@ -305,15 +328,17 @@ main { min-width: 0; }
 
 /* Prize bakery interaction */
 .bakery{margin:8px 0 28px}
+body[data-project="pekarnya-prizov"] .project .lead{margin-bottom:10px}
 .bk-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;color:var(--mute);font-size:13px}
 .bk-btns{display:flex;gap:8px}
 .bk-btns button{font:600 16px/1.2 var(--site-font);color:var(--ink);background:var(--silver);border:1px solid var(--ink);padding:8px 12px;cursor:pointer;box-shadow:inset 1px 1px white, 2px 2px var(--ink)}
 .bk-btns button:hover{background:var(--orange)}
-.bk-panel{background:#ffdff0;padding:clamp(8px,3vw,32px) 0}
-.bk-stage{position:relative;max-width:1080px;margin:0 auto}
+.bk-panel{background:var(--paper)}
+.bk-stage{position:relative;max-width:min(460px,49svh);margin:0 auto}
 .bk-stage.hot{cursor:pointer}
 .bk-band{display:block;width:100%;height:auto}
 .bk-sil{position:absolute;display:block;max-width:none;transform-origin:50% 85%;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.9,.3,1.3);pointer-events:none}
 .bk-sil.gone{opacity:0;transform:scale(1.1);visibility:hidden;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.9,.3,1.3),visibility 0s .45s}
+@media (max-width:760px){.bk-stage{max-width:420px}}
 @media (prefers-reduced-motion:reduce){.bk-sil,.bk-sil.gone{transition:none}}
 

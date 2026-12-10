@@ -14,14 +14,16 @@ const SITE = {
 };
 
 // Store project images in images/projects/.
+const SCRATCH_ASSETS = "images/projects/scratch/";
+const scratchSlide = (name, h, alt) => ({ img: `${SCRATCH_ASSETS}${name}.webp`, w: 1600, h, alt });
+
 const PROJECTS = [
   { id: "pekarnya-prizov", title: "prize bakery", year: "", role: "",
     cover: "images/projects/bakery-cover.jpg",
-    intro: "an interactive promo where students collect characters living on different floors of a bakery.",
+    intro: "collect characters across the bakery’s floors. select a silhouette to reveal one.",
     blocks: [
-      { img: "images/projects/bakery-hero.webp", caption: "original promo screen" },
-      { text: "select a silhouette to reveal the character." },
-      { interactive: "bakery" }
+      { interactive: "bakery" },
+      { img: "images/projects/bakery-hero.webp", caption: "original promo screen" }
     ] },
   { id: "metagame-kostyumy", title: "metagame: costumes and assets", year: "", role: "",
     cover: "images/projects/wardrobe-cover.jpg",
@@ -29,6 +31,26 @@ const PROJECTS = [
     blocks: [
       { interactive: "wardrobe" },
       { text: "pick a full outfit or mix and match tops, pants, hats, and weapons. use the appearance tab to change the hairstyle and hair color." }
+    ] },
+  { id: "scratch-programming", title: "scratch programming",
+    cover: SCRATCH_ASSETS + "cover.webp",
+    intro: "an interactive uchi.ru course that teaches visual programming through a space adventure.",
+    blocks: [
+      scratchSlide("cover", 1012, "scratch programming cover with cody, bloxy, and their spaceship"),
+      scratchSlide("course", 559, "course introduction: students learn to build algorithms and their own scratch projects"),
+      scratchSlide("cody", 763, "cody, the young inventor who sets out to stop glitchotron"),
+      scratchSlide("cody-expressions", 607, "five expressions for cody"),
+      scratchSlide("bloxy", 763, "bloxy, cody’s robot companion and mission guide"),
+      scratchSlide("bloxy-expressions", 798, "four expressions for bloxy"),
+      { video: SCRATCH_ASSETS + "trailer.mp4", poster: SCRATCH_ASSETS + "cover.webp", title: "scratch trailer", optional: true },
+      scratchSlide("glitchotron", 1420, "glitchotron, the computer virus and antagonist"),
+      scratchSlide("level-1", 1004, "level 1: spaceship, asteroids, and planet illustrations"),
+      scratchSlide("level-2", 1004, "level 2: an alien landscape and six frog color variants"),
+      scratchSlide("level-3", 1004, "level 3: block breaker and flying game assets"),
+      scratchSlide("level-4", 1004, "level 4: mazes, robots, and power-ups"),
+      scratchSlide("level-5", 1122, "level 5: alien sprites and the final encounter with glitchotron"),
+      { video: SCRATCH_ASSETS + "gameplay.mp4", poster: SCRATCH_ASSETS + "gameplay-poster.webp", title: "scratch gameplay" },
+      scratchSlide("credits", 503, "uchi.ru")
     ] }
 ];
 
@@ -96,10 +118,29 @@ $("#nav").innerHTML = nav.map(([href, label, key]) =>
 
 const main = $("#main");
 const projectCards = () => `<div class="grid">${PROJECTS.map(p =>
-  `<a class="card" href="project.html?id=${p.id}">
+  `<a class="card" data-project="${p.id}" href="project.html?id=${p.id}">
     ${img(p.cover)}
     <strong>${p.title}</strong>
   </a>`).join("")}</div>`;
+
+function projectBlock(block, projectTitle) {
+  if (block.interactive) return `<div class="${block.interactive}" data-${block.interactive}></div>`;
+  if (block.video) {
+    const source = block.optional ? `data-src="${block.video}"` : `src="${block.video}"`;
+    return `<figure class="project-video"${block.optional ? " hidden" : ""}>
+      <video ${source} poster="${block.poster}" aria-label="${block.title}"
+             width="1280" height="800" preload="${block.optional ? "metadata" : "none"}" controls playsinline></video>
+    </figure>`;
+  }
+  if (block.img) {
+    const image = img(block.img, block.alt || block.caption || projectTitle);
+    const media = block.w && block.h
+      ? image.replace("<img", `<img width="${block.w}" height="${block.h}"`)
+      : image;
+    return `<figure>${media}${block.caption ? `<figcaption>${block.caption}</figcaption>` : ""}</figure>`;
+  }
+  return `<p>${block.text}</p>`;
+}
 
 if (page === "about") {
   document.title = SITE.name + " — " + SITE.alias;
@@ -123,18 +164,22 @@ if (page === "projects") {
 
 if (page === "project") {
   const p = PROJECTS.find(x => x.id === new URLSearchParams(location.search).get("id")) || PROJECTS[0];
+  const scratch = p.id === "scratch-programming";
+  document.body.dataset.project = p.id;
   document.title = p.title + " — " + SITE.name;
   main.innerHTML = `<article class="project">
-      <h1 class="page-title">${p.title}</h1>
+      <h1 class="${scratch ? "visually-hidden" : "page-title"}">${p.title}</h1>
       ${[p.year, p.role].filter(Boolean).length ? `<p class="meta">${[p.year, p.role].filter(Boolean).join(", ")}</p>` : ""}
-      <p class="lead">${p.intro}</p>
-      ${p.blocks.map(b => b.interactive ? `<div class="${b.interactive}" data-${b.interactive}></div>` : b.img
-        ? `<figure>${img(b.img, b.caption || p.title)}${b.caption ? `<figcaption>${b.caption}</figcaption>` : ""}</figure>`
-        : `<p>${b.text}</p>`).join("")}
+      <p class="${scratch ? "visually-hidden" : "lead"}">${p.intro}</p>
+      ${p.blocks.map(b => projectBlock(b, p.title)).join("")}
       <a class="back" href="projects.html">&lt; all projects</a>
   </article>`;
   if (window.initBakery) document.querySelectorAll("[data-bakery]").forEach(window.initBakery);
   if (window.initWardrobe) document.querySelectorAll("[data-wardrobe]").forEach(window.initWardrobe);
+  main.querySelectorAll("video[data-src]").forEach(video => {
+    video.addEventListener("loadedmetadata", () => { video.parentElement.hidden = false; }, { once: true });
+    video.src = video.dataset.src;
+  });
 }
 
 if (page === "gallery") {
