@@ -18,9 +18,9 @@ const SCRATCH_ASSETS = "images/projects/scratch/";
 const scratchSlide = (name, h, alt) => ({ img: `${SCRATCH_ASSETS}${name}.webp`, w: 1600, h, alt });
 
 const PROJECTS = [
-  { id: "pekarnya-prizov", title: "prize bakery", year: "", role: "",
+  { id: "pekarnya-prizov", title: "zveromania", year: "", role: "",
     cover: "images/projects/bakery-cover.jpg",
-    intro: "collect characters across the bakery’s floors. select a silhouette to reveal one.",
+    intro: "explore three themed houses. select a silhouette to reveal its character.",
     blocks: [
       { interactive: "bakery" },
       { img: "images/projects/bakery-hero.webp", caption: "original promo screen" }

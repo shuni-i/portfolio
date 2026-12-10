@@ -19,7 +19,13 @@ body {
   font-synthesis: none;
   text-transform: lowercase;
 }
-body[data-project="pekarnya-prizov"] { --paper: #ffdff1; }
+body[data-project="pekarnya-prizov"] {
+  --paper: #ffdff1;
+  background-image: url("images/projects/bakery/backdrop.webp"), url("images/projects/bakery/sprinkles.webp");
+  background-position: center top, center top;
+  background-size: 100% auto;
+  background-repeat: no-repeat, repeat-y;
+}
 body[data-project="scratch-programming"] {
   --paper: #030b35;
   --ink: #f2f5ff;
@@ -80,9 +86,11 @@ main { min-width: 0; }
 body[data-project="scratch-programming"] .telegram-link path { fill: var(--paper); }
 
 .layout {
+  --nav-width: clamp(120px, 12vw, 172px);
+  --nav-gap: clamp(20px, 2.3vw, 32px);
   display: grid;
-  grid-template-columns: clamp(135px, 14vw, 200px) minmax(0, 1fr);
-  gap: 40px;
+  grid-template-columns: var(--nav-width) minmax(0, 1fr);
+  gap: var(--nav-gap);
   padding-block: 12px 96px;
 }
 .nav {
@@ -321,13 +329,13 @@ body[data-project="scratch-programming"] .project figure img { width: 100%; }
   .top { justify-content: space-between; padding-top: 20px; }
   .identity { text-align: left; }
   .contacts { justify-content: flex-start; }
-  .layout { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: 16px 56px; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-block: 16px 56px; }
   .nav {
     position: relative;
     top: auto;
     flex-direction: row;
     flex-wrap: wrap;
-    gap: 8px 20px;
+    gap: 8px 16px;
     padding: 0 0 12px;
     border-bottom: 1px solid #e8e8e8;
   }
@@ -349,6 +357,73 @@ body[data-project="scratch-programming"] .project figure img { width: 100%; }
   .gallery-grid { column-width: auto; column-count: 1; }
 }
 
+
+body[data-zveromania-skin="winter"] {
+  --paper: #c8f0ff;
+  background-image: url("images/projects/bakery/skins/winter-backdrop.webp"), url("images/projects/bakery/skins/winter-snow.webp");
+  background-repeat: no-repeat, repeat-y;
+}
+
+body[data-project="pekarnya-prizov"] .nav a { background: transparent; }
+body[data-zveromania-skin="winter"] :is(
+  .identity, .contacts, .project > h1, .project > .lead, .nav a, .bk-skin-switcher h2, .bk-count
+) {
+  color: #fff;
+  text-shadow: 0 1px 2px #0f195f, 0 0 4px #0f195f;
+}
+body[data-zveromania-skin="winter"] :is(.contacts a, .name, .nav a):hover,
+body[data-zveromania-skin="winter"] .nav a[aria-current] { color: #c8f0ff; }
+
+body[data-zveromania-skin="sport"] {
+  --paper: #f6fbff;
+  background-image: url("images/projects/bakery/skins/sport-paper.webp");
+  background-position: center top;
+  background-repeat: repeat;
+  background-size: clamp(640px, 100vw, 1280px) auto;
+}
+
+.bk-skin-switcher { margin: 0 0 22px; text-transform: none; }
+.bk-skin-switcher h2 { margin: 0 0 9px; font-size: clamp(15px, 2vw, 21px); font-weight: 400; }
+.bk-skin-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.bk-skin-options button {
+  min-height: 38px;
+  padding: 6px 15px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 2px 2px var(--ink);
+  cursor: pointer;
+}
+.bk-skin-options button:hover { background: var(--placeholder); }
+.bk-skin-options button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.bk-skin-view[hidden] { display: none; }
+.bk-skin-logo {
+  width: auto;
+  height: auto;
+  max-width: min(100%, 450px);
+  max-height: clamp(96px, 10vw, 145px);
+  margin: 0 auto 15px;
+}
+
+.bk-house { width: min(100%, 720px); margin-inline: auto; }
+@media (min-width: 761px) {
+  .bakery :is(.bk-stage, .bk-house, .bk-skin-logo) {
+    position: relative;
+    inset-inline-start: calc((var(--nav-width) + var(--nav-gap)) / -2);
+  }
+}
+.bk-house-band { width: 100%; height: auto; }
+.bk-house-floor { position: relative; }
+.bk-house.hot { cursor: pointer; }
+.bk-house-character {
+  position: absolute;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: none;
+}
+.bk-house-sprite { width: 100%; height: 100%; object-fit: contain; }
+
 /* Prize bakery interaction */
 .bakery{margin:8px 0 28px}
 body[data-project="pekarnya-prizov"] .project .lead{margin-bottom:10px}
@@ -356,12 +431,11 @@ body[data-project="pekarnya-prizov"] .project .lead{margin-bottom:10px}
 .bk-btns{display:flex;gap:8px}
 .bk-btns button{font:600 16px/1.2 var(--site-font);color:var(--ink);background:var(--silver);border:1px solid var(--ink);padding:8px 12px;cursor:pointer;box-shadow:inset 1px 1px white, 2px 2px var(--ink)}
 .bk-btns button:hover{background:var(--orange)}
-.bk-panel{background:var(--paper)}
-.bk-stage{position:relative;max-width:min(460px,49svh);margin:0 auto}
+.bk-panel{background:transparent}
+.bk-stage{position:relative;max-width:720px;margin:0 auto}
 .bk-stage.hot{cursor:pointer}
 .bk-band{display:block;width:100%;height:auto}
 .bk-sil{position:absolute;display:block;max-width:none;transform-origin:50% 85%;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.9,.3,1.3);pointer-events:none}
 .bk-sil.gone{opacity:0;transform:scale(1.1);visibility:hidden;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.9,.3,1.3),visibility 0s .45s}
-@media (max-width:760px){.bk-stage{max-width:420px}}
 @media (prefers-reduced-motion:reduce){.bk-sil,.bk-sil.gone{transition:none}}
 
