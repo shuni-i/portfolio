@@ -1,6 +1,6 @@
 /* ====== EDIT SITE CONTENT HERE ====== */
 const SITE = {
-  name: "alexandra shchedrova",
+  name: "alexandra shedrova",
   alias: "shuni",
   telegram: "https://t.me/shuni_i",
   contacts: [
