@@ -154,13 +154,24 @@ body[data-project="scratch-programming"] .project figure img { width: 100%; }
 
 .gallery-grid {
   --art-gap: clamp(10px, 1.5vw, 20px);
+  position: relative;
+  z-index: 2;
   column-width: 350px;
   column-gap: var(--art-gap);
+  line-height: 0;
+  pointer-events: none;
 }
+
 .gallery-grid figure {
-  margin: 0 0 var(--art-gap);
+  display: inline-block;
+  vertical-align: top;
+  width: 100%;
+  margin: 0;
+  padding-bottom: var(--art-gap);
+  -webkit-column-break-inside: avoid;
   break-inside: avoid;
 }
+
 .gallery-grid button {
   display: block;
   width: 100%;
@@ -168,12 +179,24 @@ body[data-project="scratch-programming"] .project figure img { width: 100%; }
   border: 0;
   background: transparent;
   cursor: zoom-in;
+  pointer-events: auto;
 }
-.gallery-grid button:hover { outline: 1px solid var(--blue); outline-offset: 2px; }
-.gallery-grid img { width: 100%; height: auto; }
-.featured-art, .card, .gallery-grid button, .project > * {
+
+.gallery-grid button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+
+.gallery-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.featured-art, .card, .project > * {
   position: relative;
   z-index: 2;
+}
 }
 
 .star-field {
