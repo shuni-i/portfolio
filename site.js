@@ -244,7 +244,7 @@ document.body.insertAdjacentHTML("beforeend", `
   <div class="star-field">
     <div class="star-drift">
       <button class="floating-star" type="button" aria-label="catch the floating star">
-        <img src="assets/chrome-star.webp" alt="" width="480" height="480" draggable="false">
+        <img src="assets/star.webp" alt="" width="480" height="480" draggable="false">
       </button>
     </div>
   </div>`);
