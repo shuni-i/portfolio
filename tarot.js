@@ -137,26 +137,41 @@
     status.textContent = future ? "Расклад открыт" : "Карта дня открыта";
   }
 
-  function drawGallery() {
-    galleryButtons.replaceChildren(...cards.map(card => {
-      const button = newElement("button", "", "");
-      button.type = "button";
+  function drawGallery(openAll = false) {
+  galleryButtons.replaceChildren(...cards.map(card => {
+    const button = newElement("button");
+    button.type = "button";
+
+    function revealCard(eager) {
+      button.dataset.revealed = "true";
+      button.setAttribute("aria-label", "Увеличить: " + card.title);
+      button.replaceChildren(cardImage(card, eager));
+    }
+
+    if (openAll) {
+      revealCard(false);
+    } else {
       button.setAttribute("aria-label", "Перевернуть карту " + card.title);
       button.append(cardBack(true));
-      button.addEventListener("click", () => {
-        if (!button.dataset.revealed) {
-          button.dataset.revealed = "true";
-          button.setAttribute("aria-label", "Увеличить: " + card.title);
-          button.replaceChildren(cardImage(card, true));
-          return;
-        }
-        $("#tarot-detail").replaceChildren(cardImage(card, true), newElement("p", "", card.title));
-        lightbox.showModal();
-      });
-      return button;
-    }));
-  }
+    }
 
+    button.addEventListener("click", () => {
+      if (!button.dataset.revealed) {
+        revealCard(true);
+        return;
+      }
+      $("#tarot-detail").replaceChildren(
+        cardImage(card, true),
+        newElement("p", "", card.title)
+      );
+      lightbox.showModal();
+    });
+
+    return button;
+  }));
+}
+
+$("#tarot-reveal-all").addEventListener("click", () => drawGallery(true));
   $("#tarot-decks").hidden = enabled.length < 2;
   if (!enabled.length) {
     for (const button of root.querySelectorAll("[data-tarot-action]")) button.disabled = true;
