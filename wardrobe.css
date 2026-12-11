@@ -291,5 +291,8 @@
   .wardrobe-viewport .wardrobe-char {
     left: 38.14%;
     top: 92.5%;
+    .wardrobe-fit[data-mode="appearance"] .wardrobe-viewport .wardrobe-char {
+  scale: -1.17 1.17;
+}
   }
 }
