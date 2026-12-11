@@ -1,6 +1,6 @@
 window.tarotConfig = {
   decks: [
-    { id: "deck-1", name: "cyberpunk", enabled: true, count: 0, format: "png", back: "back.png" },
+    { id: "deck-1", name: "cyberpunk", enabled: true, count: 55, format: "png", back: "back.png" },
     { id: "deck-2", name: "Колода 2", enabled: false, count: 0, format: "png", back: "back.png" }
   ],
   moods: {
