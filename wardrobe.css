@@ -299,7 +299,8 @@
   .wardrobe-modes .wardrobe-icon { width: 1.2em; height: 1.2em; }
 
   .wardrobe-stage {
-    --scene-height: clamp(390px, 136cqw, 560px);
+    --scene-size: clamp(390px, 136cqw, 560px);
+    --scene-height: calc(var(--scene-size) - 32px);
     position: relative;
     grid-template-rows: auto auto;
     margin-inline: calc(-1 * var(--wardrobe-pad));
@@ -321,7 +322,7 @@
   .wardrobe-viewport .wardrobe-char {
     left: 50.86%;
     top: calc(92.5% - var(--wardrobe-tab-band) * .075);
-    width: min(112%, calc(var(--scene-height) * .77));
+    width: min(112%, calc(var(--scene-size) * .77));
     height: auto;
     aspect-ratio: 640 / 704;
     scale: -1 1;
