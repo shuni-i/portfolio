@@ -1,7 +1,7 @@
 window.tarotConfig = {
   decks: [
-    { id: "deck-1", name: "Колода 1", enabled: true, count: 0, format: "webp", back: "back.webp" },
-    { id: "deck-2", name: "Колода 2", enabled: true, count: 0, format: "webp", back: "back.webp" }
+    { id: "deck-1", name: "cyberpunk", enabled: true, count: 0, format: "png", back: "back.png" },
+    { id: "deck-2", name: "Колода 2", enabled: false, count: 0, format: "png", back: "back.png" }
   ],
   moods: {
     kind: { title: "Добрый", text: "Вселенная принесла тебе плед. Согрейся, а подвиги подождут.", mark: "♥" },
