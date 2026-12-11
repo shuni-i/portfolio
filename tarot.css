@@ -108,7 +108,7 @@
   display: grid;
   place-items: center;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: 20px;
   aspect-ratio: 800 / 1232;
 }
 .tarot-card-back, .tarot-project-cover {
@@ -213,4 +213,16 @@
   background: radial-gradient(ellipse, #c163cb, transparent 57%),
     repeating-conic-gradient(from 45deg, #42217c 0 25%, #542389 0 50%) 50% / 24px 24px,
     #361e73;
+}
+.tarot .tarot-card-back:not(.has-image),
+.tarot .tarot-face:not(.has-image),
+.tarot[data-tarot-deck="deck-2"] .tarot-card-back:not(.has-image) {
+  background: #edf0ff;
+}
+
+.tarot-card-back > span,
+.tarot-face > .tarot-mark,
+.tarot-card-back:not(.has-image)::after,
+.tarot-face:not(.has-image)::before {
+  display: none;
 }
