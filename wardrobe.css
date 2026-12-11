@@ -300,7 +300,7 @@
 
   .wardrobe-stage {
     --scene-size: clamp(390px, 136cqw, 560px);
-    --scene-height: calc(var(--scene-size) - 32px);
+    --scene-height: calc(var(--scene-size) - clamp(46px, 23cqw - 18px, 72px));
     position: relative;
     grid-template-rows: auto auto;
     margin-inline: calc(-1 * var(--wardrobe-pad));
