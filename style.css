@@ -21,10 +21,13 @@ body {
 }
 body[data-project="pekarnya-prizov"] {
   --paper: #ffdff1;
-  background-image: url("images/projects/bakery/backdrop.webp"), url("images/projects/bakery/sprinkles.webp");
-  background-position: center top, center top;
-  background-size: 100% auto;
-  background-repeat: no-repeat, repeat-y;
+  --skin-art: url("images/projects/bakery/backdrop.svg"), url("images/projects/bakery/sprinkles.svg");
+  --skin-scale: 100% auto;
+  --skin-repeat: no-repeat, repeat-y;
+  background-image: var(--skin-art);
+  background-position: center top;
+  background-size: var(--skin-scale);
+  background-repeat: var(--skin-repeat);
 }
 body[data-project="scratch-programming"] {
   --paper: #030b35;
@@ -360,8 +363,7 @@ body[data-project="scratch-programming"] .project figure img { width: 100%; }
 
 body[data-zveromania-skin="winter"] {
   --paper: #c8f0ff;
-  background-image: url("images/projects/bakery/skins/winter-backdrop.webp"), url("images/projects/bakery/skins/winter-snow.webp");
-  background-repeat: no-repeat, repeat-y;
+  --skin-art: url("images/projects/bakery/skins/winter-backdrop.svg"), url("images/projects/bakery/skins/winter-snow.svg");
 }
 
 body[data-project="pekarnya-prizov"] .nav a { background: transparent; }
@@ -376,10 +378,9 @@ body[data-zveromania-skin="winter"] .nav a[aria-current] { color: #c8f0ff; }
 
 body[data-zveromania-skin="sport"] {
   --paper: #f6fbff;
-  background-image: url("images/projects/bakery/skins/sport-paper.webp");
-  background-position: center top;
-  background-repeat: repeat;
-  background-size: clamp(640px, 100vw, 1280px) auto;
+  --skin-art: url("images/projects/bakery/skins/sport-paper.svg");
+  --skin-scale: clamp(640px, 100vw, 1280px) auto;
+  --skin-repeat: repeat;
 }
 
 .bk-skin-switcher { margin: 0 0 22px; text-transform: none; }
@@ -397,10 +398,8 @@ body[data-zveromania-skin="sport"] {
 .bk-skin-options button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .bk-skin-view[hidden] { display: none; }
 .bk-skin-logo {
-  width: auto;
+  width: min(100%, 900px, calc(var(--logo-ratio) * clamp(192px, 20vw, 290px)));
   height: auto;
-  max-width: min(100%, 450px);
-  max-height: clamp(96px, 10vw, 145px);
   margin: 0 auto 15px;
 }
 
@@ -409,6 +408,33 @@ body[data-zveromania-skin="sport"] {
   .bakery :is(.bk-stage, .bk-house, .bk-skin-logo) {
     position: relative;
     inset-inline-start: calc((var(--nav-width) + var(--nav-gap)) / -2);
+  }
+}
+@media (max-width: 760px) {
+  body[data-project="pekarnya-prizov"] { background-image: none; }
+  body[data-zveromania-skin="winter"] :is(
+    .identity, .contacts, .project > h1, .project > .lead, .nav a, .bk-skin-switcher h2
+  ) {
+    color: var(--ink);
+    text-shadow: none;
+  }
+  body[data-zveromania-skin="winter"] :is(.contacts a, .name, .nav a):hover,
+  body[data-zveromania-skin="winter"] .nav a[aria-current] { color: var(--blue); }
+  .bk-skin-view {
+    position: relative;
+    isolation: isolate;
+    padding-top: 10px;
+  }
+  .bk-skin-view::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset: 0 -20px;
+    background-image: var(--skin-art);
+    background-position: center top;
+    background-size: var(--skin-scale);
+    background-repeat: var(--skin-repeat);
   }
 }
 .bk-house-band { width: 100%; height: auto; }

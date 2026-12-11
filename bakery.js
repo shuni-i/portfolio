@@ -250,6 +250,7 @@
         const banner = houseImage(logo.file, "bk-skin-logo");
         banner.width = logo.width;
         banner.height = logo.height;
+        banner.style.setProperty("--logo-ratio", logo.width / logo.height);
         banner.alt = logo.alt;
         banner.loading = "eager";
         view.prepend(banner);

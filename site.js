@@ -22,8 +22,7 @@ const PROJECTS = [
     cover: "images/projects/bakery-cover.jpg",
     intro: "explore three themed houses. select a silhouette to reveal its character.",
     blocks: [
-      { interactive: "bakery" },
-      { img: "images/projects/bakery-hero.webp", caption: "original promo screen" }
+      { interactive: "bakery" }
     ] },
   { id: "metagame-kostyumy", title: "metagame: costumes and assets", year: "", role: "",
     cover: "images/projects/wardrobe-cover.jpg",
