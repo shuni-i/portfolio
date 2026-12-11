@@ -292,3 +292,8 @@
     left: 38.14%;
     top: 92.5%;
 }
+  @container (min-width: 671px) {
+  .wardrobe-fit:not(:fullscreen) {
+    height: clamp(580px, 58cqw, 810px);
+  }
+}
