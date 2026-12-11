@@ -277,7 +277,7 @@
   top: 75.88%;
   translate: calc(-1 * var(--feet-x)) calc(-1 * var(--feet-y));
   transform-origin: var(--feet-x) var(--feet-y);
-  scale: -1.09 1.09;
+  scale: -1.417 1.417;
   pointer-events: none;
 }
 
