@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tarot — alexandra shchedrova</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tarot.css">
+  <script src="site.js" defer></script>
+  <script src="tarot-data.js" defer></script>
+  <script src="tarot.js" defer></script>
+</head>
+<body data-page="tarot">
+  <header class="top" id="top"></header>
+  <div class="layout">
+    <nav class="nav" id="nav" aria-label="Навигация"></nav>
+    <main id="main" class="tarot">
+      <header class="tarot-heading">
+        <h1>таро</h1>
+        <p>Выбери колоду и вытяни карту дня или три карты на будущее.</p>
+      </header>
+      <section class="tarot-window" aria-label="Гадание">
+        <div class="tarot-bar"><span>tarot.exe</span><a href="projects.html" aria-label="Вернуться к проектам">×</a></div>
+        <div class="tarot-workbench">
+          <div class="tarot-controls">
+            <fieldset class="tarot-decks" id="tarot-decks">
+              <legend>Колода</legend>
+              <div id="tarot-deck-options"></div>
+            </fieldset>
+            <div class="tarot-actions">
+              <button type="button" data-tarot-action="daily">Карта дня</button>
+              <button type="button" data-tarot-action="future">Расклад на будущее</button>
+              <button type="button" data-tarot-action="gallery" aria-controls="tarot-gallery" aria-expanded="false">Посмотреть колоду</button>
+            </div>
+            <p id="tarot-status" role="status"></p>
+          </div>
+          <div class="tarot-table">
+            <div class="tarot-stack" id="tarot-stack">
+              <button type="button" aria-label="Вытянуть карту дня" data-tarot-action="daily"></button>
+            </div>
+            <section id="tarot-reading" class="tarot-reading" aria-label="Вытянутые карты" hidden></section>
+          </div>
+        </div>
+      </section>
+      <section id="tarot-gallery" class="tarot-gallery" aria-labelledby="tarot-gallery-title" hidden>
+        <h2 id="tarot-gallery-title">вся колода</h2>
+        <div id="tarot-cards"></div>
+      </section>
+      <dialog id="tarot-lightbox" class="tarot-lightbox" aria-label="Просмотр карты">
+        <form method="dialog"><button type="submit" aria-label="Закрыть">×</button></form>
+        <div id="tarot-detail"></div>
+      </dialog>
+    </main>
+  </div>
+</body>
+</html>
