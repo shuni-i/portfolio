@@ -15,7 +15,7 @@
   const { decks, moods } = window.tarotConfig;
   const moodKeys = Object.keys(moods);
   const enabled = decks.filter(deck => deck.enabled);
-  const positions = ["Что приближается", "Что поможет", "На что обратить внимание"];
+  const positions = ["Прошлое", "Настоящее", "Будущее"];
   const reading = $("#tarot-reading");
   const stack = $("#tarot-stack");
   const stackButton = stack.querySelector("button");
