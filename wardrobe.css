@@ -287,13 +287,33 @@
   .wardrobe-look-actions { translate: 0 14px; }
 }
 
+@container (min-width: 671px) {
+  .wardrobe-fit {
+    height: clamp(580px, 58cqw, 810px);
+  }
+
+  .wardrobe-fit:fullscreen {
+    height: 100dvh;
+    grid-template-rows: auto auto minmax(0, 1fr);
+  }
+}
+
 @container (max-width: 670px) {
+  .wardrobe-fit {
+    height: clamp(620px, 90svh, 840px);
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+  }
+
+  .wardrobe-fit:fullscreen {
+    height: 100dvh;
+    grid-template-rows: auto auto auto minmax(150px, 1fr);
+  }
+
+  .wardrobe-control { overflow: hidden; }
+  .wardrobe-panel { overflow: auto; }
+
   .wardrobe-viewport .wardrobe-char {
     left: 38.14%;
     top: 92.5%;
-}
-  @container (min-width: 671px) {
-  .wardrobe-fit:not(:fullscreen) {
-    height: clamp(580px, 58cqw, 810px);
   }
 }
