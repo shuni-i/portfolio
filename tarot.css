@@ -197,40 +197,32 @@
 }
 @media (max-width: 520px) {
   .tarot-reading[data-cards] {
-  width: 100%;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 28px;
-}
-
-.tarot-result {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-  align-items: start;
-  gap: 12px;
-}
-
-.tarot-result h3 {
-  margin: 0;
-  text-align: center;
-}
-
-.tarot-result .tarot-face {
-  width: min(100%, 280px);
-  border-radius: 10px;
-}
-
-.tarot-result p {
-  box-sizing: border-box;
-  width: min(100%, 340px);
-  margin: 0;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .tarot-result { gap: 12px; }
+  .tarot-result .tarot-face {
+    width: min(100%, 280px);
+    border-radius: 10px;
+  }
+  .tarot-result p {
+    box-sizing: border-box;
+    width: min(100%, 340px);
+  }
+  #tarot-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #tarot-cards .tarot-card-back,
+  #tarot-cards .tarot-face { border-radius: 5px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tarot-result { animation: none; }
   .tarot-stack button { transition: none; }
 }
 
-.tarot-window, .tarot-gallery { position: relative; z-index: 2; }
+.tarot-heading, .tarot-window, .tarot-gallery { position: relative; z-index: 2; }
 .tarot[data-tarot-deck="deck-2"] .tarot-card-back:not(.has-image) {
   background: radial-gradient(ellipse, #c163cb, transparent 57%),
     repeating-conic-gradient(from 45deg, #42217c 0 25%, #542389 0 50%) 50% / 24px 24px,
