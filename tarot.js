@@ -35,10 +35,8 @@
   }
 
   function cardImage(card, large = false) {
-    const mood = moods[card.mood];
     const face = newElement("span", "tarot-face");
     face.dataset.mood = card.mood;
-    face.append(newElement("span", "tarot-mark", mood.mark));
     if (card.file) {
       const img = newElement("img");
       img.alt = card.title;
