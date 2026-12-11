@@ -157,7 +157,7 @@
 
   const getSet = (gender, id) => WD[gender].find(set => set.id === id);
   const own = set => ({ base: set.id, top: set.id, bottom: set.id, hat: set.h ? set.id : null, wep: set.w ? set.id : null });
-  const defaultLook = gender => ({ ...own(getSet(gender, "s10")), hair: 0, color: 1 });
+  const defaultLook = gender => ({ ...own(getSet(gender, "blank")), hair: 0, color: 1 });
   const variant = value => Number.isInteger(value) && value >= 1 && value <= 4;
   const pick = values => values[Math.floor(Math.random() * values.length)];
 
