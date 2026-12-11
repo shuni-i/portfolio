@@ -1,7 +1,7 @@
 window.tarotConfig = {
   decks: [
     { id: "deck-1", name: "cyberpunk", enabled: true, count: 54, format: "webp", back: "back.webp" },
-    { id: "deck-2", name: "fantasy", enabled: true, count: 0, format: "webp", back: "back.webp" }
+    { id: "deck-2", name: "fantasy", enabled: true, count: 52, format: "webp", back: "back.webp" }
   ],
   moods: {
     kind: { title: "Добрый", text: "Шишел мышел, пёрнул вышел!", mark: "♥" },
