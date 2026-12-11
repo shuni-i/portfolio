@@ -108,7 +108,7 @@
   display: grid;
   place-items: center;
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: 16px;
   aspect-ratio: 800 / 1232;
 }
 .tarot-card-back, .tarot-project-cover {
