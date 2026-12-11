@@ -5,7 +5,7 @@
     const link = document.createElement("a");
     link.className = "card tarot-project-link";
     link.href = "tarot.html";
-    link.innerHTML = '<span class="tarot-project-cover" aria-hidden="true"><span>✦</span></span><strong>tarot</strong>';
+    link.innerHTML = '<img src="images/projects/tarot-cover.webp" alt=""><strong>tarot</strong>';
     projects.append(link);
   }
   if (!root) return;
