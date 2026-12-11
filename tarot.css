@@ -1,5 +1,5 @@
 @font-face {
-  font-family: "Tarot Pixel";
+  font-family: var(--site-font);
   src: url("assets/pixelify-sans.ttf") format("truetype");
   font-display: swap;
 }
@@ -11,7 +11,7 @@
   text-transform: none;
 }
 .tarot h1, .tarot h2, .tarot-bar, .tarot-actions {
-  font-family: "Tarot Pixel", "Courier New", monospace;
+  font-family: var(--site-font);
 }
 .tarot-heading { margin-bottom: 25px; }
 .tarot-heading h1 { margin: 0 0 4px; font-size: clamp(48px, 9vw, 105px); line-height: .93; color: var(--tarot-blue); font-weight: 400; }
