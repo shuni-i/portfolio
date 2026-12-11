@@ -14,7 +14,7 @@
   --wardrobe-pad: clamp(12px, 2.65cqw, 32px);
   margin: 8px 0 28px;
   container-type: inline-size;
-  font: 17px/1.25 "Pixelify Sans", var(--site-font);
+  font: 17px/1.25 var(--site-font);
 }
 .wardrobe button { font: inherit; cursor: pointer; }
 .wardrobe button:disabled { cursor: default; }
