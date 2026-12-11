@@ -67,6 +67,21 @@
       }));
   }
 
+  function cardBack(lazy = false) {
+    const back = newElement("span", "tarot-card-back");
+    back.append(newElement("span", "", "✦"));
+    if (deck.back && (Number(deck.count) > 0 || deck.cards?.length)) {
+      const image = newElement("img");
+      image.alt = "";
+      image.loading = lazy ? "lazy" : "eager";
+      image.addEventListener("load", () => back.classList.add("has-image"), { once: true });
+      image.addEventListener("error", () => image.remove(), { once: true });
+      image.src = "images/projects/tarot/" + deck.id + "/" + deck.back;
+      back.append(image);
+    }
+    return back;
+  }
+
   function selectDeck(next) {
     deck = next;
     root.dataset.tarotDeck = deck.id;
@@ -75,17 +90,7 @@
     reading.hidden = true;
     reading.replaceChildren();
     stack.hidden = false;
-    const back = newElement("span", "tarot-card-back");
-    back.append(newElement("span", "", "✦"));
-    if (deck.back && (Number(deck.count) > 0 || deck.cards?.length)) {
-      const image = newElement("img");
-      image.alt = "";
-      image.addEventListener("load", () => back.classList.add("has-image"), { once: true });
-      image.addEventListener("error", () => image.remove(), { once: true });
-      image.src = "images/projects/tarot/" + deck.id + "/" + deck.back;
-      back.append(image);
-    }
-    stackButton.replaceChildren(back);
+    stackButton.replaceChildren(cardBack());
     $('[data-tarot-action="future"]').disabled = cards.length < 3;
     status.textContent = cards.some(card => card.file) ? "" : "Демо-колода";
     if (!gallery.hidden) drawGallery();
@@ -136,9 +141,15 @@
     galleryButtons.replaceChildren(...cards.map(card => {
       const button = newElement("button", "", "");
       button.type = "button";
-      button.setAttribute("aria-label", card.title);
-      button.append(cardImage(card));
+      button.setAttribute("aria-label", "Перевернуть карту " + card.title);
+      button.append(cardBack(true));
       button.addEventListener("click", () => {
+        if (!button.dataset.revealed) {
+          button.dataset.revealed = "true";
+          button.setAttribute("aria-label", "Увеличить: " + card.title);
+          button.replaceChildren(cardImage(card, true));
+          return;
+        }
         $("#tarot-detail").replaceChildren(cardImage(card, true), newElement("p", "", card.title));
         lightbox.showModal();
       });

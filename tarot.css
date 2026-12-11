@@ -167,8 +167,13 @@
 .tarot-gallery { margin-top: 34px; }
 .tarot-gallery h2 { font-size: 29px; font-weight: 400; color: var(--tarot-ink); }
 #tarot-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(132px, 100%), 1fr)); gap: 14px; }
-#tarot-cards button { background: none; padding: 0; border: 0; cursor: zoom-in; }
-#tarot-cards button:hover .tarot-face, #tarot-cards button:focus-visible .tarot-face { outline: 2px solid var(--tarot-blue); outline-offset: -3px; }
+#tarot-cards button { background: none; padding: 0; border: 0; cursor: pointer; }
+#tarot-cards button[data-revealed] { cursor: zoom-in; }
+#tarot-cards button:hover :is(.tarot-face, .tarot-card-back),
+#tarot-cards button:focus-visible :is(.tarot-face, .tarot-card-back) {
+  outline: 2px solid var(--tarot-blue);
+  outline-offset: -3px;
+}
 .tarot-lightbox { border: 2px solid var(--tarot-ink); color: var(--tarot-ink); background: #fff; padding: 12px; width: min(410px, 94vw); max-height: 94vh; }
 .tarot-lightbox::backdrop { background: #11164dcc; }
 .tarot-lightbox form { display: flex; justify-content: flex-end; margin-bottom: 10px; }
