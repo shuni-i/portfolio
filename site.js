@@ -19,19 +19,39 @@ const scratchSlide = (name, h, alt) => ({ img: `${SCRATCH_ASSETS}${name}.webp`, 
 
 const SCRATCH_MOTION = SCRATCH_ASSETS + "motion/";
 const SCRATCH_LEGAL = "";
+const SCRATCH_TV_ANIMATIONS = {
+  // "cody-tv-1": "cody-wink.webp",
+};
 const scratchImage = (name, alt = "", attributes = 'loading="lazy"') =>
   `<img src="${SCRATCH_MOTION}${name}.svg" alt="${alt}" ${attributes}>`;
 
+function scratchCopy(name, description) {
+  return `<picture class="scratch-description">
+    <source media="(max-width: 800px)" srcset="${SCRATCH_MOTION}${name}-copy-mobile.svg">
+    ${scratchImage(name + "-copy", description)}
+  </picture>`;
+}
+
+function scratchEmotion(name, label) {
+  const animation = SCRATCH_TV_ANIMATIONS[name];
+  const original = scratchImage(name, label);
+  if (!animation) return original;
+  return `<picture>
+    <source media="(prefers-reduced-motion: no-preference)" srcset="${SCRATCH_MOTION}${animation}">
+    ${original}
+  </picture>`;
+}
+
 function scratchCharacter({ name, title, description, screens = 0 }) {
   const emotions = Array.from({ length: screens }, (_, index) =>
-    scratchImage(`${name}-tv-${index + 1}`, `${title} — эмоция ${index + 1}`)
+    scratchEmotion(`${name}-tv-${index + 1}`, `${title} — эмоция ${index + 1}`)
   ).join("");
   return `<section class="scratch-character scratch-${name}" lang="ru" aria-label="${title}">
     <div class="scratch-character-inner">
       <div class="scratch-character-art">${scratchImage(name)}</div>
       <div class="scratch-character-copy">
         <h2>${scratchImage(name + "-name", title)}</h2>
-        ${description.map(text => `<p>${text}</p>`).join("")}
+        ${scratchCopy(name, description)}
       </div>
     </div>
     ${screens ? `<div class="scratch-expressions" aria-label="Эмоции">${emotions}</div>` : ""}
@@ -40,34 +60,27 @@ function scratchCharacter({ name, title, description, screens = 0 }) {
 
 const SCRATCH_SECTIONS = {
   hero: () => `<figure class="scratch-hero" lang="ru">
-    ${scratchImage("banner", "Учи.ру — Программирование Scratch", 'fetchpriority="high"')}
-    <div class="scratch-bubble scratch-bubble-bloxy">${scratchImage("bubble-bloxy", "", 'decoding="async"')}</div>
-    <div class="scratch-bubble scratch-bubble-cody">${scratchImage("bubble-cody", "", 'decoding="async"')}</div>
+    <div class="scratch-hero-stage">
+      ${scratchImage("banner", "Учи.ру — Программирование Scratch", 'fetchpriority="high"')}
+      <div class="scratch-bubble scratch-bubble-bloxy">${scratchImage("bubble-bloxy", "", 'decoding="async"')}</div>
+      <div class="scratch-bubble scratch-bubble-cody">${scratchImage("bubble-cody", "", 'decoding="async"')}</div>
+    </div>
   </figure>`,
   course: () => `<section class="scratch-course" lang="ru">
-    <h2><span>программирование</span> Scratch</h2>
-    <p>Обучающий интерактивный онлайн-курс для учеников младших классов. С его помощью школьники узнают, как устроена визуальная среда программирования Scratch. По ходу игрового сюжета дети научатся составлять алгоритмы и создавать собственные проекты, разовьют логическое мышление и сделают первый шаг к перспективной профессии.</p>
+    <h2>${scratchImage("course-name", "Программирование Scratch")}</h2>
+    ${scratchCopy("course", "Обучающий интерактивный онлайн-курс для учеников младших классов. С его помощью школьники узнают, как устроена визуальная среда программирования Scratch. По ходу игрового сюжета дети научатся составлять алгоритмы и создавать собственные проекты, разовьют логическое мышление и сделают первый шаг к перспективной профессии.")}
   </section>`,
   cody: () => scratchCharacter({
     name: "cody", title: "Коди", screens: 5,
-    description: [
-      "Главный герой, юный изобретатель из далёкой галактики Скретч. На летающем аппарате он путешествует по космосу и преследует зловредного вируса Глюкотрона.",
-      "Коди сообразителен и дружелюбен. Его цель — познакомить игрока с визуальным программированием, а заодно спасти галактику."
-    ]
+    description: "Главный герой, юный изобретатель из далекой галактики Скретч. На летающем аппарате он путешествует по космосу и преследует зловредного вируса Глюкотрона. Коди сообразителен и дружелюбен. Его цель — познакомить игрока с визуальным программированием, а заодно — спасти галактику."
   }),
   bloxy: () => scratchCharacter({
     name: "bloxy", title: "Блокси", screens: 4,
-    description: [
-      "Очаровательный робот. Сопровождает своего друга Коди в космическом путешествии, борется со злом и мечтает сделать галактику Скретч безопасной и процветающей.",
-      "Он сообщает игроку об опасности или удачном выполнении задания."
-    ]
+    description: "Очаровательный робот. Сопровождает своего друга Коди в космическом путешествии, борется со злом и мечтает сделать галактику Скретч безопасной и процветающей. Его роль в игре — нарративная, он сообщает об опасности или удачном выполнении задания."
   }),
   glitchotron: () => scratchCharacter({
     name: "glitchotron", title: "Глюкотрон",
-    description: [
-      "Глюкотрон — опасный компьютерный вирус и антигерой истории.",
-      "Его намерения ужасны: устроить бардак в разных галактиках, а потом и вовсе уничтожить Вселенную. Он хитёр и непредсказуем, но его можно победить с помощью программирования."
-    ]
+    description: "Глюкотрон — опасный компьютерный вирус и антигерой в истории. Его намерения ужасны: устроить бардак в разных галактиках, а потом и вовсе уничтожить Вселенную. Он хитёр и непредсказуем, но его можно победить — с помощью программирования."
   }),
   legal: () => `<footer class="scratch-legal">${SCRATCH_LEGAL}</footer>`
 };
@@ -94,7 +107,7 @@ const PROJECTS = [
       { scratch: "course" },
       { scratch: "cody" },
       { scratch: "bloxy" },
-      { video: SCRATCH_ASSETS + "trailer.mp4", poster: SCRATCH_ASSETS + "cover.webp", title: "scratch trailer", optional: true },
+      { video: SCRATCH_ASSETS + "trailer.mp4", title: "scratch trailer", optional: true },
       { scratch: "glitchotron" },
       scratchSlide("level-1", 1004, "level 1: spaceship, asteroids, and planet illustrations"),
       scratchSlide("level-2", 1004, "level 2: an alien landscape and six frog color variants"),
@@ -181,7 +194,7 @@ function projectBlock(block, projectTitle) {
   if (block.video) {
     const source = block.optional ? `data-src="${block.video}"` : `src="${block.video}"`;
     return `<figure class="project-video"${block.optional ? " hidden" : ""}>
-      <video ${source} poster="${block.poster}" aria-label="${block.title}"
+      <video ${source}${block.poster ? ` poster="${block.poster}"` : ""} aria-label="${block.title}"
              width="1280" height="800" preload="${block.optional ? "metadata" : "none"}" controls playsinline></video>
     </figure>`;
   }
