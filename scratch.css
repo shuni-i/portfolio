@@ -2,15 +2,15 @@ body[data-project="scratch-programming"] {
   --paper: #030b35;
   --scratch-cyan: #21eeff;
   --scratch-violet: #793adf;
-  --scratch-bubble-time: 3.2s;
-  --scratch-bubble-lift: 6%;
-  --scratch-bubble-tilt: 3deg;
-  --scratch-cody-time: 3.6s;
-  --scratch-cody-tilt: 3deg;
-  --scratch-bloxy-time: 2.9s;
-  --scratch-bloxy-lift: 7%;
-  --scratch-glitch-time: 3.4s;
-  --scratch-glitch-distance: 1.6%;
+  --scratch-bubble-time: 5s;
+  --scratch-bubble-lift: 15%;
+  --scratch-bubble-tilt: 6deg;
+  --scratch-cody-time: 5s;
+  --scratch-cody-tilt: 10deg;
+  --scratch-bloxy-time: 5s;
+  --scratch-bloxy-lift: 15%;
+  --scratch-glitch-time: 5s;
+  --scratch-glitch-distance: 20%;
 }
 body[data-project="scratch-programming"] .layout {
   max-width: none;
