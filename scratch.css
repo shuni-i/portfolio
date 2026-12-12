@@ -10,7 +10,7 @@ body[data-project="scratch-programming"] {
   --scratch-bloxy-time: 5s;
   --scratch-bloxy-lift: 15%;
   --scratch-glitch-time: 5s;
-  --scratch-glitch-distance: 20%;
+  --scratch-glitch-distance: 6%;
 }
 body[data-project="scratch-programming"] .layout {
   max-width: none;
