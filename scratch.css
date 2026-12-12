@@ -4,13 +4,16 @@ body[data-project="scratch-programming"] {
   --scratch-violet: #793adf;
   --scratch-bubble-time: 5s;
   --scratch-bubble-lift: 15%;
-  --scratch-bubble-tilt: 6deg;
+  --scratch-bubble-tilt: 15deg;
   --scratch-cody-time: 5s;
-  --scratch-cody-tilt: 10deg;
-  --scratch-bloxy-time: 5s;
-  --scratch-bloxy-lift: 15%;
+  --scratch-cody-tilt: 3deg;
+  --scratch-bloxy-time: 2.4s;
+  --scratch-bloxy-tilt: 2deg;
+  --scratch-bloxy-lift: 6%;
   --scratch-glitch-time: 5s;
-  --scratch-glitch-distance: 6%;
+  --scratch-glitch-distance: 2%;
+  --scratch-glitch-tilt: 5deg;
+  
 }
 body[data-project="scratch-programming"] .layout {
   max-width: none;
@@ -164,4 +167,18 @@ body[data-project="scratch-programming"] .project .scratch-hero { margin-inline:
 @media (prefers-reduced-motion: reduce) {
   .scratch-bubble, .scratch-character-art img,
   .scratch-bloxy .scratch-character-art img, .scratch-glitchotron .scratch-character-art img { animation: none; }
+}
+:is(.scratch-cody, .scratch-bloxy) .scratch-character-copy {
+  container-type: inline-size;
+}
+
+:is(.scratch-cody, .scratch-bloxy) .scratch-character-copy h2 img {
+  width: auto;
+  height: min(88px, 18cqw);
+}
+
+@media (max-width: 800px) {
+  :is(.scratch-cody, .scratch-bloxy) .scratch-character-copy h2 img {
+    height: min(57px, 18cqw);
+  }
 }
