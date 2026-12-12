@@ -26,6 +26,7 @@
   const status = $("#tarot-status");
   let deck, cards;
   let lastDrawn = [];
+  const lastDailyCards = new Map();
 
   function newElement(tag, className, text) {
     const node = document.createElement(tag);
@@ -36,12 +37,10 @@
 
   function cardImage(card, large = false) {
     const face = newElement("span", "tarot-face");
-    face.dataset.mood = card.mood;
     if (card.file) {
       const img = newElement("img");
       img.alt = card.title;
       img.loading = large ? "eager" : "lazy";
-      img.addEventListener("load", () => face.classList.add("has-image"), { once: true });
       img.addEventListener("error", () => img.remove(), { once: true });
       img.src = card.file;
       face.append(img);
@@ -67,12 +66,10 @@
 
   function cardBack(lazy = false) {
     const back = newElement("span", "tarot-card-back");
-    back.append(newElement("span", "", "✦"));
     if (deck.back && (Number(deck.count) > 0 || deck.cards?.length)) {
       const image = newElement("img");
       image.alt = "";
       image.loading = lazy ? "lazy" : "eager";
-      image.addEventListener("load", () => back.classList.add("has-image"), { once: true });
       image.addEventListener("error", () => image.remove(), { once: true });
       image.src = "images/projects/tarot/" + deck.id + "/" + deck.back;
       back.append(image);
@@ -100,19 +97,21 @@
   }
 
   function dailyCard() {
-    const date = new Date();
     const key = "portfolio.tarot.daily." + deck.id;
-    const today = [date.getFullYear(), date.getMonth() + 1, date.getDate()].join("-");
-    // A stable fallback also works with browser storage turned off.
-    const seed = [...deck.id + today].reduce((hash, character) => Math.imul(hash ^ character.charCodeAt(0), 16777619), 2166136261);
-    const fallback = cards[(seed >>> 0) % cards.length];
+    let previousId = lastDailyCards.get(deck.id);
+    if (previousId === undefined) {
+      try {
+        previousId = JSON.parse(localStorage.getItem(key))?.card;
+      } catch {}
+    }
+
+    const options = cards.length > 1 ? cards.filter(card => card.id !== previousId) : cards;
+    const [card] = choose(options, 1);
+    lastDailyCards.set(deck.id, card.id);
     try {
-      const saved = JSON.parse(localStorage.getItem(key));
-      const previous = saved?.day === today && cards.find(card => card.id === saved.card);
-      if (previous) return previous;
-      localStorage.setItem(key, JSON.stringify({ day: today, card: fallback.id }));
+      localStorage.setItem(key, JSON.stringify({ card: card.id }));
     } catch {}
-    return fallback;
+    return card;
   }
 
   function reveal(future) {

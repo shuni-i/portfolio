@@ -19,13 +19,13 @@ const scratchSlide = (name, h, alt) => ({ img: `${SCRATCH_ASSETS}${name}.webp`, 
 
 const PROJECTS = [
   { id: "pekarnya-prizov", title: "zveromania", year: "", role: "",
-    cover: "images/projects/bakery-cover.jpg",
+    cover: "images/projects/bakery-cover.webp",
     intro: "explore three themed houses. select a silhouette to reveal its character.",
     blocks: [
       { interactive: "bakery" }
     ] },
   { id: "metagame-kostyumy", title: "metagame: costumes and assets", year: "", role: "",
-    cover: "images/projects/wardrobe-cover.jpg",
+    cover: "images/projects/wardrobe-cover.webp",
     intro: "for legends of the zavrs, i illustrated the main character assets and designed a core set of costumes for both the girl and boy characters.",
     blocks: [
       { interactive: "wardrobe" },

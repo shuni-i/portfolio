@@ -78,27 +78,15 @@
     #c9d0fa;
 }
 .tarot-stack { position: relative; width: min(48%, 200px); aspect-ratio: 800 / 1232; isolation: isolate; }
-.tarot-stack::before, .tarot-stack::after, .tarot-stack button {
+.tarot-stack button {
   position: absolute;
   inset: 0;
-  border: 2px solid var(--tarot-ink);
-  border-radius: 12px;
-}
-.tarot-stack::before, .tarot-stack::after {
-  content: "";
-  background: #a1adfd;
-  transform: translate(9px, 7px) rotate(8deg);
-  z-index: -1;
-}
-.tarot-stack::before { transform: translate(-13px, 7px) rotate(-8deg); background: #ecebff; }
-.tarot-stack button {
   width: 100%;
   display: grid;
   align-items: stretch;
   padding: 0;
-  color: white;
-  background: #171caf;
-  box-shadow: 0 13px 30px #20216a42;
+  border: 0;
+  background: none;
   cursor: pointer;
   transition: translate .18s ease;
 }
@@ -111,52 +99,13 @@
   border-radius: 24px;
   aspect-ratio: 800 / 1232;
 }
-.tarot-card-back, .tarot-project-cover {
-  color: #fff;
-  background:
-    radial-gradient(ellipse, #564efa 0%, transparent 54%),
-    repeating-conic-gradient(from 45deg, #2723b8 0 25%, #301ec9 0 50%) 50% / 24px 24px,
-    #141799;
-}
-.tarot-card-back:not(.has-image)::after {
-  content: "";
-  position: absolute;
-  inset: 8px;
-  border: 1px solid #cfd0fd;
-  border-radius: 5px;
-  pointer-events: none;
-}
-.tarot-card-back span, .tarot-project-cover span { font-size: clamp(48px, 8vw, 100px); line-height: 1; }
 .tarot-card-back img, .tarot-face img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  opacity: 0;
 }
-.tarot-card-back.has-image, .tarot-face.has-image { background: #edf0ff; }
-.tarot-card-back.has-image span, .tarot-face.has-image .tarot-mark { visibility: hidden; }
-.tarot-card-back.has-image img, .tarot-face.has-image img { opacity: 1; }
-.tarot-face {
-  border: 1px solid var(--tarot-ink);
-  background: var(--tarot-card, #dee2ff);
-  color: var(--tarot-ink);
-}
-.tarot-face:not(.has-image)::before {
-  content: "";
-  position: absolute;
-  inset: 6%;
-  border: 1px solid currentColor;
-  border-radius: 6px;
-  opacity: .45;
-}
-.tarot-face[data-mood="kind"] { --tarot-card: #ffcfe6; }
-.tarot-face[data-mood="mysterious"] { --tarot-card: #e1d6fd; }
-.tarot-face[data-mood="lucky"] { --tarot-card: #fff1a5; }
-.tarot-face[data-mood="cautious"] { --tarot-card: #d1dcff; }
-.tarot-face[data-mood="money"] { --tarot-card: #c4f2d4; }
-.tarot-mark { font-size: clamp(28px, 6vw, 62px); line-height: 1; }
 .tarot-reading { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(9px, 1.5vw, 18px); align-items: start; }
 .tarot-reading[data-cards="1"] { grid-template-columns: minmax(0, 310px); justify-content: center; }
 .tarot-reading[hidden], .tarot [hidden] { display: none; }
@@ -169,8 +118,7 @@
 #tarot-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(132px, 100%), 1fr)); gap: 14px; }
 #tarot-cards button { background: none; padding: 0; border: 0; cursor: pointer; }
 #tarot-cards button[data-revealed] { cursor: zoom-in; }
-#tarot-cards button:hover :is(.tarot-face, .tarot-card-back),
-#tarot-cards button:focus-visible :is(.tarot-face, .tarot-card-back) {
+#tarot-cards button:focus-visible {
   outline: 2px solid var(--tarot-blue);
   outline-offset: -3px;
 }
@@ -180,7 +128,6 @@
 .tarot-lightbox form button { min-height: 34px; min-width: 36px; line-height: 1; padding: 2px; font-size: 23px; }
 .tarot-lightbox .tarot-face { width: min(100%, 48vh); margin-inline: auto; }
 .tarot-lightbox p { text-align: center; margin: 8px 0 0; }
-.tarot-project-cover { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; }
 @keyframes tarot-turn {
   from { opacity: 0; transform: translateY(7px) rotateY(24deg); }
   to { opacity: 1; transform: none; }
@@ -223,23 +170,6 @@
 }
 
 .tarot-heading, .tarot-window, .tarot-gallery { position: relative; z-index: 2; }
-.tarot[data-tarot-deck="deck-2"] .tarot-card-back:not(.has-image) {
-  background: radial-gradient(ellipse, #c163cb, transparent 57%),
-    repeating-conic-gradient(from 45deg, #42217c 0 25%, #542389 0 50%) 50% / 24px 24px,
-    #361e73;
-}
-.tarot .tarot-card-back:not(.has-image),
-.tarot .tarot-face:not(.has-image),
-.tarot[data-tarot-deck="deck-2"] .tarot-card-back:not(.has-image) {
-  background: #edf0ff;
-}
-
-.tarot-card-back > span,
-.tarot-face > .tarot-mark,
-.tarot-card-back:not(.has-image)::after,
-.tarot-face:not(.has-image)::before {
-  display: none;
-}
 #tarot-gallery #tarot-cards {
   margin-top: 24px;
 }
