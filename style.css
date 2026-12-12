@@ -137,12 +137,10 @@ body[data-project="scratch-programming"] .telegram-link path { fill: var(--paper
   width: 100%;
   aspect-ratio: 4/3;
   object-fit: cover;
-  background: var(--placeholder);
 }
 .card strong { display: block; margin-top: 9px; font-weight: 400; }
 .card:hover strong, .back:hover { color: var(--blue); text-decoration: underline; text-underline-offset: .2em; }
-.card[data-project="scratch-programming"] img { object-fit: contain; background: #030b35; }
-
+.card[data-project="scratch-programming"] img { object-fit: contain; }
 .project p { max-width: 67ch; margin: 0 0 1.2em; }
 .project .meta, .project figcaption { color: var(--mute); font-size: 15px; }
 .project .lead { margin-bottom: 28px; }
