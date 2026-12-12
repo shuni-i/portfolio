@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="413" height="135" viewBox="1143 268 413 135">
+<defs>
+<path id="font_4_264" d="M.375 .75H.5V.625H.625V.5H.75V.25H.875V.125H.625V.25H.5V.5H.25V.125H0V1H.25V.625H.375V.75M.875 1V.875H.75V.75H.5V.875H.625V1H.875Z"/>
+<path id="font_4_269" d="M.125 .125V.25H0V.875H.125V1H.75V.875H.875V.25H.75V.125H.125M.25 .25H.625V.875H.25V.25Z"/>
+<path id="font_4_255" d="M0 0V.25H.125V.5H.25V1H.875V.25H1V0H.75V.125H.25V0H0M.375 .25H.625V.875H.375V.25Z"/>
+<path id="font_4_261" d="M0 .125V1H.25V.5H.375V.625H.5V.75H.625V1H.875V.125H.625V.5H.5V.375H.375V.25H.25V.125H0Z"/>
+</defs>
+<g>
+<g inkscape:groupmode="layer" inkscape:label="Layer 1">
+<use data-text="&#1050;" xlink:href="#font_4_264" transform="matrix(100.6816,0,0,-100.6816,1155.166,384.97145)" fill="#ffa900" id="p376"/>
+<use data-text="&#1054;" xlink:href="#font_4_269" transform="matrix(100.6816,0,0,-100.6816,1255.8477,384.97145)" fill="#ffa900" id="p377"/>
+<use data-text="&#1044;" xlink:href="#font_4_255" transform="matrix(100.6816,0,0,-100.6816,1356.5293,384.97145)" fill="#ffa900" id="p378"/>
+<use data-text="&#1048;" xlink:href="#font_4_261" transform="matrix(100.6816,0,0,-100.6816,1457.2109,384.97145)" fill="#ffa900" id="p379"/>
+</g>
+</g>
+</svg>

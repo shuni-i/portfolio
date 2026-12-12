@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="913" height="121" viewBox="542 376 913 121">
+<defs>
+<path id="font_5_252" d="M.125 .125V1H.875V.75H.75V.875H.375V.125H.125Z"/>
+<path id="font_5_266" d="M0 .125V.375H.125V.5H.25V1H.875V.125H.625V.875H.375V.25H.25V.125H0Z"/>
+<path id="font_5_295" d="M0 .125V1H.125V.625H.25V.875H.375V1H.75V.875H.875V.25H.75V.125H.375V.25H.25V.5H.125V.125H0M.5 .25H.625V.875H.5V.25Z"/>
+<path id="font_5_264" d="M.375 .75H.5V.625H.625V.5H.75V.25H.875V.125H.625V.25H.5V.5H.25V.125H0V1H.25V.625H.375V.75M.875 1V.875H.75V.75H.5V.875H.625V1H.875Z"/>
+<path id="font_5_269" d="M.125 .125V.25H0V.875H.125V1H.75V.875H.875V.25H.75V.125H.125M.25 .25H.625V.875H.25V.25Z"/>
+<path id="font_5_273" d="M.375 .125V.875H.125V1H.875V.875H.625V.125H.375Z"/>
+<path id="font_5_271" d="M0 .125V1H.75V.875H.875V.5H.75V.375H.25V.125H0M.25 .5H.625V.875H.25V.5Z"/>
+<path id="font_5_268" d="M0 .125V1H.25V.625H.625V1H.875V.125H.625V.5H.25V.125H0Z"/>
+</defs>
+<g>
+<g inkscape:groupmode="layer" inkscape:label="Layer 1">
+<use data-text="&#1043;" xlink:href="#font_5_252" transform="matrix(100.6816,0,0,-100.6816,545.668,493.90699)" fill="#1eff64" id="p364"/>
+<use data-text="&#1051;" xlink:href="#font_5_266" transform="matrix(100.6816,0,0,-100.6816,646.3496,493.90699)" fill="#1eff64" id="p365"/>
+<use data-text="&#1070;" xlink:href="#font_5_295" transform="matrix(100.6816,0,0,-100.6816,747.0312,493.90699)" fill="#1eff64" id="p366"/>
+<use data-text="&#1050;" xlink:href="#font_5_264" transform="matrix(100.6816,0,0,-100.6816,847.71279,493.90699)" fill="#1eff64" id="p367"/>
+<use data-text="&#1054;" xlink:href="#font_5_269" transform="matrix(100.6816,0,0,-100.6816,948.39437,493.90699)" fill="#1eff64" id="p368"/>
+<use data-text="&#1058;" xlink:href="#font_5_273" transform="matrix(100.6816,0,0,-100.6816,1049.0759,493.90699)" fill="#1eff64" id="p369"/>
+<use data-text="&#1056;" xlink:href="#font_5_271" transform="matrix(100.6816,0,0,-100.6816,1149.7576,493.90699)" fill="#1eff64" id="p370"/>
+<use data-text="&#1054;" xlink:href="#font_5_269" transform="matrix(100.6816,0,0,-100.6816,1250.4392,493.90699)" fill="#1eff64" id="p371"/>
+<use data-text="&#1053;" xlink:href="#font_5_268" transform="matrix(100.6816,0,0,-100.6816,1351.1209,493.90699)" fill="#1eff64" id="p372"/>
+</g>
+</g>
+</svg>

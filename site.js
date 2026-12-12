@@ -17,6 +17,61 @@ const SITE = {
 const SCRATCH_ASSETS = "images/projects/scratch/";
 const scratchSlide = (name, h, alt) => ({ img: `${SCRATCH_ASSETS}${name}.webp`, w: 1600, h, alt });
 
+const SCRATCH_MOTION = SCRATCH_ASSETS + "motion/";
+const SCRATCH_LEGAL = "";
+const scratchImage = (name, alt = "", attributes = 'loading="lazy"') =>
+  `<img src="${SCRATCH_MOTION}${name}.svg" alt="${alt}" ${attributes}>`;
+
+function scratchCharacter({ name, title, description, screens = 0 }) {
+  const emotions = Array.from({ length: screens }, (_, index) =>
+    scratchImage(`${name}-tv-${index + 1}`, `${title} — эмоция ${index + 1}`)
+  ).join("");
+  return `<section class="scratch-character scratch-${name}" lang="ru" aria-label="${title}">
+    <div class="scratch-character-inner">
+      <div class="scratch-character-art">${scratchImage(name)}</div>
+      <div class="scratch-character-copy">
+        <h2>${scratchImage(name + "-name", title)}</h2>
+        ${description.map(text => `<p>${text}</p>`).join("")}
+      </div>
+    </div>
+    ${screens ? `<div class="scratch-expressions" aria-label="Эмоции">${emotions}</div>` : ""}
+  </section>`;
+}
+
+const SCRATCH_SECTIONS = {
+  hero: () => `<figure class="scratch-hero" lang="ru">
+    ${scratchImage("banner", "Учи.ру — Программирование Scratch", 'fetchpriority="high"')}
+    <div class="scratch-bubble scratch-bubble-bloxy">${scratchImage("bubble-bloxy", "", 'decoding="async"')}</div>
+    <div class="scratch-bubble scratch-bubble-cody">${scratchImage("bubble-cody", "", 'decoding="async"')}</div>
+  </figure>`,
+  course: () => `<section class="scratch-course" lang="ru">
+    <h2><span>программирование</span> Scratch</h2>
+    <p>Обучающий интерактивный онлайн-курс для учеников младших классов. С его помощью школьники узнают, как устроена визуальная среда программирования Scratch. По ходу игрового сюжета дети научатся составлять алгоритмы и создавать собственные проекты, разовьют логическое мышление и сделают первый шаг к перспективной профессии.</p>
+  </section>`,
+  cody: () => scratchCharacter({
+    name: "cody", title: "Коди", screens: 5,
+    description: [
+      "Главный герой, юный изобретатель из далёкой галактики Скретч. На летающем аппарате он путешествует по космосу и преследует зловредного вируса Глюкотрона.",
+      "Коди сообразителен и дружелюбен. Его цель — познакомить игрока с визуальным программированием, а заодно спасти галактику."
+    ]
+  }),
+  bloxy: () => scratchCharacter({
+    name: "bloxy", title: "Блокси", screens: 4,
+    description: [
+      "Очаровательный робот. Сопровождает своего друга Коди в космическом путешествии, борется со злом и мечтает сделать галактику Скретч безопасной и процветающей.",
+      "Он сообщает игроку об опасности или удачном выполнении задания."
+    ]
+  }),
+  glitchotron: () => scratchCharacter({
+    name: "glitchotron", title: "Глюкотрон",
+    description: [
+      "Глюкотрон — опасный компьютерный вирус и антигерой истории.",
+      "Его намерения ужасны: устроить бардак в разных галактиках, а потом и вовсе уничтожить Вселенную. Он хитёр и непредсказуем, но его можно победить с помощью программирования."
+    ]
+  }),
+  legal: () => `<footer class="scratch-legal">${SCRATCH_LEGAL}</footer>`
+};
+
 const PROJECTS = [
   { id: "pekarnya-prizov", title: "zveromania", year: "", role: "",
     cover: "images/projects/bakery-cover.webp",
@@ -35,21 +90,19 @@ const PROJECTS = [
     cover: SCRATCH_ASSETS + "cover.webp",
     intro: "an interactive uchi.ru course that teaches visual programming through a space adventure.",
     blocks: [
-      scratchSlide("cover", 1012, "scratch programming cover with cody, bloxy, and their spaceship"),
-      scratchSlide("course", 559, "course introduction: students learn to build algorithms and their own scratch projects"),
-      scratchSlide("cody", 763, "cody, the young inventor who sets out to stop glitchotron"),
-      scratchSlide("cody-expressions", 607, "five expressions for cody"),
-      scratchSlide("bloxy", 763, "bloxy, cody’s robot companion and mission guide"),
-      scratchSlide("bloxy-expressions", 798, "four expressions for bloxy"),
+      { scratch: "hero" },
+      { scratch: "course" },
+      { scratch: "cody" },
+      { scratch: "bloxy" },
       { video: SCRATCH_ASSETS + "trailer.mp4", poster: SCRATCH_ASSETS + "cover.webp", title: "scratch trailer", optional: true },
-      scratchSlide("glitchotron", 1420, "glitchotron, the computer virus and antagonist"),
+      { scratch: "glitchotron" },
       scratchSlide("level-1", 1004, "level 1: spaceship, asteroids, and planet illustrations"),
       scratchSlide("level-2", 1004, "level 2: an alien landscape and six frog color variants"),
       scratchSlide("level-3", 1004, "level 3: block breaker and flying game assets"),
       scratchSlide("level-4", 1004, "level 4: mazes, robots, and power-ups"),
       scratchSlide("level-5", 1122, "level 5: alien sprites and the final encounter with glitchotron"),
       { video: SCRATCH_ASSETS + "gameplay.mp4", poster: SCRATCH_ASSETS + "gameplay-poster.webp", title: "scratch gameplay" },
-      scratchSlide("credits", 503, "uchi.ru")
+      { scratch: "legal" }
     ] }
 ];
 
@@ -123,6 +176,7 @@ const projectCards = () => `<div class="grid">${PROJECTS.map(p =>
   </a>`).join("")}</div>`;
 
 function projectBlock(block, projectTitle) {
+  if (block.scratch) return SCRATCH_SECTIONS[block.scratch]();
   if (block.interactive) return `<div class="${block.interactive}" data-${block.interactive}></div>`;
   if (block.video) {
     const source = block.optional ? `data-src="${block.video}"` : `src="${block.video}"`;

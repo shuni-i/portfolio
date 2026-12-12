@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="631" height="117" viewBox="232 277 631 117">
+<defs>
+<path id="font_7_250" d="M0 .125V1H.75V.875H.25V.625H.75V.5H.875V.25H.75V.125H0M.25 .25H.625V.5H.25V.25Z"/>
+<path id="font_7_266" d="M0 .125V.375H.125V.5H.25V1H.875V.125H.625V.875H.375V.25H.25V.125H0Z"/>
+<path id="font_7_269" d="M.125 .125V.25H0V.875H.125V1H.75V.875H.875V.25H.75V.125H.125M.25 .25H.625V.875H.25V.25Z"/>
+<path id="font_7_264" d="M.375 .75H.5V.625H.625V.5H.75V.25H.875V.125H.625V.25H.5V.5H.25V.125H0V1H.25V.625H.375V.75M.875 1V.875H.75V.75H.5V.875H.625V1H.875Z"/>
+<path id="font_7_272" d="M.25 .125V.25H.125V.375H0V.75H.125V.875H.25V1H.75V.875H.875V.75H.625V.875H.375V.75H.25V.375H.375V.25H.625V.375H.875V.25H.75V.125H.25Z"/>
+<path id="font_7_261" d="M0 .125V1H.25V.5H.375V.625H.5V.75H.625V1H.875V.125H.625V.5H.5V.375H.375V.25H.25V.125H0Z"/>
+</defs>
+<g>
+<g inkscape:groupmode="layer" inkscape:label="Layer 1">
+<use data-text="&#1041;" xlink:href="#font_7_250" transform="matrix(100.6816,0,0,-100.6816,259.5552,391.69636)" fill="#f700ff" id="p332"/>
+<use data-text="&#1051;" xlink:href="#font_7_266" transform="matrix(100.6816,0,0,-100.6816,360.23683,391.69636)" fill="#f700ff" id="p333"/>
+<use data-text="&#1054;" xlink:href="#font_7_269" transform="matrix(100.6816,0,0,-100.6816,460.91844,391.69636)" fill="#f700ff" id="p334"/>
+<use data-text="&#1050;" xlink:href="#font_7_264" transform="matrix(100.6816,0,0,-100.6816,561.60006,391.69636)" fill="#f700ff" id="p335"/>
+<use data-text="&#1057;" xlink:href="#font_7_272" transform="matrix(100.6816,0,0,-100.6816,662.2816,391.69636)" fill="#f700ff" id="p336"/>
+<use data-text="&#1048;" xlink:href="#font_7_261" transform="matrix(100.6816,0,0,-100.6816,762.9632,391.69636)" fill="#f700ff" id="p337"/>
+</g>
+</g>
+</svg>
