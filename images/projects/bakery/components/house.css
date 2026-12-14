@@ -226,12 +226,13 @@
     display: none;
   }
 
-  /* Шесть замков в два ряда по три */
-  .zv-diamond .zv-locks {
+   .zv-diamond .zv-locks {
     display: grid;
     grid-template-columns: repeat(3, auto);
     justify-content: start;
   }
+}
+
 .bk-skin-view .bk-skin-logo {
   margin-top: 35px;
 }
