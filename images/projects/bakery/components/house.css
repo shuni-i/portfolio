@@ -205,3 +205,33 @@
   width: min(100%, 720px, calc(var(--logo-ratio) * clamp(154px, 16vw, 232px)));
   height: auto;
 }
+@container (max-width: 560px) {
+  /* Единый фон суперприза на всю ширину панели */
+  .zv-diamond .zv-prize {
+    background: linear-gradient(180deg, #d733be, #a938a1);
+    padding-top: 22px;
+  }
+
+  /* Ровные боковые стойки вокруг обеих комнат */
+  .zv-diamond .zv-floor-layout {
+    background: linear-gradient(
+      90deg,
+      #a92d9d 0 2%,
+      #dd43c7 2% 98%,
+      #a92d9d 98% 100%
+    );
+  }
+
+  .zv-diamond .zv-wall {
+    display: none;
+  }
+
+  /* Шесть замков в два ряда по три */
+  .zv-diamond .zv-locks {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+  }
+.bk-skin-view .bk-skin-logo {
+  margin-top: 35px;
+}
