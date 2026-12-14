@@ -182,3 +182,21 @@ body[data-project="scratch-programming"] .project .scratch-hero { margin-inline:
     height: min(57px, 18cqw);
   }
 }
+@keyframes scratch-glitch {
+  0%, 46%, 56%, 100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  48% {
+    translate: calc(-1 * var(--scratch-glitch-distance)) -1.4%;
+    rotate: calc(-1 * var(--scratch-glitch-tilt));
+  }
+  51% {
+    translate: var(--scratch-glitch-distance) -1.4%;
+    rotate: var(--scratch-glitch-tilt);
+  }
+  54% {
+    translate: 0 -1.4%;
+    rotate: 0deg;
+  }
+}
