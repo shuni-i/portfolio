@@ -201,3 +201,7 @@
 .bk-skin-view[data-skin="sport"] .zv-sign {
   z-index: 1;
 }
+.bk-skin-view .bk-skin-logo {
+  width: min(100%, 720px, calc(var(--logo-ratio) * clamp(154px, 16vw, 232px)));
+  height: auto;
+}
