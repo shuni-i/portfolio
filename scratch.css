@@ -10,7 +10,7 @@ body[data-project="scratch-programming"] {
   --scratch-bloxy-time: 2s;
   --scratch-bloxy-tilt: 10deg;
   --scratch-bloxy-lift: 6%;
-  --scratch-glitch-time: 2,5s;
+  --scratch-glitch-time: 5s;
   --scratch-glitch-distance: 10%;
   --scratch-glitch-tilt: 2deg;
   
