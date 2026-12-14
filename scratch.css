@@ -7,12 +7,12 @@ body[data-project="scratch-programming"] {
   --scratch-bubble-tilt: 15deg;
   --scratch-cody-time: 5s;
   --scratch-cody-tilt: 3deg;
-  --scratch-bloxy-time: 2.4s;
-  --scratch-bloxy-tilt: 2deg;
+  --scratch-bloxy-time: 2s;
+  --scratch-bloxy-tilt: 10deg;
   --scratch-bloxy-lift: 6%;
-  --scratch-glitch-time: 5s;
-  --scratch-glitch-distance: 2%;
-  --scratch-glitch-tilt: 5deg;
+  --scratch-glitch-time: 2,5s;
+  --scratch-glitch-distance: 10%;
+  --scratch-glitch-tilt: 2deg;
   
 }
 body[data-project="scratch-programming"] .layout {
