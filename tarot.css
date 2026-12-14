@@ -110,7 +110,7 @@
 .tarot-reading[data-cards="1"] { grid-template-columns: minmax(0, 310px); justify-content: center; }
 .tarot-reading[hidden], .tarot [hidden] { display: none; }
 .tarot-result { min-width: 0; display: grid; justify-items: center; gap: 10px; animation: tarot-turn .27s ease-out both; }
-.tarot-result .tarot-face { width: min(100%, 178px); }
+.tarot-result .tarot-face { width: min(100%, 231px); }
 .tarot-result h3 { color: var(--tarot-ink); text-align: center; margin: 0; line-height: 1.23; font-size: clamp(13px, 1.4vw, 18px); }
 .tarot-result p { margin: 0; padding: 9px; background: #fffffff0; border: 1px solid #838bd2; line-height: 1.3; font-size: 13px; }
 .tarot-gallery { margin-top: 34px; }
@@ -150,7 +150,7 @@
   }
   .tarot-result { gap: 12px; }
   .tarot-result .tarot-face {
-    width: min(100%, 280px);
+    width: min(100%, 364px);
     border-radius: 10px;
   }
   .tarot-result p {
