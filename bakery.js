@@ -7,13 +7,41 @@
     sport: { label: "Спортик", logo: "sportik-logo.svg", logoWidth: 744, logoHeight: 169, logoAlt: "Спортикиада с заврами" }
   };
 
+  function assetUrl(path) {
+    const skin = path.split("/")[1];
+    return window.zveromaniaComponentArt?.[skin]?.[path] ?? BASE + path;
+  }
+
+  const componentLoads = new Map();
+  function loadComponents(id) {
+    if (window.zveromaniaComponentArt?.[id]) return Promise.resolve();
+    if (!componentLoads.has(id)) {
+      const script = document.createElement("script");
+      script.src = BASE + "components/" + id + ".js";
+      const request = new Promise((resolve, reject) => {
+        script.onload = () => {
+          if (window.zveromaniaComponentArt?.[id]) resolve();
+          else reject(new Error("Invalid component pack"));
+        };
+        script.onerror = reject;
+      }).catch(error => {
+        componentLoads.delete(id);
+        script.remove();
+        throw error;
+      });
+      componentLoads.set(id, request);
+      document.head.append(script);
+    }
+    return componentLoads.get(id);
+  }
+
   function art(path, className, loading = "lazy") {
     const image = new Image();
     image.className = className;
     image.alt = "";
     image.loading = loading;
     image.draggable = false;
-    image.src = BASE + path;
+    image.src = assetUrl(path);
     return image;
   }
 
@@ -48,7 +76,7 @@
     const layout = document.createElement("div");
     layout.className = "zv-floor-layout";
     layout.style.setProperty("--room-ratio", "510 / " + floor.height);
-    layout.style.setProperty("--prize-panel", 'url("' + BASE + path + 'panel.svg")');
+    layout.style.setProperty("--prize-panel", 'url("' + assetUrl(path + 'panel.svg') + '")');
     layout.innerHTML = '<aside class="zv-prize">' +
       '<div class="zv-prize-info"><h2>Приз за этаж</h2><p class="zv-progress" role="status"></p>' +
       '<div class="zv-locks" aria-hidden="true"></div></div></aside>' +
@@ -71,8 +99,8 @@
       control.setAttribute("aria-pressed", "false");
       control.style.zIndex = actor.closedOrder + 10;
       place(control, actor.closedBox, floor.height);
-      const closed = art(path + actor.closed, "zv-silhouette");
-      const opened = art(path + actor.open, "zv-open-character");
+      const closed = art(actor.closed, "zv-silhouette");
+      const opened = art(actor.open, "zv-open-character");
       opened.hidden = true;
       opened.style.zIndex = actor.openOrder + 1;
       place(opened, actor.openBox, floor.height);
@@ -222,7 +250,7 @@
     }
     root.append(switcher);
 
-    function select(id) {
+    async function select(id) {
       document.body.dataset.zveromaniaSkin = id;
       for (const [key, button] of Object.entries(buttons)) {
         button.setAttribute("aria-pressed", String(key === id));
@@ -234,9 +262,22 @@
         view.lang = "ru";
         root.append(view);
         views.set(id, view);
-        mountHouse(view, id, houses[id]);
+        view.textContent = "Загружаем этажи…";
       }
       for (const [key, view] of views) view.hidden = key !== id;
+      const view = views.get(id);
+      if (view.dataset.state === "loading" || view.dataset.state === "ready") return;
+      view.dataset.state = "loading";
+      view.textContent = "Загружаем этажи…";
+      try {
+        await loadComponents(id);
+        view.textContent = "";
+        mountHouse(view, id, houses[id]);
+        view.dataset.state = "ready";
+      } catch {
+        view.dataset.state = "error";
+        view.textContent = "Этажи не загрузились. Нажми на название скина, чтобы попробовать ещё раз.";
+      }
     }
     select("bakery");
   };
