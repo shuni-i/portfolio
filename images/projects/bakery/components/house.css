@@ -236,3 +236,66 @@
 .bk-skin-view .bk-skin-logo {
   margin-top: 35px;
 }
+.zv-locks span {
+  background: rgb(0 0 0 / 20%) url("lock.svg") center / contain no-repeat;
+}
+
+.zv-locks .zv-unlocked {
+  background: rgb(0 0 0 / 30%);
+  color: #fff;
+}
+
+@container (max-width: 560px) {
+  .zv-floor-layout {
+    grid-template-columns: 1fr 28fr 1fr;
+    width: 100%;
+  }
+
+  .zv-prize,
+  .zv-diamond .zv-prize {
+    grid-template: "gift info" auto / minmax(0, 44%) minmax(0, 1fr);
+    place-content: center stretch;
+    place-items: center;
+    gap: 0 10px;
+    min-height: 138px;
+    padding: 16px 12px 12px;
+    background: var(--prize-color);
+    text-align: center;
+  }
+
+  .zv-diamond .zv-prize {
+    grid-template:
+      "gift title" auto
+      "gift info" auto / minmax(0, 44%) minmax(0, 1fr);
+    row-gap: 5px;
+    background: linear-gradient(180deg, #d733be, #a938a1);
+  }
+
+  .zv-gift,
+  .zv-diamond .zv-gift {
+    grid-area: gift;
+    width: min(100%, 112px);
+    height: clamp(76px, 31cqw, 112px);
+  }
+
+  .zv-prize-info {
+    grid-area: info;
+    min-width: 0;
+  }
+
+  .zv-prize h2 {
+    font-size: clamp(15px, 5cqw, 18px);
+  }
+
+  .zv-locks,
+  .zv-diamond .zv-locks {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: center;
+    gap: clamp(5px, 2.5cqw, 10px);
+  }
+
+  .zv-locks span {
+    width: clamp(22px, 8.9cqw, 32px);
+  }
+}
