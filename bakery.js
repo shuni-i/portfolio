@@ -70,7 +70,7 @@
   function appendFloor(house, skin, floor, index, updateTotal) {
     const path = "components/" + skin + "/" + index + "/";
     const section = document.createElement("section");
-    section.className = "zv-floor";
+    section.className = index === 0 ? "zv-floor zv-diamond" : "zv-floor";
     section.setAttribute("aria-label", floor.title);
 
     const layout = document.createElement("div");
@@ -88,6 +88,12 @@
 
     const prizeImage = art("prizes/" + skin + ".webp", "zv-gift");
     prize.prepend(prizeImage);
+    if (index === 0) {
+      const heading = prize.querySelector("h2");
+      heading.textContent = "Суперприз сезона";
+      prize.prepend(heading);
+      prize.append(art(path + "prize-decor.svg", "zv-diamond-prize-decor", "eager"));
+    }
     const backdrop = art(path + "room.svg", "zv-room-art", index === 0 ? "eager" : "lazy");
     room.append(backdrop);
 
@@ -164,12 +170,21 @@
     room.addEventListener("pointermove", event => room.classList.toggle("zv-hot", Boolean(hit(event))));
     room.addEventListener("pointerleave", () => room.classList.remove("zv-hot"));
 
+    if (index === 0) room.append(art(path + "room-decor.svg", "zv-diamond-room-decor", "eager"));
     layout.append(
       art(path + "left.svg", "zv-wall zv-wall-left"),
       art(path + "right.svg", "zv-wall zv-wall-right"),
       art(path + "beam.svg", "zv-beam")
     );
-    section.append(art(path + "divider.svg", "zv-divider"), layout);
+    if (skin === "sport" && index === 0) {
+      const divider = document.createElement("div");
+      divider.className = "zv-divider zv-sport-diamond-divider";
+      divider.setAttribute("aria-hidden", "true");
+      section.append(divider);
+    } else {
+      section.append(art(path + "divider.svg", "zv-divider"));
+    }
+    section.append(layout);
     house.append(section);
     updateFloor();
 

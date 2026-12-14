@@ -147,3 +147,44 @@
 @media (prefers-reduced-motion: reduce) {
   .zv-prize-complete .zv-gift { animation: none; }
 }
+
+.zv-diamond .zv-prize {
+  gap: clamp(8px, 2.1cqw, 18px);
+  color: white;
+}
+.zv-diamond .zv-prize h2 {
+  max-width: 9ch;
+  font-size: clamp(15px, 2.75cqw, 23px);
+}
+.zv-diamond .zv-gift {
+  width: clamp(55px, 13cqw, 110px);
+  height: clamp(57px, 15cqw, 124px);
+}
+.zv-diamond .zv-prize > :not(.zv-diamond-prize-decor) {
+  position: relative;
+  z-index: 1;
+}
+.zv-diamond-room-decor, .zv-diamond-prize-decor {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.zv-diamond-room-decor { z-index: 30; }
+.bk-skin-view[data-skin="sport"] .zv-diamond .zv-floor-layout { background-color: #da2abf; }
+@container (max-width: 560px) {
+  .zv-diamond .zv-prize {
+    grid-template: "gift title" auto "gift info" auto / 62px minmax(0, 1fr);
+    gap: 5px 12px;
+  }
+  .zv-diamond .zv-prize h2 { grid-area: title; max-width: none; }
+  .zv-diamond .zv-gift { grid-area: gift; width: 58px; height: 64px; }
+  .zv-diamond .zv-prize-info { grid-area: info; }
+  .zv-diamond-prize-decor { display: none; }
+}
+
+.zv-sport-diamond-divider {
+  aspect-ratio: 824 / 38.421;
+  background: linear-gradient(to bottom, #e53fd5 74%, #d614c3 74%);
+}
