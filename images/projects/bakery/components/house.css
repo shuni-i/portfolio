@@ -188,3 +188,16 @@
   aspect-ratio: 824 / 38.421;
   background: linear-gradient(to bottom, #e53fd5 74%, #d614c3 74%);
 }
+.bk-skin-view[data-skin="bakery"] .zv-floor:first-of-type > .zv-divider,
+.bk-skin-view[data-skin="winter"] .zv-floor:first-of-type > .zv-divider {
+  z-index: 6;
+}
+.bk-skin-view[data-skin="winter"] .zv-roof,
+.bk-skin-view[data-skin="sport"] .zv-roof {
+  z-index: 0;
+}
+
+.bk-skin-view[data-skin="winter"] .zv-sign,
+.bk-skin-view[data-skin="sport"] .zv-sign {
+  z-index: 1;
+}
