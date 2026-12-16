@@ -85,6 +85,15 @@ const SCRATCH_SECTIONS = {
   legal: () => `<footer class="scratch-legal">${SCRATCH_LEGAL}</footer>`
 };
 
+const HEROES_ASSETS = "images/projects/heroes-castles/";
+const heroesImage = (file, dimensions, alt, caption) => ({
+  img: HEROES_ASSETS + file + ".webp",
+  w: dimensions[0],
+  h: dimensions[1],
+  alt,
+  caption
+});
+
 const PROJECTS = [
   { id: "pekarnya-prizov", title: "zveromania", year: "", role: "",
     cover: "images/projects/bakery-cover.webp",
@@ -116,6 +125,33 @@ const PROJECTS = [
       scratchSlide("level-5", 1122, "level 5: alien sprites and the final encounter with glitchotron"),
       { video: SCRATCH_ASSETS + "gameplay.mp4", poster: SCRATCH_ASSETS + "gameplay-poster.webp", title: "scratch gameplay" },
       { scratch: "legal" }
+    ] },
+  { id: "heroes-castles", title: "heroes & castles",
+    role: "map system, visual direction & illustration",
+    cover: HEROES_ASSETS + "cover.webp",
+    intro: "i designed a modular hex map in figma, worked out how buildings fit into it, and developed and illustrated the architectural styles for the game.",
+    blocks: [
+      { ...heroesImage("map", [1250, 1147],
+        "complete heroes & castles map with a settlement surrounded by woodland and water",
+        "the assembled map in figma · original frame 3740 × 3430 px"),
+        full: HEROES_ASSETS + "map.webp" },
+      { heading: "building the map", blocks: [
+        { text: "i started by testing how many hexes should fit on screen around a player’s castle. i worked with a 170 × 196 px hex tile and set up containers for the buildings, so that artwork on neighboring tiles could sit together without overlapping." },
+        { columns: [
+          heroesImage("grid", [168, 122],
+            "empty staggered hex grid study", "the underlying hex grid"),
+          heroesImage("placement", [153, 79],
+            "numbered hexes with buildings placed at selected positions", "a placement study with buildings inside the grid")
+        ] },
+        { text: "i explored plugins for assembling the map in figma and organized the artwork into reusable components. i used the same tile footprint to check how the illustrated buildings read at map scale." }
+      ] },
+      { heading: "architectural directions", blocks: [
+        { text: "i researched architectural references and developed several visual directions for the buildings. in the medieval set, blue roofs and pale stone tie the buildings together, while the tower, mill, and shop each have a distinct silhouette at map scale." },
+        heroesImage("medieval", [1050, 663],
+          "medieval building sheet with blue roofs, stone walls and landscape objects",
+          "medieval set · buildings and landscape objects")
+      ] },
+      { video: HEROES_ASSETS + "process.mp4", title: "heroes & castles map video", caption: "map in motion", optional: true }
     ] }
 ];
 
@@ -189,6 +225,12 @@ const projectCards = () => `<div class="grid">${PROJECTS.map(p =>
   </a>`).join("")}</div>`;
 
 function projectBlock(block, projectTitle) {
+  if (block.heading) {
+    return `<section class="project-section"><h2>${block.heading}</h2>${block.blocks.map(item => projectBlock(item, projectTitle)).join("")}</section>`;
+  }
+  if (block.columns) {
+    return `<div class="project-figures">${block.columns.map(item => projectBlock(item, projectTitle)).join("")}</div>`;
+  }
   if (block.scratch) return SCRATCH_SECTIONS[block.scratch]();
   if (block.interactive) return `<div class="${block.interactive}" data-${block.interactive}></div>`;
   if (block.video) {
@@ -196,6 +238,7 @@ function projectBlock(block, projectTitle) {
     return `<figure class="project-video"${block.optional ? " hidden" : ""}>
       <video ${source}${block.poster ? ` poster="${block.poster}"` : ""} aria-label="${block.title}"
              width="1280" height="800" preload="${block.optional ? "metadata" : "none"}" controls playsinline></video>
+      ${block.caption ? `<figcaption>${block.caption}</figcaption>` : ""}
     </figure>`;
   }
   if (block.img) {
@@ -203,7 +246,10 @@ function projectBlock(block, projectTitle) {
     const media = block.w && block.h
       ? image.replace("<img", `<img width="${block.w}" height="${block.h}"`)
       : image;
-    return `<figure>${media}${block.caption ? `<figcaption>${block.caption}</figcaption>` : ""}</figure>`;
+    const display = block.full
+      ? `<a class="project-full-image" href="${block.full}" aria-label="view the full map">${media}</a>`
+      : media;
+    return `<figure>${display}${block.caption ? `<figcaption>${block.caption}</figcaption>` : ""}</figure>`;
   }
   return `<p>${block.text}</p>`;
 }
