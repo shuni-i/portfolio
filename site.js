@@ -140,7 +140,7 @@ const PROJECTS = [
     cover: HEROES_ASSETS + "cover.webp",
     intro: "Я адаптировала шестиугольную карту под поле 3740 × 3430 px, разработала визуальный стиль построек и отрисовала их для игры.",
     blocks: [
-      heroesImage("cover", [1280, 720], "Обложка проекта «Герои и замки»"),
+      heroesImage("banner", [1920, 1080], "Замок и розовый дракон"),
       { video: HEROES_ASSETS + "process.mp4", poster: HEROES_ASSETS + "process-poster.webp",
         title: "Скринкаст сборки карты в Figma", playLabel: "Смотреть скринкаст",
         caption: "Сборка карты в Figma · 46 сек.", w: 968, h: 720, eager: true },
