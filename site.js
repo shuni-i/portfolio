@@ -140,28 +140,26 @@ const PROJECTS = [
     cover: HEROES_ASSETS + "cover.webp",
     intro: "Я адаптировала шестиугольную карту под поле 3740 × 3430 px, разработала визуальный стиль построек и отрисовала их для игры.",
     blocks: [
-      heroesImage("banner", [1920, 1080], "Замок и розовый дракон"),
+      { video: HEROES_ASSETS + "add3.mp4", title: "Герои и замки",
+        playLabel: "Смотреть заставку", w: 824, h: 370 },
       { video: HEROES_ASSETS + "process.mp4", poster: HEROES_ASSETS + "process-poster.webp",
         title: "Скринкаст сборки карты в Figma", playLabel: "Смотреть скринкаст",
         caption: "Сборка карты в Figma · 46 сек.", w: 968, h: 720, eager: true },
-      { screenshots: ["game-01", "game-02", "game-03", "game-04"] },
-      { heading: "Как я подогнала карту под 3740 × 3430", blocks: [
-        { text: "Главная сложность заключалась в том, чтобы уложить карту в заданный формат 3740 × 3430 px. Я рассчитала шаг шестиугольной сетки и проверяла, как её участки будут выглядеть в игровом окне 1920 × 1080 px." },
+      { heading: "Разработка карты", blocks: [
+        { note: { img: HEROES_ASSETS + "phone-grid.webp",
+          alt: "Телефон с цветной сеткой из шестиугольников в рамке Windows",
+          caption: "Рабочий момент · проверка цветной сетки на телефоне" } },
         { img: HEROES_ASSETS + "grid-system.svg", w: 780, h: 520,
           alt: "Три соседних шестиугольника. Ячейка 170 на 196 пикселей, высота объекта до 294 пикселей.",
           caption: "Ячейка 170 × 196 px задаёт место постройки на карте. Контейнер ограничивает габариты объекта, чтобы он не перекрывал соседние постройки." },
-        { note: heroesImage("phone-grid", [688, 459],
-          "Телефон с пробной цветной сеткой из шестиугольников",
-          "Рабочий момент · проверка цветной сетки на телефоне") },
-        { text: "Я подбирала плагины для сборки сетки в Figma и оформляла постройки как компоненты. На фрагменте из игры видно, как рядом читаются замок, его территория и свободная ячейка." },
-        heroesImage("map-annotated", [960, 640],
-          "Подписанный игровой кадр с замком игрока, его территорией и свободной ячейкой",
-          "Расположение замка и соседних ячеек в игре")
+        { text: "Главная сложность заключалась в том, чтобы уложить карту в заданный формат 3740 × 3430 px. Я рассчитала шаг шестиугольной сетки и проверяла, как её участки будут выглядеть в игровом окне 1920 × 1080 px." },
+        { text: "Я подбирала плагины для сборки сетки в Figma и оформляла постройки как компоненты. На фрагменте из игры видно, как рядом читаются замок, его территория и свободная ячейка." }
       ] },
       { heading: "Постройки и компоненты карты", blocks: [
         { text: "Я разработала четыре визуальных направления для построек. Силуэты и палитры различаются, а размер ячейки остаётся общим. Ландшафт и интерактивные объекты собраны из отдельных компонентов." },
         { slides: HEROES_COMPONENTS }
       ] },
+      { screenshots: ["game-01", "game-02", "game-03", "game-04"] },
       { heading: "Как выглядит игра", blocks: [
         { columns: [
           { video: HEROES_ASSETS + "choose-castle.mp4", poster: HEROES_ASSETS + "choose-poster.webp",
@@ -169,11 +167,6 @@ const PROJECTS = [
           { video: HEROES_ASSETS + "gameplay.mp4", poster: HEROES_ASSETS + "gameplay-poster.webp",
             title: "Карта в игре", playLabel: "Смотреть карту в игре", caption: "Карта в игре · 16 сек.", w: 640, h: 360 }
         ] }
-      ] },
-      { heading: "Знакомство с игрой", blocks: [
-        { animation: HEROES_ASSETS + "add3.gif", poster: HEROES_ASSETS + "onboarding-poster.webp",
-          alt: "Короткий ролик «Герои и замки»",
-          caption: "Знакомство с игрой · 10 сек." }
       ] }
     ] }
 ];
@@ -255,56 +248,42 @@ function projectBlock(block, projectTitle) {
     return `<div class="project-figures">${block.columns.map(item => projectBlock(item, projectTitle)).join("")}</div>`;
   }
   if (block.screenshots) {
-    return `<section class="project-section" data-game-screenshots hidden>
+    return `<section class="project-section" data-game-screenshots="${block.screenshots.join(",")}" hidden>
       <h2>Скриншоты из игры</h2>
-      <div class="project-figures">
-        ${block.screenshots.map((file, index) => `<figure hidden>
-          <img data-screenshot-src="${HEROES_ASSETS}${file}.webp" alt="Скриншот из игры ${index + 1}">
-        </figure>`).join("")}
-      </div>
     </section>`;
   }
   if (block.slides) {
-    return `<section class="project-slideshow" aria-label="Слайдшоу компонентов" data-slideshow>
-      <div class="project-slideshow-options" role="group" aria-label="Выбор набора">
+    return `<section class="project-slideshow" aria-label="${block.slideLabel || "Слайдшоу компонентов"}" data-slideshow>
+      ${block.slides.length > 1 ? `<div class="project-slideshow-options" role="group" aria-label="Выбор набора">
         ${block.slides.map((slide, index) => `<button type="button" data-slide-index="${index}" aria-pressed="${index === 0}">${slide.label}</button>`).join("")}
-      </div>
+      </div>` : ""}
       ${block.slides.map((slide, index) => `<figure data-slide${index ? " hidden" : ""}>
-        <img ${index ? "data-src" : "src"}="${HEROES_ASSETS}components/${slide.file}.svg"
+        <img ${index ? "data-src" : "src"}="${slide.src || HEROES_ASSETS + "components/" + slide.file + ".svg"}"
              width="${slide.w}" height="${slide.h}" alt="${slide.label}" decoding="async">
-        <figcaption>${slide.detail}</figcaption>
+        ${slide.detail ? `<figcaption>${slide.detail}</figcaption>` : ""}
       </figure>`).join("")}
-      <div class="project-slideshow-navigation" role="group" aria-label="Навигация по слайдам">
+      ${block.slides.length > 1 ? `<div class="project-slideshow-navigation" role="group" aria-label="Навигация по слайдам">
         <button type="button" data-slide-step="-1" aria-label="Предыдущий слайд">←</button>
         <span data-slide-status role="status">1 из ${block.slides.length} · ${block.slides[0].label}</span>
         <button type="button" data-slide-step="1" aria-label="Следующий слайд">→</button>
-      </div>
+      </div>` : ""}
     </section>`;
   }
   if (block.note) {
     return `<aside class="project-process-note">${projectBlock(block.note, projectTitle)}</aside>`;
   }
-  if (block.animation) {
-    return `<figure class="project-animation">
-      <button type="button" class="project-video-preview" data-animation="${block.animation}"
-              data-poster="${block.poster}" aria-pressed="false">
-        <img src="${block.poster}" alt="${block.alt}" width="320" height="143" loading="lazy">
-        <span class="project-video-label">Смотреть ролик</span>
-      </button>
-      <figcaption>${block.caption}</figcaption>
-    </figure>`;
-  }
   if (block.scratch) return SCRATCH_SECTIONS[block.scratch]();
   if (block.interactive) return `<div class="${block.interactive}" data-${block.interactive}></div>`;
   if (block.video && block.playLabel) {
     return `<figure class="project-video project-click-video">
-      <button type="button" class="project-video-preview" data-video-src="${block.video}">
-        <img src="${block.poster}" alt="" loading="${block.eager ? "eager" : "lazy"}"${block.eager ? ' fetchpriority="high"' : ""}>
+      <button type="button" class="project-video-preview${block.poster ? "" : " project-video-placeholder"}"
+              data-video-src="${block.video}"${block.poster ? "" : ` style="aspect-ratio: ${block.w} / ${block.h}"`}>
+        ${block.poster ? `<img src="${block.poster}" alt="" loading="${block.eager ? "eager" : "lazy"}"${block.eager ? ' fetchpriority="high"' : ""}>` : ""}
         <span class="project-video-label"><span aria-hidden="true">▶</span> ${block.playLabel}</span>
       </button>
-      <video width="${block.w}" height="${block.h}" aria-label="${block.title}" controls playsinline hidden></video>
+      <video width="${block.w}" height="${block.h}" aria-label="${block.title}"${block.poster ? ` poster="${block.poster}"` : ""} controls playsinline hidden></video>
       <p class="project-video-error" role="status" hidden>Видео не загрузилось. Попробуйте запустить его ещё раз.</p>
-      <figcaption>${block.caption}</figcaption>
+      ${block.caption ? `<figcaption>${block.caption}</figcaption>` : ""}
     </figure>`;
   }
   if (block.video) {
@@ -391,16 +370,10 @@ if (page === "project") {
     video.focus();
     video.play().catch(() => { /* Native controls remain available when playback is blocked. */ });
   });
-  main.querySelectorAll("[data-screenshot-src]").forEach(image => {
-    image.addEventListener("load", () => {
-      image.closest("figure").hidden = false;
-      image.closest("[data-game-screenshots]").hidden = false;
-    }, { once: true });
-    image.src = image.dataset.screenshotSrc;
-  });
-  main.querySelectorAll("[data-slideshow]").forEach(slideshow => {
+  function initProjectSlideshow(slideshow) {
     const slides = slideshow.querySelectorAll("[data-slide]");
     const choices = slideshow.querySelectorAll("[data-slide-index]");
+    if (slides.length < 2) return;
     const status = slideshow.querySelector("[data-slide-status]");
     let current = 0;
     slideshow.addEventListener("click", event => {
@@ -423,19 +396,24 @@ if (page === "project") {
       choices[current].setAttribute("aria-pressed", "true");
       status.textContent = `${current + 1} из ${slides.length} · ${choices[current].textContent}`;
     });
-  });
-  main.querySelectorAll("[data-animation]").forEach(button => {
-    const image = button.querySelector("img");
-    const label = button.querySelector(".project-video-label");
-    const setPlaying = playing => {
-      button.setAttribute("aria-pressed", String(playing));
-      image.src = playing ? button.dataset.animation : button.dataset.poster;
-      label.textContent = playing ? "Остановить ролик" : "Смотреть ролик";
-    };
-    button.addEventListener("click", () => setPlaying(button.getAttribute("aria-pressed") !== "true"));
-    image.addEventListener("error", () => {
-      if (button.getAttribute("aria-pressed") === "true") setPlaying(false);
-    });
+  }
+  main.querySelectorAll("[data-slideshow]").forEach(initProjectSlideshow);
+  main.querySelectorAll("[data-game-screenshots]").forEach(async container => {
+    const files = container.dataset.gameScreenshots.split(",");
+    const results = await Promise.all(files.map((file, index) => new Promise(resolve => {
+      const image = new Image();
+      const src = HEROES_ASSETS + file + ".webp";
+      image.onload = () => resolve({
+        src, label: `Кадр ${index + 1}`, w: image.naturalWidth, h: image.naturalHeight
+      });
+      image.onerror = () => resolve(null);
+      image.src = src;
+    })));
+    const slides = results.filter(Boolean);
+    if (!slides.length) return;
+    container.insertAdjacentHTML("beforeend", projectBlock({ slides, slideLabel: "Игровые скриншоты" }, p.title));
+    container.hidden = false;
+    initProjectSlideshow(container.lastElementChild);
   });
   main.querySelectorAll("video[data-src]").forEach(video => {
     video.addEventListener("loadedmetadata", () => { video.parentElement.hidden = false; }, { once: true });

@@ -560,17 +560,8 @@ body[data-project="heroes-castles"] .project-process-note figure {
 body[data-project="heroes-castles"] .project-process-note figcaption {
   font-size: 13px;
 }
-body[data-project="heroes-castles"] .project-animation {
-  max-width: 640px;
-}
-.project-animation .project-video-preview img {
-  aspect-ratio: 320 / 143;
-  object-fit: contain;
-}
-.project-animation [aria-pressed="true"] .project-video-label {
-  align-self: end;
-  justify-self: start;
-  margin: 8px;
+.project-video-preview.project-video-placeholder {
+  background: #f5f2ff;
 }
 
 .project-slideshow {
@@ -595,22 +586,24 @@ body[data-project="heroes-castles"] .project-animation {
   font-size: 14px;
   cursor: pointer;
 }
-.project-slideshow button:hover,
 .project-slideshow button:focus-visible {
-  border-color: var(--blue);
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
 }
-.project-slideshow button[aria-pressed="true"] {
+body[data-project="heroes-castles"] .project-slideshow button,
+body[data-project="heroes-castles"] .project-video-preview .project-video-label {
   color: #fff;
   background: var(--blue);
-  border-color: var(--blue);
-}.project-slideshow-navigation button {
-  color: #fff;
-  background: var(--blue);
+}
+body[data-project="heroes-castles"] .project-slideshow button {
   border-color: var(--blue);
 }
-  color: #fff;
-  background: #291546;
-  border-color: #291546;
+body[data-project="heroes-castles"] .project-slideshow button:hover,
+body[data-project="heroes-castles"] .project-video-preview:hover .project-video-label {
+  background: var(--blue-shadow);
+}
+body[data-project="heroes-castles"] .project-slideshow button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px #fff;
 }
 .project-slideshow figure {
   margin: 12px 0;
