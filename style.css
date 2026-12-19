@@ -464,43 +464,158 @@ body[data-project="pekarnya-prizov"] .project .lead{margin-bottom:10px}
 
 
 
-/* Heroes & Castles case study */
+/* Герои и замки */
+.card[data-project="heroes-castles"] img {
+  object-fit: contain;
+  background: #f5f2ff;
+}
+body[data-project="heroes-castles"] .project,
+.card[data-project="heroes-castles"] strong {
+  text-transform: none;
+}
 body[data-project="heroes-castles"] .project {
   max-width: 1080px;
   margin-inline: auto;
-}
-body[data-project="heroes-castles"] .project > figure:first-of-type img {
-  width: 100%;
-}
-body[data-project="heroes-castles"] .project-full-image {
-  display: block;
+  position: relative;
+  z-index: 2;
+  background: var(--paper);
 }
 body[data-project="heroes-castles"] .project-section {
-  margin-block: clamp(36px, 6vw, 72px);
-  border-top: 1px solid var(--placeholder);
+  margin-block: clamp(32px, 6vw, 72px);
+  border-top: 1px solid #ded8ed;
   padding-top: clamp(16px, 3vw, 30px);
 }
 body[data-project="heroes-castles"] .project-section h2 {
   margin: 0 0 16px;
-  font: 400 clamp(19px, 2.6vw, 30px)/1.2 var(--site-font);
+  font: 400 clamp(20px, 2.6vw, 30px)/1.2 var(--site-font);
+}
+body[data-project="heroes-castles"] .project figure > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+body[data-project="heroes-castles"] img[src$="/grid-system.svg"] {
+  max-width: 780px;
 }
 body[data-project="heroes-castles"] .project-figures {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
   gap: clamp(12px, 2.4vw, 24px);
-  margin-block: 24px;
 }
 body[data-project="heroes-castles"] .project-figures figure { margin: 0; }
-body[data-project="heroes-castles"] .project-figures img {
+
+.project-click-video { padding: 0; }
+.project-video-preview {
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: #21143a;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+}
+.project-video-preview img {
   display: block;
+  grid-area: 1 / 1;
   width: 100%;
   height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
 }
-body[data-project="heroes-castles"] .project-video video { width: 100%; }
+.project-video-preview[data-video-src$="/process.mp4"] img {
+  aspect-ratio: auto;
+}
+.project-video-label {
+  grid-area: 1 / 1;
+  z-index: 1;
+  max-width: calc(100% - 16px);
+  padding: .65em .9em;
+  background: #291546;
+  border: 1px solid #fff;
+  font-size: clamp(13px, 1.5vw, 17px);
+  box-shadow: 3px 3px #160d26;
+}
+.project-video-preview:hover .project-video-label { background: #593697; }
+.project-video-preview:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.project-click-video video {
+  width: 100%;
+  height: auto;
+  max-height: 76vh;
+}
+.project-click-video [hidden] { display: none; }
 
 @media (max-width: 640px) {
   body[data-project="heroes-castles"] .project-figures {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+body[data-project="heroes-castles"] .project-process-note figure {
+  max-width: 300px;
+  margin-block: 18px 30px;
+}
+body[data-project="heroes-castles"] .project-process-note figcaption {
+  font-size: 13px;
+}
+body[data-project="heroes-castles"] .project-animation {
+  max-width: 640px;
+}
+.project-animation .project-video-preview img {
+  aspect-ratio: 320 / 143;
+  object-fit: contain;
+}
+.project-animation [aria-pressed="true"] .project-video-label {
+  align-self: end;
+  justify-self: start;
+  margin: 8px;
+}
+
+.project-slideshow {
+  --slideshow-line: #ded8ed;
+  border: 1px solid var(--slideshow-line);
+  padding: clamp(10px, 2vw, 22px);
+}
+.project-slideshow-options,
+.project-slideshow-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.project-slideshow button {
+  padding: 7px 10px;
+  min-height: 40px;
+  border: 1px solid var(--slideshow-line);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.project-slideshow button:hover,
+.project-slideshow button:focus-visible {
+  border-color: var(--blue);
+}
+.project-slideshow button[aria-pressed="true"] {
+  color: #fff;
+  background: #291546;
+  border-color: #291546;
+}
+.project-slideshow figure {
+  margin: 12px 0;
+  text-align: center;
+}
+body[data-project="heroes-castles"] .project-slideshow figure img {
+  aspect-ratio: 1300 / 820;
+  object-fit: contain;
+  background: #f8f6fc;
+}
+.project-slideshow-navigation {
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  text-align: center;
+  font-size: 13px;
 }

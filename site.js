@@ -94,6 +94,15 @@ const heroesImage = (file, dimensions, alt, caption) => ({
   caption
 });
 
+const HEROES_COMPONENTS = [
+  { file: "middleages", label: "Средневековье", w: 1300, h: 820, detail: "Каменные замки, башни и мельницы с синими крышами." },
+  { file: "genies", label: "Мир джиннов", w: 1300, h: 820, detail: "Круглые купола, тёплая палитра и бирюзовые детали." },
+  { file: "asia", label: "Восточная архитектура", w: 1300, h: 820, detail: "Многоярусные крыши, красные фасады и цветущие деревья." },
+  { file: "goth", label: "Готика", w: 1300, h: 820, detail: "Остроконечные башни, фиолетовые оттенки и тёмные деревья." },
+  { file: "zones", label: "Ландшафт", w: 1149, h: 520, detail: "Ячейки суши и воды, береговые стыки и облака." },
+  { file: "click-zones", label: "Интерактивные ячейки", w: 819, h: 270, detail: "Шахта, участок для строительства и два вида ячеек с гнездом." }
+];
+
 const PROJECTS = [
   { id: "pekarnya-prizov", title: "zveromania", year: "", role: "",
     cover: "images/projects/bakery-cover.webp",
@@ -126,32 +135,46 @@ const PROJECTS = [
       { video: SCRATCH_ASSETS + "gameplay.mp4", poster: SCRATCH_ASSETS + "gameplay-poster.webp", title: "scratch gameplay" },
       { scratch: "legal" }
     ] },
-  { id: "heroes-castles", title: "heroes & castles",
-    role: "map system, visual direction & illustration",
+  { id: "heroes-castles", title: "Герои и замки", lang: "ru",
+    role: "Учи.ру · проектирование карты, визуальное направление и иллюстрации",
     cover: HEROES_ASSETS + "cover.webp",
-    intro: "i designed a modular hex map in figma, worked out how buildings fit into it, and developed and illustrated the architectural styles for the game.",
+    intro: "Я адаптировала шестиугольную карту под поле 3740 × 3430 px, разработала визуальный стиль построек и отрисовала их для игры.",
     blocks: [
-      { ...heroesImage("map", [1250, 1147],
-        "complete heroes & castles map with a settlement surrounded by woodland and water",
-        "the assembled map in figma · original frame 3740 × 3430 px"),
-        full: HEROES_ASSETS + "map.webp" },
-      { heading: "building the map", blocks: [
-        { text: "i started by testing how many hexes should fit on screen around a player’s castle. i worked with a 170 × 196 px hex tile and set up containers for the buildings, so that artwork on neighboring tiles could sit together without overlapping." },
+      heroesImage("cover", [1280, 720], "Обложка проекта «Герои и замки»"),
+      { video: HEROES_ASSETS + "process.mp4", poster: HEROES_ASSETS + "process-poster.webp",
+        title: "Скринкаст сборки карты в Figma", playLabel: "Смотреть скринкаст",
+        caption: "Сборка карты в Figma · 46 сек.", w: 968, h: 720, eager: true },
+      { screenshots: ["game-01", "game-02", "game-03", "game-04"] },
+      { heading: "Как я подогнала карту под 3740 × 3430", blocks: [
+        { text: "Главная сложность заключалась в том, чтобы уложить карту в заданный формат 3740 × 3430 px. Я рассчитала шаг шестиугольной сетки и проверяла, как её участки будут выглядеть в игровом окне 1920 × 1080 px." },
+        { img: HEROES_ASSETS + "grid-system.svg", w: 780, h: 520,
+          alt: "Три соседних шестиугольника. Ячейка 170 на 196 пикселей, высота объекта до 294 пикселей.",
+          caption: "Ячейка 170 × 196 px задаёт место постройки на карте. Контейнер ограничивает габариты объекта, чтобы он не перекрывал соседние постройки." },
+        { note: heroesImage("phone-grid", [688, 459],
+          "Телефон с пробной цветной сеткой из шестиугольников",
+          "Рабочий момент · проверка цветной сетки на телефоне") },
+        { text: "Я подбирала плагины для сборки сетки в Figma и оформляла постройки как компоненты. На фрагменте из игры видно, как рядом читаются замок, его территория и свободная ячейка." },
+        heroesImage("map-annotated", [960, 640],
+          "Подписанный игровой кадр с замком игрока, его территорией и свободной ячейкой",
+          "Расположение замка и соседних ячеек в игре")
+      ] },
+      { heading: "Постройки и компоненты карты", blocks: [
+        { text: "Я разработала четыре визуальных направления для построек. Силуэты и палитры различаются, а размер ячейки остаётся общим. Ландшафт и интерактивные объекты собраны из отдельных компонентов." },
+        { slides: HEROES_COMPONENTS }
+      ] },
+      { heading: "Как выглядит игра", blocks: [
         { columns: [
-          heroesImage("grid", [168, 122],
-            "empty staggered hex grid study", "the underlying hex grid"),
-          heroesImage("placement", [153, 79],
-            "numbered hexes with buildings placed at selected positions", "a placement study with buildings inside the grid")
-        ] },
-        { text: "i explored plugins for assembling the map in figma and organized the artwork into reusable components. i used the same tile footprint to check how the illustrated buildings read at map scale." }
+          { video: HEROES_ASSETS + "choose-castle.mp4", poster: HEROES_ASSETS + "choose-poster.webp",
+            title: "Выбор замка в игре", playLabel: "Смотреть выбор замка", caption: "Выбор замка · 13 сек.", w: 640, h: 360 },
+          { video: HEROES_ASSETS + "gameplay.mp4", poster: HEROES_ASSETS + "gameplay-poster.webp",
+            title: "Карта в игре", playLabel: "Смотреть карту в игре", caption: "Карта в игре · 16 сек.", w: 640, h: 360 }
+        ] }
       ] },
-      { heading: "architectural directions", blocks: [
-        { text: "i researched architectural references and developed several visual directions for the buildings. in the medieval set, blue roofs and pale stone tie the buildings together, while the tower, mill, and shop each have a distinct silhouette at map scale." },
-        heroesImage("medieval", [1050, 663],
-          "medieval building sheet with blue roofs, stone walls and landscape objects",
-          "medieval set · buildings and landscape objects")
-      ] },
-      { video: HEROES_ASSETS + "process.mp4", title: "heroes & castles map video", caption: "map in motion", optional: true }
+      { heading: "Знакомство с игрой", blocks: [
+        { animation: HEROES_ASSETS + "add3.gif", poster: HEROES_ASSETS + "onboarding-poster.webp",
+          alt: "Короткий ролик «Герои и замки»",
+          caption: "Знакомство с игрой · 10 сек." }
+      ] }
     ] }
 ];
 
@@ -231,8 +254,59 @@ function projectBlock(block, projectTitle) {
   if (block.columns) {
     return `<div class="project-figures">${block.columns.map(item => projectBlock(item, projectTitle)).join("")}</div>`;
   }
+  if (block.screenshots) {
+    return `<section class="project-section" data-game-screenshots hidden>
+      <h2>Скриншоты из игры</h2>
+      <div class="project-figures">
+        ${block.screenshots.map((file, index) => `<figure hidden>
+          <img data-screenshot-src="${HEROES_ASSETS}${file}.webp" alt="Скриншот из игры ${index + 1}">
+        </figure>`).join("")}
+      </div>
+    </section>`;
+  }
+  if (block.slides) {
+    return `<section class="project-slideshow" aria-label="Слайдшоу компонентов" data-slideshow>
+      <div class="project-slideshow-options" role="group" aria-label="Выбор набора">
+        ${block.slides.map((slide, index) => `<button type="button" data-slide-index="${index}" aria-pressed="${index === 0}">${slide.label}</button>`).join("")}
+      </div>
+      ${block.slides.map((slide, index) => `<figure data-slide${index ? " hidden" : ""}>
+        <img ${index ? "data-src" : "src"}="${HEROES_ASSETS}components/${slide.file}.svg"
+             width="${slide.w}" height="${slide.h}" alt="${slide.label}" decoding="async">
+        <figcaption>${slide.detail}</figcaption>
+      </figure>`).join("")}
+      <div class="project-slideshow-navigation" role="group" aria-label="Навигация по слайдам">
+        <button type="button" data-slide-step="-1" aria-label="Предыдущий слайд">←</button>
+        <span data-slide-status role="status">1 из ${block.slides.length} · ${block.slides[0].label}</span>
+        <button type="button" data-slide-step="1" aria-label="Следующий слайд">→</button>
+      </div>
+    </section>`;
+  }
+  if (block.note) {
+    return `<aside class="project-process-note">${projectBlock(block.note, projectTitle)}</aside>`;
+  }
+  if (block.animation) {
+    return `<figure class="project-animation">
+      <button type="button" class="project-video-preview" data-animation="${block.animation}"
+              data-poster="${block.poster}" aria-pressed="false">
+        <img src="${block.poster}" alt="${block.alt}" width="320" height="143" loading="lazy">
+        <span class="project-video-label">Смотреть ролик</span>
+      </button>
+      <figcaption>${block.caption}</figcaption>
+    </figure>`;
+  }
   if (block.scratch) return SCRATCH_SECTIONS[block.scratch]();
   if (block.interactive) return `<div class="${block.interactive}" data-${block.interactive}></div>`;
+  if (block.video && block.playLabel) {
+    return `<figure class="project-video project-click-video">
+      <button type="button" class="project-video-preview" data-video-src="${block.video}">
+        <img src="${block.poster}" alt="" loading="${block.eager ? "eager" : "lazy"}"${block.eager ? ' fetchpriority="high"' : ""}>
+        <span class="project-video-label"><span aria-hidden="true">▶</span> ${block.playLabel}</span>
+      </button>
+      <video width="${block.w}" height="${block.h}" aria-label="${block.title}" controls playsinline hidden></video>
+      <p class="project-video-error" role="status" hidden>Видео не загрузилось. Попробуйте запустить его ещё раз.</p>
+      <figcaption>${block.caption}</figcaption>
+    </figure>`;
+  }
   if (block.video) {
     const source = block.optional ? `data-src="${block.video}"` : `src="${block.video}"`;
     return `<figure class="project-video"${block.optional ? " hidden" : ""}>
@@ -278,16 +352,91 @@ if (page === "project") {
   const p = PROJECTS.find(x => x.id === new URLSearchParams(location.search).get("id")) || PROJECTS[0];
   const scratch = p.id === "scratch-programming";
   document.body.dataset.project = p.id;
+  if (p.lang === "ru") {
+    document.documentElement.lang = p.lang;
+    $("#nav").setAttribute("aria-label", "Основная навигация");
+    $("#top .name").textContent = "Александра Щедрова / shuni";
+    $("#top .contacts a").textContent = "Написать мне";
+    const labels = ["Обо мне", "Проекты", "Галерея"];
+    $("#nav").querySelectorAll("a").forEach((link, index) => { link.textContent = labels[index]; });
+    document.querySelector(".telegram-link").setAttribute("aria-label", "Телеграм");
+  }
   document.title = p.title + " — " + SITE.name;
   main.innerHTML = `<article class="project">
       <h1 class="${scratch ? "visually-hidden" : "page-title"}">${p.title}</h1>
       ${[p.year, p.role].filter(Boolean).length ? `<p class="meta">${[p.year, p.role].filter(Boolean).join(", ")}</p>` : ""}
       <p class="${scratch ? "visually-hidden" : "lead"}">${p.intro}</p>
       ${p.blocks.map(b => projectBlock(b, p.title)).join("")}
-      <a class="back" href="projects.html">&lt; all projects</a>
+      <a class="back" href="projects.html">&lt; ${p.lang === "ru" ? "Все проекты" : "all projects"}</a>
   </article>`;
   if (window.initBakery) document.querySelectorAll("[data-bakery]").forEach(window.initBakery);
   if (window.initWardrobe) document.querySelectorAll("[data-wardrobe]").forEach(window.initWardrobe);
+  main.addEventListener("click", event => {
+    const button = event.target.closest("[data-video-src]");
+    if (!button) return;
+    const figure = button.closest("figure");
+    const video = figure.querySelector("video");
+    const error = figure.querySelector(".project-video-error");
+    error.hidden = true;
+    video.addEventListener("error", () => {
+      video.hidden = true;
+      video.removeAttribute("src");
+      button.hidden = false;
+      error.hidden = false;
+      button.focus();
+    }, { once: true });
+    video.src = button.dataset.videoSrc;
+    video.hidden = false;
+    button.hidden = true;
+    video.focus();
+    video.play().catch(() => { /* Native controls remain available when playback is blocked. */ });
+  });
+  main.querySelectorAll("[data-screenshot-src]").forEach(image => {
+    image.addEventListener("load", () => {
+      image.closest("figure").hidden = false;
+      image.closest("[data-game-screenshots]").hidden = false;
+    }, { once: true });
+    image.src = image.dataset.screenshotSrc;
+  });
+  main.querySelectorAll("[data-slideshow]").forEach(slideshow => {
+    const slides = slideshow.querySelectorAll("[data-slide]");
+    const choices = slideshow.querySelectorAll("[data-slide-index]");
+    const status = slideshow.querySelector("[data-slide-status]");
+    let current = 0;
+    slideshow.addEventListener("click", event => {
+      const button = event.target.closest("button");
+      if (!button) return;
+      const { slideIndex, slideStep } = button.dataset;
+      const next = slideIndex !== undefined
+        ? Number(slideIndex)
+        : (current + Number(slideStep) + slides.length) % slides.length;
+      if (next === current) return;
+      slides[current].hidden = true;
+      choices[current].setAttribute("aria-pressed", "false");
+      current = next;
+      const image = slides[current].querySelector("img[data-src]");
+      if (image) {
+        image.src = image.dataset.src;
+        image.removeAttribute("data-src");
+      }
+      slides[current].hidden = false;
+      choices[current].setAttribute("aria-pressed", "true");
+      status.textContent = `${current + 1} из ${slides.length} · ${choices[current].textContent}`;
+    });
+  });
+  main.querySelectorAll("[data-animation]").forEach(button => {
+    const image = button.querySelector("img");
+    const label = button.querySelector(".project-video-label");
+    const setPlaying = playing => {
+      button.setAttribute("aria-pressed", String(playing));
+      image.src = playing ? button.dataset.animation : button.dataset.poster;
+      label.textContent = playing ? "Остановить ролик" : "Смотреть ролик";
+    };
+    button.addEventListener("click", () => setPlaying(button.getAttribute("aria-pressed") !== "true"));
+    image.addEventListener("error", () => {
+      if (button.getAttribute("aria-pressed") === "true") setPlaying(false);
+    });
+  });
   main.querySelectorAll("video[data-src]").forEach(video => {
     video.addEventListener("loadedmetadata", () => { video.parentElement.hidden = false; }, { once: true });
     video.src = video.dataset.src;

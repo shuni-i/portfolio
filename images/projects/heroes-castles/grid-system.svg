@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 520" width="780" height="520" role="img" aria-labelledby="title desc">
+  <title id="title">Сетка карты и габариты постройки</title>
+  <desc id="desc">Три соседние ячейки, центральная ячейка 170 на 196 пикселей и контейнер высотой до 294 пикселей.</desc>
+  <defs>
+    <path id="hex" d="M0-98 85-49V49L0 98-85 49V-49Z"/>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="4" refY="3.5" orient="auto-start-reverse">
+      <path d="M0 0L6 3.5 0 7" fill="none" stroke="#493078"/>
+    </marker>
+  </defs>
+  <rect width="780" height="520" fill="#f5f2ff"/>
+  <g font-family="Arial, sans-serif" fill="#291546">
+    <text x="40" y="55" font-size="30" font-weight="700">Ячейка и контейнер постройки</text>
+    <text x="40" y="93" font-size="22">Поле 3740 × 3430 px</text>
+    <g stroke="#8569bd" stroke-width="2">
+      <use href="#hex" transform="translate(190 353)" fill="#eee6ff"/>
+      <use href="#hex" transform="translate(530 353)" fill="#eee6ff"/>
+      <use href="#hex" transform="translate(360 353)" fill="#e0d1ff"/>
+    </g>
+    <rect x="275" y="157" width="170" height="294" rx="6" fill="#7548da" fill-opacity=".08" stroke="#6941c6" stroke-width="3" stroke-dasharray="9 7"/>
+    <path d="M308 354V291H328V268H342V245H378V268H392V291H412V354Z" fill="#6b43bc"/>
+    <path d="M347 354V320a13 13 0 0 1 26 0v34Z" fill="#dac9fd"/>
+    <g fill="none" stroke="#493078" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)">
+      <path d="M278 472H442"/>
+      <path d="M462 160V448"/>
+    </g>
+    <text x="360" y="505" text-anchor="middle" font-size="22" font-weight="700">170 × 196 px</text>
+    <text x="480" y="184" font-size="22" font-weight="700">До 294 px</text>
+    <text x="480" y="212" font-size="20">Высота объекта</text>
+  </g>
+</svg>
