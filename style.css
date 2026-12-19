@@ -601,6 +601,14 @@ body[data-project="heroes-castles"] .project-animation {
 }
 .project-slideshow button[aria-pressed="true"] {
   color: #fff;
+  background: var(--blue);
+  border-color: var(--blue);
+}.project-slideshow-navigation button {
+  color: #fff;
+  background: var(--blue);
+  border-color: var(--blue);
+}
+  color: #fff;
   background: #291546;
   border-color: #291546;
 }
