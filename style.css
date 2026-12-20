@@ -467,7 +467,7 @@ body[data-project="pekarnya-prizov"] .project .lead{margin-bottom:10px}
 /* Герои и замки */
 .card[data-project="heroes-castles"] img {
   object-fit: contain;
-  background: #f5f2ff;
+  background: transparent;
 }
 body[data-project="heroes-castles"] .project,
 .card[data-project="heroes-castles"] strong {
