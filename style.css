@@ -553,13 +553,68 @@ body[data-project="heroes-castles"] .project-figures figure { margin: 0; }
   }
 }
 
-body[data-project="heroes-castles"] .project-process-note figure {
-  max-width: 300px;
-  margin-block: 18px 30px;
+.project-video-intro video {
+  aspect-ratio: 824 / 370;
+  object-fit: contain;
+  background: #f5f2ff;
 }
-body[data-project="heroes-castles"] .project-process-note figcaption {
-  font-size: 13px;
+
+.project-map-study {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(18px, 3vw, 36px);
+  margin: clamp(20px, 3.5vw, 40px) 0;
 }
+.project .project-map-study figure {
+  margin: 0;
+}
+.project-map-study-photo {
+  padding: clamp(12px, 2vw, 23px);
+  background: #eff0ff;
+  border: 1px solid var(--blue);
+  box-shadow: 5px 5px 0 #c9cfff;
+}
+.project-map-study-photo figure > img {
+  outline: 1px solid #9ca9ff;
+}
+.project .project-map-study figcaption {
+  margin-top: 12px;
+  font-size: clamp(13px, 1.45vw, 16px);
+}
+.project-map-study-photo figcaption {
+  color: var(--blue);
+}
+.project-map-study-diagram {
+  margin-top: clamp(20px, 4vw, 56px);
+}
+.project-map-study-diagram figure > img {
+  border: 1px solid #d8dcf5;
+}
+.project-map-study-diagram figcaption {
+  border-left: 2px solid var(--blue);
+  padding-left: 12px;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .project-map-study-photo {
+    transition: transform 220ms ease-out, box-shadow 220ms ease-out;
+  }
+  .project-map-study-photo:hover {
+    transform: translateY(-3px) rotate(-0.45deg);
+    box-shadow: 7px 8px 0 #c9cfff;
+  }
+}
+@media (max-width: 760px) {
+  .project-map-study {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding-right: 5px;
+  }
+  .project-map-study-diagram {
+    margin-top: 0;
+  }
+}
+
 .project-video-preview.project-video-placeholder {
   background: #f5f2ff;
 }

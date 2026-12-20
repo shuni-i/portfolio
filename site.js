@@ -140,19 +140,21 @@ const PROJECTS = [
     cover: HEROES_ASSETS + "cover.webp",
     intro: "Я адаптировала шестиугольную карту под поле 3740 × 3430 px, разработала визуальный стиль построек и отрисовала их для игры.",
     blocks: [
-      { video: HEROES_ASSETS + "add3.mp4", title: "Герои и замки",
-        playLabel: "Смотреть заставку", w: 824, h: 370 },
+      { video: HEROES_ASSETS + "add3.mp4", poster: HEROES_ASSETS + "intro-poster.webp",
+        title: "Герои и замки", autoplay: true, w: 824, h: 370 },
       { video: HEROES_ASSETS + "process.mp4", poster: HEROES_ASSETS + "process-poster.webp",
         title: "Скринкаст сборки карты в Figma", playLabel: "Смотреть скринкаст",
         caption: "Сборка карты в Figma · 46 сек.", w: 968, h: 720, eager: true },
       { heading: "Разработка карты", blocks: [
-        { note: { img: HEROES_ASSETS + "phone-grid.webp",
-          alt: "Телефон с цветной сеткой из шестиугольников в рамке Windows",
-          caption: "Рабочий момент · проверка цветной сетки на телефоне" } },
-        { img: HEROES_ASSETS + "grid-system.svg", w: 780, h: 520,
-          alt: "Три соседних шестиугольника. Ячейка 170 на 196 пикселей, высота объекта до 294 пикселей.",
-          caption: "Ячейка 170 × 196 px задаёт место постройки на карте. Контейнер ограничивает габариты объекта, чтобы он не перекрывал соседние постройки." },
-        { text: "Главная сложность заключалась в том, чтобы уложить карту в заданный формат 3740 × 3430 px. Я рассчитала шаг шестиугольной сетки и проверяла, как её участки будут выглядеть в игровом окне 1920 × 1080 px." },
+        { text: "Главная сложность заключалась в том, чтобы уложить карту в заданный формат 3740 × 3430 px. Я рассчитала шаг шестиугольной сетки и проверила, как её участки будут выглядеть в игровом окне 1920 × 1080 px." },
+        { mapStudy: [
+          { img: HEROES_ASSETS + "phone-grid.webp",
+            alt: "Телефон с цветной сеткой из шестиугольников",
+            caption: "Проверяю цветную сетку на телефоне" },
+          { img: HEROES_ASSETS + "cell-diagram.webp", fallback: HEROES_ASSETS + "grid-system.svg",
+            alt: "Постройка на шестиугольной ячейке 170 × 196 пикселей с указанием высоты до 294 пикселей",
+            caption: "Ячейка 170 × 196 px задаёт место постройки. Контейнер определяет, сколько места ей отведено на карте. Силуэт здания местами выходит за контур контейнера — так постройка выглядит объёмной, а соседние объекты остаются читаемыми." }
+        ] },
         { text: "Я подбирала плагины для сборки сетки в Figma и оформляла постройки как компоненты. На фрагменте из игры видно, как рядом читаются замок, его территория и свободная ячейка." }
       ] },
       { heading: "Постройки и компоненты карты", blocks: [
@@ -208,7 +210,7 @@ const $ = s => document.querySelector(s);
 const page = document.body.dataset.page;
 const ph = () => "data:image/svg+xml," + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="800" height="600" fill="#f2f2f2"/></svg>');
-const img = (src, alt = "") => `<img src="${src}" alt="${alt}" loading="lazy" onerror="this.onerror=null;this.src='${ph()}'">`;
+const img = (src, alt = "", fallback = ph()) => `<img src="${src}" alt="${alt}" loading="lazy" onerror="this.onerror=null;this.src='${fallback}'">`;
 
 const nav = [
   ["index.html", "about", "about"],
@@ -269,11 +271,21 @@ function projectBlock(block, projectTitle) {
       </div>` : ""}
     </section>`;
   }
-  if (block.note) {
-    return `<aside class="project-process-note">${projectBlock(block.note, projectTitle)}</aside>`;
+  if (block.mapStudy) {
+    const [photo, diagram] = block.mapStudy;
+    return `<div class="project-map-study">
+      <div class="project-map-study-photo">${projectBlock(photo, projectTitle)}</div>
+      <div class="project-map-study-diagram">${projectBlock(diagram, projectTitle)}</div>
+    </div>`;
   }
   if (block.scratch) return SCRATCH_SECTIONS[block.scratch]();
   if (block.interactive) return `<div class="${block.interactive}" data-${block.interactive}></div>`;
+  if (block.video && block.autoplay) {
+    return `<figure class="project-video project-click-video project-video-intro">
+      <video src="${block.video}" poster="${block.poster}" width="${block.w}" height="${block.h}"
+             aria-label="${block.title}" autoplay muted loop playsinline controls></video>
+    </figure>`;
+  }
   if (block.video && block.playLabel) {
     return `<figure class="project-video project-click-video">
       <button type="button" class="project-video-preview${block.poster ? "" : " project-video-placeholder"}"
@@ -295,7 +307,7 @@ function projectBlock(block, projectTitle) {
     </figure>`;
   }
   if (block.img) {
-    const image = img(block.img, block.alt || block.caption || projectTitle);
+    const image = img(block.img, block.alt || block.caption || projectTitle, block.fallback);
     const media = block.w && block.h
       ? image.replace("<img", `<img width="${block.w}" height="${block.h}"`)
       : image;
