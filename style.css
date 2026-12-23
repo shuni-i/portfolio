@@ -473,6 +473,9 @@ body[data-project="heroes-castles"] .project,
 .card[data-project="heroes-castles"] strong {
   text-transform: none;
 }
+.card[data-project="math-racers"] strong {
+  text-transform: none;
+}
 body[data-project="heroes-castles"] .project {
   max-width: 1080px;
   margin-inline: auto;
