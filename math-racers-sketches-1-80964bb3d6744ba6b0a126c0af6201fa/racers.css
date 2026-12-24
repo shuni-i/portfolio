@@ -1,0 +1,213 @@
+/* Кейс «Математические гонки» */
+body[data-project="math-racers"] {
+  --racers-line: #d6dcf0;
+  --racers-wash: #f4f6ff;
+}
+body[data-project="math-racers"] .project {
+  max-width: 1080px;
+  margin-inline: auto;
+  position: relative;
+  z-index: 2;
+  background: var(--paper);
+  text-transform: none;
+}
+body[data-project="math-racers"] .project-section {
+  margin-block: clamp(32px, 6vw, 72px);
+  border-top: 1px solid var(--racers-line);
+  padding-top: clamp(16px, 3vw, 30px);
+}
+body[data-project="math-racers"] .project-section h2 {
+  margin: 0 0 16px;
+  font: 400 clamp(20px, 2.6vw, 30px)/1.2 var(--site-font);
+}
+body[data-project="math-racers"] .project figure > img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+body[data-project="math-racers"] .project-figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2.4vw, 26px);
+}
+body[data-project="math-racers"] .project-figures figure > img {
+  width: 100%;
+  border: 1px solid var(--racers-line);
+}
+body[data-project="math-racers"] .project-slideshow {
+  --slideshow-line: var(--racers-line);
+}
+body[data-project="math-racers"] .project-slideshow figure img {
+  width: 100%;
+  height: auto;
+}
+body[data-project="math-racers"] .project-click-video:has([data-video-src$="/gameplay.mp4"]) {
+  max-width: 640px;
+}
+body[data-project="math-racers"] .project-click-video video {
+  width: 100%;
+  object-fit: contain;
+  background: var(--ink);
+}
+body[data-project="math-racers"] .project button {
+  text-transform: none;
+}
+body[data-project="math-racers"] .project-slideshow button,
+body[data-project="math-racers"] .project-video-preview .project-video-label,
+.racers button {
+  color: #fff;
+  background: var(--blue);
+  border-color: var(--blue);
+  border-radius: 0;
+}
+body[data-project="math-racers"] .project-slideshow button:hover,
+body[data-project="math-racers"] .project-video-preview:hover .project-video-label,
+.racers button:hover {
+  background: var(--blue-shadow);
+}
+body[data-project="math-racers"] .project-slideshow button[aria-pressed="true"],
+.racers button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px #fff;
+}
+body[data-project="math-racers"] .project-video-label {
+  border-color: #fff;
+  box-shadow: 3px 3px var(--blue-shadow);
+}
+
+.racers,
+.rc-guide {
+  border: 1px solid var(--racers-line);
+  padding: clamp(12px, 2vw, 22px);
+}
+.racers [hidden] { display: none; }
+.racers button {
+  min-height: 42px;
+  padding: 7px 10px;
+  border: 1px solid var(--blue);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.rc-chars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+.racers .rc-char-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.rc-char-btn img {
+  flex: none;
+  object-fit: contain;
+  background: #fff;
+}
+.rc-stage {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  max-height: 520px;
+  overflow: hidden;
+  border: 1px solid var(--racers-line);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(to right, var(--racers-wash) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--racers-wash) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.rc-hero-img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(100%, 540px);
+  height: 100%;
+  object-fit: contain;
+}
+.project .rc-stage-card { margin: 0; }
+.rc-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.rc-character-copy {
+  flex: 1 1 240px;
+}
+.rc-character-copy strong,
+.rc-character-bio { display: block; }
+.rc-character-copy strong { color: var(--ink); }
+.project .rc-media-error { margin-top: 12px; }
+
+.rc-story {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 20px;
+}
+.rc-story div {
+  border-left: 2px solid var(--blue);
+  padding-left: 12px;
+}
+.rc-story dt { color: var(--blue); font-weight: 700; }
+.rc-story dd { max-width: 67ch; margin: 3px 0 0; }
+
+.rc-guide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(18px, 3vw, 40px);
+}
+.project .rc-guide-example { margin: 0; }
+.rc-guide-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  isolation: isolate;
+}
+.rc-guide-tile::before,
+.rc-guide-tile::after {
+  content: "";
+  position: absolute;
+  width: 82%;
+  aspect-ratio: 2 / 1;
+  inset: auto 0 9%;
+  margin-inline: auto;
+  background: var(--blue);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.rc-guide-tile::after {
+  background: var(--paper);
+  scale: .97;
+}
+.rc-guide-tile img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: min(62%, 290px);
+  height: auto;
+  transform: translateY(3%);
+}
+.rc-guide-example figcaption strong { color: var(--blue); }
+.rc-guide-copy p { margin-bottom: 14px; }
+.rc-guide-copy dl { margin: 0; font-size: 15px; }
+.rc-guide-copy dt {
+  border-top: 1px solid var(--racers-line);
+  padding-top: 9px;
+  color: var(--blue);
+  font-weight: 700;
+}
+.rc-guide-copy dd { margin: 3px 0 9px; }
+@media (max-width: 760px) {
+  .rc-guide,
+  body[data-project="math-racers"] .project-figures {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  body[data-project="math-racers"] .rc-storyboard {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
