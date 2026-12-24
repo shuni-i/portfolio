@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600">
+  <defs>
+    <pattern id="iso" width="124" height="62" patternUnits="userSpaceOnUse">
+      <path d="M62 0 124 31 62 62 0 31Z" fill="none" stroke="#8c6bf0" stroke-opacity="0.22" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="600" rx="24" fill="#f8f5ff"/>
+  <rect width="1200" height="600" rx="24" fill="url(#iso)"/>
+  <g transform="translate(600 300)">
+    <path d="M0-62 124 0 0 62-124 0Z" fill="#ffe54d" fill-opacity="0.55" stroke="#6c2ce7" stroke-width="2.5" stroke-dasharray="9 7"/>
+  </g>
+  <rect x="310" y="215" width="580" height="170" rx="20" fill="#ffffff" fill-opacity="0.94" stroke="#d8c9ff" stroke-width="2"/>
+  <text x="600" y="282" text-anchor="middle" font-family="'Courier New', monospace" font-size="30" font-weight="bold" fill="#24204a">Сборка трассы в Tiled</text>
+  <text x="600" y="326" text-anchor="middle" font-family="'Courier New', monospace" font-size="18" fill="#6c2ce7">изометрическая сетка · тайл 248 × 124 px</text>
+  <text x="600" y="360" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" fill="#6e668c">материалы скоро появятся</text>
+</svg>

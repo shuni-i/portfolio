@@ -14,6 +14,7 @@ const SITE = {
 };
 
 // Store project images in images/projects/.
+const RACERS = "images/projects/math-racers/";
 const SCRATCH_ASSETS = "images/projects/scratch/";
 const scratchSlide = (name, h, alt) => ({ img: `${SCRATCH_ASSETS}${name}.webp`, w: 1600, h, alt });
 
@@ -170,7 +171,50 @@ const PROJECTS = [
             title: "Карта в игре", playLabel: "Смотреть карту в игре", caption: "Карта в игре · 16 сек.", w: 640, h: 360 }
         ] }
       ] }
-    ] }
+    ]
+  },
+  { id: "math-racers", title: "Математические гонки", lang: "ru",
+    role: "Учи.ру · персонажи в ракурсах, скины, подготовка к анимации и гайд для команды",
+    cover: RACERS + "cover.webp",
+    intro: "Образовательный курс-гонка для учеников начальной школы: чем быстрее ребёнок решает примеры, тем быстрее едет его машинка. Я рисовала зверят-гонщиков и их автомобили в изометрических ракурсах, делала скины и анимационные циклы, а затем собрала компактный гайд, чтобы команда могла развивать персонажей без потери стиля.",
+    blocks: [
+      { heading: "Персонажи: ракурсы, скины и анимация", blocks: [
+        { interactive: "racers" }
+      ] },
+      { heading: "От эскизов к зверятам-гонщикам", blocks: [
+        { text: "Все персонажи и ракурсы отрисовывались вручную до генеративных нейросетей. На этапе поиска проверялись разные силуэты — от «живых» машинок и костюмов пещерных людей до доисторических гонщиков; в финал пошли яркие зверята на спортивных картингах с читаемым сверху силуэтом." },
+        { columns: [
+          { img: RACERS + "sketch-cars.webp", alt: "Ранние эскизы зверят в гоночных машинках", caption: "Ранние скетчи гонщиков и машинок" },
+          { img: RACERS + "sketch-prehistoric.webp", alt: "Эскиз доисторического сеттинга трассы", caption: "Проверка доисторического сеттинга и цвета трассы" }
+        ] }
+      ] },
+      { heading: "Гайд по персонажам", blocks: [
+        { text: "Гайд был рабочим инструментом для команды: он позволял быстро собирать новые скины и ракурсы, не сверяя каждый размер на глаз. В основе — изометрический тайл 248 × 124 px (угол 26,57°) и правила стиля: контрастная обводка, яркая почти кислотная палитра и линия на мордочке 3 pt." },
+        { img: RACERS + "guide-tile.webp", w: 1200, h: 720, alt: "Схема изометрического тайла 248 на 124 пикселя и масштаба машинки", caption: "Масштаб: размер карты 7740 × 3830 px, тайл 248 × 124 px, машинка с зверушкой вписывается в ширину тайла." },
+        { img: RACERS + "guide-symbols.webp", w: 1200, h: 720, alt: "Схема работы с символами Illustrator и плагином Magic Isometry", caption: "Символы Illustrator + Magic Isometry: правка родительского символа обновляет все его изометрические копии, а глобальная замена собирает скины." },
+        { text: "Для точной геометрии в сложных углах использовала 3D-болванки в Illustrator (Effect → 3D and Materials → Extrude & Bevel по боковому виду с пресетом Isometric Right, ориентир углов x: −45, y: −46, z: −26 для вида спереди и y: 46, z: 26 для вида сзади). Свет на шаре с отключённым Ambient Light давал тёмную боковую грань — по ней проще держать объём при чистовой отрисовке." }
+      ] },
+      // TODO (Tiled): заменить изображение tiled-slot.svg ниже на свои скриншоты или видео из Tiled.
+      { heading: "Сборка трассы в Tiled", blocks: [
+        { img: RACERS + "tiled-slot.svg", w: 1200, h: 600, alt: "Блок про сборку карты в Tiled" }
+      ] },
+      { heading: "Как это выглядит в игре", blocks: [
+        { video: RACERS + "trailer.mp4", poster: RACERS + "trailer-poster.webp",
+          title: "Фрагмент промо-ролика Математических гонок", playLabel: "Смотреть фрагмент трейлера со звуком",
+          caption: "Фрагмент промо-ролика · 14 сек., со звуком и субтитрами.", w: 640, h: 360 },
+        { slides: [
+          { src: RACERS + "ui-map.webp", w: 1360, h: 650, label: "Карта мира", detail: "Изометрическая карта региона с уровнями, звёздами и наградами за заезд." },
+          { src: RACERS + "ui-boss-card.webp", w: 1360, h: 650, label: "Карточка босса", detail: "Превью босса «Снежный Орёл» с описанием способностей перед стартом." },
+          { src: RACERS + "ui-players.webp", w: 1360, h: 650, label: "Игроки", detail: "Экран ожидания и подготовки: заезд до четырёх участников." },
+          { src: RACERS + "ui-boss-race.webp", w: 1360, h: 650, label: "Заезд", detail: "Гонка с боссом: ввод ответа с цифровой панелью на ходу." },
+          { src: RACERS + "ui-results.webp", w: 1360, h: 650, label: "Финиш", detail: "Итоги заезда: место, монеты и яйца." }
+        ] },
+        { video: RACERS + "gameplay.mp4", poster: RACERS + "gameplay-poster.webp",
+          title: "Фрагмент игрового процесса", playLabel: "Смотреть фрагмент геймплея",
+          caption: "Фрагмент геймплея · 20 сек. Задания во время заезда и смена лидера.", w: 640, h: 360 }
+      ] }
+    ]
+  }
 ];
 
 // Store gallery previews in images/gallery/thumb and full images in images/gallery/full.
@@ -362,6 +406,7 @@ if (page === "project") {
   </article>`;
   if (window.initBakery) document.querySelectorAll("[data-bakery]").forEach(window.initBakery);
   if (window.initWardrobe) document.querySelectorAll("[data-wardrobe]").forEach(window.initWardrobe);
+  if (window.initRacers) document.querySelectorAll("[data-racers]").forEach(window.initRacers);
   main.addEventListener("click", event => {
     const button = event.target.closest("[data-video-src]");
     if (!button) return;
