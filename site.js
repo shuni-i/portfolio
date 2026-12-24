@@ -174,35 +174,52 @@ const PROJECTS = [
     ]
   },
   { id: "math-racers", title: "Математические гонки", lang: "ru",
-    role: "Учи.ру · персонажи в ракурсах, скины, подготовка к анимации и гайд для команды",
+    role: "Учи.ру · персонажи в ракурсах, скины, подготовка к анимации, гайд и раскадровка",
     cover: RACERS + "cover.webp",
-    intro: "Образовательный курс-гонка для учеников начальной школы: чем быстрее ребёнок решает примеры, тем быстрее едет его машинка. Я рисовала зверят-гонщиков и их автомобили в изометрических ракурсах, делала скины и анимационные циклы, а затем собрала компактный гайд, чтобы команда могла развивать персонажей без потери стиля.",
+    intro: "Образовательный курс-гонка для учеников начальной школы: чем быстрее ребёнок решает примеры, тем быстрее едет его машинка. Я рисовала гонщиков, машинки и скины, подготовила спрайты и гайд для команды, а для трейлера сделала раскадровку.",
     blocks: [
-      { heading: "Персонажи: ракурсы, скины и анимация", blocks: [
-        { interactive: "racers" }
-      ] },
-      { heading: "От эскизов к зверятам-гонщикам", blocks: [
-        { text: "Все персонажи и ракурсы отрисовывались вручную до генеративных нейросетей. На этапе поиска проверялись разные силуэты — от «живых» машинок и костюмов пещерных людей до доисторических гонщиков; в финал пошли яркие зверята на спортивных картингах с читаемым сверху силуэтом." },
-        { columns: [
-          { img: RACERS + "sketch-cars.webp", alt: "Ранние эскизы зверят в гоночных машинках", caption: "Ранние скетчи гонщиков и машинок" },
-          { img: RACERS + "sketch-prehistoric.webp", alt: "Эскиз доисторического сеттинга трассы", caption: "Проверка доисторического сеттинга и цвета трассы" }
+      { video: RACERS + "trailer-full.mp4", optional: true, poster: RACERS + "trailer-poster.webp",
+        title: "Проморолик «Математические гонки»", playLabel: "Смотреть трейлер",
+        w: 1920, h: 1080 },
+      { heading: "Раскадровка трейлера", blocks: [
+        { racersSteps: [
+          ["Раскадровка", "Моя работа: композиция и последовательность кадров."],
+          ["Анимация трейлера", "Работа команды."]
+        ] },
+        { storyboard: true, columns: [
+          { img: RACERS + "storyboard-01.webp", optional: true, alt: "Кадр раскадровки: персонаж с кубком за первое место" },
+          { img: RACERS + "storyboard-02.webp", optional: true, alt: "Кадр раскадровки: гонщик рядом с кубками" },
+          { img: RACERS + "storyboard-03.webp", optional: true, alt: "Крупный план гонщика в раскадровке" }
         ] }
       ] },
-      { heading: "Гайд по персонажам", blocks: [
-        { text: "Гайд был рабочим инструментом для команды: он позволял быстро собирать новые скины и ракурсы, не сверяя каждый размер на глаз. В основе — изометрический тайл 248 × 124 px (угол 26,57°) и правила стиля: контрастная обводка, яркая почти кислотная палитра и линия на мордочке 3 pt." },
-        { img: RACERS + "guide-tile.webp", w: 1200, h: 720, alt: "Схема изометрического тайла 248 на 124 пикселя и масштаба машинки", caption: "Масштаб: размер карты 7740 × 3830 px, тайл 248 × 124 px, машинка с зверушкой вписывается в ширину тайла." },
-        { img: RACERS + "guide-symbols.webp", w: 1200, h: 720, alt: "Схема работы с символами Illustrator и плагином Magic Isometry", caption: "Символы Illustrator + Magic Isometry: правка родительского символа обновляет все его изометрические копии, а глобальная замена собирает скины." },
-        { text: "Для точной геометрии в сложных углах использовала 3D-болванки в Illustrator (Effect → 3D and Materials → Extrude & Bevel по боковому виду с пресетом Isometric Right, ориентир углов x: −45, y: −46, z: −26 для вида спереди и y: 46, z: 26 для вида сзади). Свет на шаре с отключённым Ambient Light давал тёмную боковую грань — по ней проще держать объём при чистовой отрисовке." }
+      { heading: "Эскизы персонажей и трассы", blocks: [
+        { text: "В эскизах я проверяла силуэты зверят и машинок, а также разные темы трассы. Для игры выбрали спортивные картинги с силуэтами, которые хорошо читаются сверху." },
+        { img: RACERS + "sketches.webp", fallback: RACERS + "sketch-cars.webp",
+          alt: "Лист эскизов гонщиков, машинок и трассы" }
       ] },
-      // TODO (Tiled): заменить изображение tiled-slot.svg ниже на свои скриншоты или видео из Tiled.
-      { heading: "Сборка трассы в Tiled", blocks: [
-        { img: RACERS + "tiled-slot.svg", w: 1200, h: 600, alt: "Блок про сборку карты в Tiled" }
+      { heading: "Персонажи и анимация", blocks: [
+        { racersSteps: [
+          ["Задача", "Сделать гонщиков узнаваемыми на трассе с любого ракурса и подготовить облики, которые можно менять в игре."],
+          ["Моё решение", "Я вручную отрисовала по 8 ракурсов для каждого из 5 гонщиков, сделала скины и подготовила изображения для анимации."]
+        ] },
+        { interactive: "racers" },
+        { text: "Круговые циклы персонажей · аниматор команды." }
+      ] },
+      { heading: "Гайд по персонажам", blocks: [
+        { racersGuide: true }
+      ] },
+      { heading: "Карта и сборка трассы", blocks: [
+        { racersSteps: [
+          ["Задача", "Нужно было доставлять игровые ассеты всем игрокам через сервер и обновлять карту в реальном времени."],
+          ["Решение и мой вклад", "Трассу собирали в Tiled. Я подготовила спрайты гонщиков и машинок в согласованном масштабе для этой сборки."],
+          ["Почему так", "Единый размер тайлов и согласованные ассеты позволяют менять элементы трассы по частям: обновление карты не требует заново рисовать сцену."]
+        ] },
+        { video: RACERS + "tiled-process.mp4", optional: true,
+          title: "Сборка трассы в Tiled", playLabel: "Смотреть скринкаст сборки",
+          caption: "Сборка трассы и проверка ассетов в Tiled", w: 1280, h: 720 }
       ] },
       { heading: "Как это выглядит в игре", blocks: [
-        { video: RACERS + "trailer.mp4", poster: RACERS + "trailer-poster.webp",
-          title: "Фрагмент промо-ролика Математических гонок", playLabel: "Смотреть фрагмент трейлера со звуком",
-          caption: "Фрагмент промо-ролика · 14 сек., со звуком и субтитрами.", w: 640, h: 360 },
-        { slides: [
+        { slideLabel: "Скриншоты игры", slides: [
           { src: RACERS + "ui-map.webp", w: 1360, h: 650, label: "Карта мира", detail: "Изометрическая карта региона с уровнями, звёздами и наградами за заезд." },
           { src: RACERS + "ui-boss-card.webp", w: 1360, h: 650, label: "Карточка босса", detail: "Превью босса «Снежный Орёл» с описанием способностей перед стартом." },
           { src: RACERS + "ui-players.webp", w: 1360, h: 650, label: "Игроки", detail: "Экран ожидания и подготовки: заезд до четырёх участников." },
@@ -288,10 +305,11 @@ const projectCards = () => `<div class="grid">${PROJECTS.map(p =>
 
 function projectBlock(block, projectTitle) {
   if (block.heading) {
-    return `<section class="project-section"><h2>${block.heading}</h2>${block.blocks.map(item => projectBlock(item, projectTitle)).join("")}</section>`;
+    return `<section class="project-section"${block.optional ? " data-optional-section hidden" : ""}><h2>${block.heading}</h2>${block.blocks.map(item => projectBlock(item, projectTitle)).join("")}</section>`;
   }
   if (block.columns) {
-    return `<div class="project-figures">${block.columns.map(item => projectBlock(item, projectTitle)).join("")}</div>`;
+    const optional = block.columns.every(item => item.optional);
+    return `<div class="project-figures${block.storyboard ? " rc-storyboard" : ""}"${optional ? " data-optional-section hidden" : ""}>${block.columns.map(item => projectBlock(item, projectTitle)).join("")}</div>`;
   }
   if (block.screenshots) {
     return `<section class="project-section" data-game-screenshots="${block.screenshots.join(",")}" hidden>
@@ -315,6 +333,33 @@ function projectBlock(block, projectTitle) {
       </div>` : ""}
     </section>`;
   }
+  if (block.racersSteps) {
+    return `<dl class="rc-story">
+      ${block.racersSteps.map(([label, text]) => `<div><dt>${label}</dt><dd>${text}</dd></div>`).join("")}
+    </dl>`;
+  }
+  if (block.racersGuide) {
+    return `<div class="rc-guide">
+      <figure class="rc-guide-example">
+        <div class="rc-guide-tile">
+          <img src="${RACERS}sprites/cat-basic-left-down.webp" width="514" height="514" loading="lazy"
+               alt="Котик-Молния на схеме изометрического тайла">
+        </div>
+        <figcaption><strong>248 × 124 px</strong> · размер тайла</figcaption>
+      </figure>
+      <div class="rc-guide-copy">
+        <p>Я собрала для команды короткий гайд, по которому можно рисовать новые машины и скины в том же масштабе и стиле.</p>
+        <dl>
+          <dt>Масштаб</dt>
+          <dd>Машинка вписывается в ширину тайла. Размер карты — 7740 × 3830 px.</dd>
+          <dt>Ракурс и контур</dt>
+          <dd>Изометрический угол — 26,57°. Толщина линии на мордочке — 3 pt.</dd>
+          <dt>Скины</dt>
+          <dd>Изменения исходного символа в Illustrator обновляют его копии в разных ракурсах.</dd>
+        </dl>
+      </div>
+    </div>`;
+  }
   if (block.mapStudy) {
     const [photo, diagram] = block.mapStudy;
     return `<div class="project-map-study">
@@ -331,7 +376,7 @@ function projectBlock(block, projectTitle) {
     </figure>`;
   }
   if (block.video && block.playLabel) {
-    return `<figure class="project-video project-click-video">
+    return `<figure class="project-video project-click-video"${block.optional ? ` data-optional-video="${block.video}" hidden` : ""}>
       <button type="button" class="project-video-preview${block.poster ? "" : " project-video-placeholder"}"
               data-video-src="${block.video}"${block.poster ? "" : ` style="aspect-ratio: ${block.w} / ${block.h}"`}>
         ${block.poster ? `<img src="${block.poster}" alt="" loading="${block.eager ? "eager" : "lazy"}"${block.eager ? ' fetchpriority="high"' : ""}>` : ""}
@@ -349,6 +394,9 @@ function projectBlock(block, projectTitle) {
              width="1280" height="800" preload="${block.optional ? "metadata" : "none"}" controls playsinline></video>
       ${block.caption ? `<figcaption>${block.caption}</figcaption>` : ""}
     </figure>`;
+  }
+  if (block.img && block.optional) {
+    return `<figure hidden><img data-optional-image="${block.img}" alt="${block.alt || projectTitle}"></figure>`;
   }
   if (block.img) {
     const image = img(block.img, block.alt || block.caption || projectTitle, block.fallback);
@@ -471,6 +519,23 @@ if (page === "project") {
     container.insertAdjacentHTML("beforeend", projectBlock({ slides, slideLabel: "Игровые скриншоты" }, p.title));
     container.hidden = false;
     initProjectSlideshow(container.lastElementChild);
+  });
+  main.querySelectorAll("[data-optional-image]").forEach(image => {
+    image.addEventListener("load", () => {
+      image.closest("figure").hidden = false;
+      image.closest("[data-optional-section]")?.removeAttribute("hidden");
+    }, { once: true });
+    image.src = image.dataset.optionalImage;
+  });
+  main.querySelectorAll("[data-optional-video]").forEach(async figure => {
+    try {
+      const response = await fetch(figure.dataset.optionalVideo, { method: "HEAD" });
+      if (response.ok && response.headers.get("Content-Type")?.startsWith("video/")) {
+        figure.hidden = false;
+      }
+    } catch {
+      // Недоступный ролик остаётся скрыт.
+    }
   });
   main.querySelectorAll("video[data-src]").forEach(video => {
     video.addEventListener("loadedmetadata", () => { video.parentElement.hidden = false; }, { once: true });
