@@ -15,28 +15,34 @@
     let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     root.innerHTML = `
-      <div class="rc-chars" role="group" aria-label="Выбор персонажа">
-        ${CHARACTERS.map((character, index) => `<button type="button" class="rc-char-btn" data-char="${index}">
-          <img src="${thumbFor(character)}" alt="" width="42" height="42" loading="lazy">
-          <span>${character.name}</span>
-        </button>`).join("")}
-      </div>
-      <figure class="rc-stage-card">
-        <div class="rc-stage"><img class="rc-hero-img" alt=""></div>
-        <figcaption class="rc-caption">
-          <div class="rc-character-copy" aria-live="polite">
-            <strong class="rc-character-name"></strong>
-            <span class="rc-character-bio"></span>
-          </div>
-          <button type="button" data-round-play>Остановить GIF</button>
-        </figcaption>
-      </figure>
-      <p class="rc-media-error" role="status" hidden>Изображение не загрузилось.</p>`;
+      <div class="rc-window-title">Просмотр анимаций</div>
+      <div class="rc-window-body">
+        <div class="rc-chars" role="group" aria-label="Выбор персонажа">
+          ${CHARACTERS.map((character, index) => `<button type="button" class="rc-char-btn" data-char="${index}">
+            <img src="${thumbFor(character)}" alt="" width="42" height="42" loading="lazy">
+            <span>${character.name}</span>
+          </button>`).join("")}
+        </div>
+        <figure class="rc-stage-card">
+          <div class="rc-stage"><img class="rc-hero-img" alt=""></div>
+          <figcaption class="rc-caption">
+            <div class="rc-character-copy" aria-live="polite">
+              <strong class="rc-character-name"></strong>
+              <span class="rc-character-bio"></span>
+            </div>
+            <button type="button" class="rc-play" data-round-play>
+              <span class="rc-play-icon" aria-hidden="true"></span><span data-play-label></span>
+            </button>
+          </figcaption>
+          <p class="rc-media-error" role="status" hidden>Изображение не загрузилось.</p>
+        </figure>
+      </div>`;
 
     let image = root.querySelector(".rc-hero-img");
     const name = root.querySelector(".rc-character-name");
     const bio = root.querySelector(".rc-character-bio");
     const playButton = root.querySelector("[data-round-play]");
+    const playLabel = playButton.querySelector("[data-play-label]");
     const choices = root.querySelectorAll("[data-char]");
     const error = root.querySelector(".rc-media-error");
 
@@ -57,10 +63,16 @@
       }
     }
 
+    function updatePlaybackControl() {
+      playButton.dataset.playing = String(playing);
+      playLabel.textContent = playing ? "Остановить" : "Запустить";
+      playButton.setAttribute("aria-label", playLabel.textContent + " анимацию");
+    }
+
     async function render() {
       const character = CHARACTERS[current];
       choices.forEach((button, index) => button.setAttribute("aria-pressed", String(index === current)));
-      playButton.textContent = playing ? "Остановить GIF" : "Запустить GIF";
+      updatePlaybackControl();
       name.textContent = character.name;
       bio.textContent = character.bio;
       const token = ++revision;
@@ -92,7 +104,7 @@
       } catch {
         if (token !== revision) return;
         playing = false;
-        playButton.textContent = "Запустить GIF";
+        updatePlaybackControl();
         error.hidden = false;
       }
     }
