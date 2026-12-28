@@ -1,12 +1,13 @@
 /* Математические гонки — оригинальные циклы персонажей. */
 (function () {
+  const tr = siteLocale.text;
   const ASSETS = "images/projects/math-racers/";
   const CHARACTERS = [
-    { prefix: "cat", name: "Котик-Молния", animation: "round-cat", bio: "Любит короткие пути и точные повороты." },
-    { prefix: "bunny", name: "Кролик-Квики", animation: "round-bunny", bio: "Резко стартует и первым замечает свободную полосу." },
-    { prefix: "monkey", name: "Мартышка-Рейсер", animation: "round-monkey", bio: "Ищет самый неожиданный маршрут до финиша." },
-    { prefix: "croco", name: "Крокодил-Турбо", animation: "round-croco", bio: "Спокойно держит курс, даже когда остальные спешат." },
-    { prefix: "eagle-boss", name: "Босс-Орёл", animation: "round-eagle", bio: "Снежный соперник, который видит трассу на несколько поворотов вперёд." }
+    { prefix: "cat", name: tr("Котик-Молния", "Lightning Cat"), animation: "round-cat", bio: tr("Любит короткие пути и точные повороты.", "Loves shortcuts and tight turns.") },
+    { prefix: "bunny", name: tr("Кролик-Квики", "Quick Bunny"), animation: "round-bunny", bio: tr("Резко стартует и первым замечает свободную полосу.", "Gets off the line fast and spots an open lane first.") },
+    { prefix: "monkey", name: tr("Мартышка-Рейсер", "Racer Monkey"), animation: "round-monkey", bio: tr("Ищет самый неожиданный маршрут до финиша.", "Looks for the most unexpected route to the finish.") },
+    { prefix: "croco", name: tr("Крокодил-Турбо", "Turbo Croc"), animation: "round-croco", bio: tr("Спокойно держит курс, даже когда остальные спешат.", "Stays on course even when everyone else is rushing.") },
+    { prefix: "eagle-boss", name: tr("Босс-Орёл", "Eagle Boss"), animation: "round-eagle", bio: tr("Снежный соперник, который видит трассу на несколько поворотов вперёд.", "A snowy rival who can see several turns ahead.") }
   ];
   const thumbFor = character => `${ASSETS}sprites/${character.prefix}-basic-left-down.webp`;
 
@@ -15,9 +16,9 @@
     let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     root.innerHTML = `
-      <div class="rc-window-title">Просмотр анимаций</div>
+      <div class="rc-window-title">${tr("Просмотр анимаций", "Animation Viewer")}</div>
       <div class="rc-window-body">
-        <div class="rc-chars" role="group" aria-label="Выбор персонажа">
+        <div class="rc-chars" role="group" aria-label="${tr("Выбор персонажа", "Choose a Character")}">
           ${CHARACTERS.map((character, index) => `<button type="button" class="rc-char-btn" data-char="${index}">
             <img src="${thumbFor(character)}" alt="" width="42" height="42" loading="lazy">
             <span>${character.name}</span>
@@ -34,7 +35,7 @@
               <span class="rc-play-icon" aria-hidden="true"></span><span data-play-label></span>
             </button>
           </figcaption>
-          <p class="rc-media-error" role="status" hidden>Изображение не загрузилось.</p>
+          <p class="rc-media-error" role="status" hidden>${tr("Изображение не загрузилось.", "The image didn’t load.")}</p>
         </figure>
       </div>`;
 
@@ -65,8 +66,8 @@
 
     function updatePlaybackControl() {
       playButton.dataset.playing = String(playing);
-      playLabel.textContent = playing ? "Остановить" : "Запустить";
-      playButton.setAttribute("aria-label", playLabel.textContent + " анимацию");
+      playLabel.textContent = playing ? tr("Остановить", "Stop") : tr("Запустить", "Play");
+      playButton.setAttribute("aria-label", playing ? tr("Остановить анимацию", "Stop animation") : tr("Запустить анимацию", "Play animation"));
     }
 
     async function render() {
@@ -87,7 +88,7 @@
 
       const frame = new Image();
       frame.className = "rc-hero-img";
-      frame.alt = `${character.name} в круговой анимации`;
+      frame.alt = `${character.name} — ${tr("круговая анимация", "rotation animation")}`;
       frame.src = `${ASSETS}${character.animation}.webp`;
       try {
         try {

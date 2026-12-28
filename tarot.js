@@ -1,21 +1,21 @@
 (() => {
   const root = document.querySelector(".tarot");
-  const projects = document.querySelector('body[data-page="projects"] #main .grid');
-  if (projects) {
-    const link = document.createElement("a");
-    link.className = "card tarot-project-link";
-    link.href = "tarot.html";
-    link.innerHTML = '<img src="images/projects/tarot-cover.webp" alt=""><strong>tarot</strong>';
-    projects.append(link);
-  }
   if (!root) return;
-  document.querySelector('#nav a[href="projects.html"]')?.setAttribute("aria-current", "page");
+
+  const tr = siteLocale.text;
+  document.title = tr("Таро", "Tarot") + " — " + SITE.name;
+  if (siteLocale.language === "en") {
+    root.querySelectorAll("[data-en]").forEach(element => { element.textContent = element.dataset.en; });
+    root.querySelectorAll("[data-en-label]").forEach(element => {
+      element.setAttribute("aria-label", element.dataset.enLabel);
+    });
+  }
 
   const $ = selector => root.querySelector(selector);
   const { decks, moods } = window.tarotConfig;
   const moodKeys = Object.keys(moods);
   const enabled = decks.filter(deck => deck.enabled);
-  const positions = ["Прошлое", "Настоящее", "Будущее"];
+  const positions = [tr("Прошлое", "Past"), tr("Настоящее", "Present"), tr("Будущее", "Future")];
   const reading = $("#tarot-reading");
   const stack = $("#tarot-stack");
   const stackButton = stack.querySelector("button");
@@ -58,7 +58,7 @@
       .filter(card => !card.file || (!files.has(card.file) && files.add(card.file)))
       .map((card, index) => ({
         id: card.file || "demo-" + index,
-        title: card.title || "Карта " + (index + 1),
+        title: card.title || tr("Карта ", "Card ") + (index + 1),
         mood: Object.hasOwn(moods, card.mood) ? card.mood : moodKeys[index % moodKeys.length],
         file: card.file ? "images/projects/tarot/" + config.id + "/" + card.file : ""
       }));
@@ -87,7 +87,7 @@
     stack.hidden = false;
     stackButton.replaceChildren(cardBack());
     $('[data-tarot-action="future"]').disabled = cards.length < 3;
-    status.textContent = cards.some(card => card.file) ? "" : "Демо-колода";
+    status.textContent = cards.some(card => card.file) ? "" : tr("Демо-колода", "Demo Deck");
     if (!gallery.hidden) drawGallery();
   }
 
@@ -122,7 +122,7 @@
     if (future) lastDrawn = selected.map(card => card.id);
     const panels = selected.map((card, index) => {
       const article = newElement("article", "tarot-result");
-      const heading = newElement("h3", "", future ? positions[index] : "Карта дня");
+      const heading = newElement("h3", "", future ? positions[index] : tr("Карта дня", "Card of the Day"));
       const text = newElement("p", "", moods[card.mood].text);
       article.append(heading, cardImage(card, true), text);
       return article;
@@ -131,7 +131,7 @@
     reading.dataset.cards = selected.length;
     reading.replaceChildren(...panels);
     reading.hidden = false;
-    status.textContent = future ? "Расклад открыт" : "Карта дня открыта";
+    status.textContent = future ? tr("Расклад открыт", "Spread revealed") : tr("Карта дня открыта", "Card of the day revealed");
   }
 
   function drawGallery(openAll = false) {
@@ -141,14 +141,14 @@
 
     function revealCard(eager) {
       button.dataset.revealed = "true";
-      button.setAttribute("aria-label", "Увеличить: " + card.title);
+      button.setAttribute("aria-label", tr("Увеличить: ", "Enlarge: ") + card.title);
       button.replaceChildren(cardImage(card, eager));
     }
 
     if (openAll) {
       revealCard(false);
     } else {
-      button.setAttribute("aria-label", "Перевернуть карту " + card.title);
+      button.setAttribute("aria-label", tr("Перевернуть карту ", "Flip card ") + card.title);
       button.append(cardBack(true));
     }
 
@@ -172,7 +172,7 @@ $("#tarot-reveal-all").addEventListener("click", () => drawGallery(true));
   $("#tarot-decks").hidden = enabled.length < 2;
   if (!enabled.length) {
     for (const button of root.querySelectorAll("[data-tarot-action]")) button.disabled = true;
-    status.textContent = "Колоды пока недоступны.";
+    status.textContent = tr("Колоды пока недоступны.", "The decks are currently unavailable.");
     return;
   }
   for (const item of enabled) {
@@ -193,7 +193,7 @@ $("#tarot-reveal-all").addEventListener("click", () => drawGallery(true));
     if (action === "gallery") {
       gallery.hidden = !gallery.hidden;
       galleryToggle.setAttribute("aria-expanded", String(!gallery.hidden));
-      galleryToggle.textContent = gallery.hidden ? "Посмотреть колоду" : "Скрыть галерею";
+      galleryToggle.textContent = gallery.hidden ? tr("Посмотреть колоду", "View the Deck") : tr("Скрыть галерею", "Hide the Gallery");
       if (!gallery.hidden) {
         drawGallery();
         gallery.scrollIntoView({ block: "nearest" });

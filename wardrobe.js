@@ -1,14 +1,39 @@
 /* Metagame fitting room. */
 (function () {
   const WD = {"boy":[{"id":"blank","n":"base character","h":0,"w":0,"c":"#009ab2","hb":null,"wb":null,"lh":0,"lw":0},{"id":"s01","n":"elf","h":1,"w":0,"c":"#98af28","hb":[303,141,606,302],"wb":null,"lh":0,"lw":0},{"id":"s02","n":"genie","h":1,"w":0,"c":"#1645b2","hb":[376,129,600,318],"wb":null,"lh":0,"lw":0},{"id":"s03","n":"ghost","h":1,"w":1,"c":"#f7dc6a","hb":[345,108,648,432],"wb":[607,242,755,633],"lh":0,"lw":0},{"id":"s04","n":"gardener","h":1,"w":1,"c":"#e86001","hb":[369,109,634,357],"wb":[597,417,739,593],"lh":0,"lw":0},{"id":"s05","n":"pirate","h":1,"w":1,"c":"#c23e22","hb":[343,117,630,411],"wb":[589,429,713,577],"lh":0,"lw":0},{"id":"s06","n":"cat","h":1,"w":1,"c":"#583ba9","hb":[335,153,679,403],"wb":[595,319,728,632],"lh":0,"lw":0},{"id":"s07","n":"aquaman","h":0,"w":0,"c":"#60ccac","hb":null,"wb":null,"lh":1,"lw":1},{"id":"s08","n":"paladin","h":1,"w":0,"c":"#6cdafb","hb":[372,112,611,396],"wb":null,"lh":0,"lw":0},{"id":"s09","n":"set 9","h":0,"w":0,"c":"#fe6d00","hb":null,"wb":null,"lh":1,"lw":1},{"id":"s10","n":"wizard","h":0,"w":0,"c":"#0453ae","hb":null,"wb":null,"lh":1,"lw":1},{"id":"s11","n":"bat","h":1,"w":1,"c":"#6838bd","hb":[421,150,579,273],"wb":[606,428,686,585],"lh":0,"lw":0},{"id":"s12","n":"snow outfit","h":1,"w":1,"c":"#468cf8","hb":[386,143,598,273],"wb":[564,290,717,646],"lh":0,"lw":0},{"id":"s13","n":"unicorn","h":1,"w":0,"c":"#163177","hb":[397,115,621,301],"wb":null,"lh":0,"lw":0},{"id":"s14","n":"set 14","h":0,"w":0,"c":"#fe6d00","hb":null,"wb":null,"lh":1,"lw":1},{"id":"s15","n":"beetle","h":1,"w":1,"c":"#007d31","hb":[378,124,622,364],"wb":[583,436,683,588],"lh":0,"lw":0},{"id":"s16","n":"racer","h":1,"w":1,"c":"#e32545","hb":[378,168,630,390],"wb":[631,430,783,563],"lh":0,"lw":0},{"id":"s17","n":"dragon","h":1,"w":1,"c":"#a5231d","hb":[303,111,647,393],"wb":[597,337,701,548],"lh":0,"lw":0},{"id":"s18","n":"robot","h":1,"w":0,"c":"#f5cf1f","hb":[351,163,613,396],"wb":null,"lh":0,"lw":0},{"id":"s19","n":"illusionist","h":1,"w":1,"c":"#5a2f7b","hb":[346,104,634,319],"wb":[597,399,702,569],"lh":0,"lw":0}],"girl":[{"id":"blank","n":"base character","h":0,"w":0,"c":"#009ab2","hb":null,"wb":null,"lh":0,"lw":0},{"id":"s01","n":"elf","h":1,"w":0,"c":"#98af28","hb":[303,168,606,324],"wb":null,"lh":0,"lw":0},{"id":"s02","n":"genie","h":1,"w":0,"c":"#1645b2","hb":[376,156,600,345],"wb":null,"lh":0,"lw":0},{"id":"s03","n":"ghost","h":1,"w":1,"c":"#f8dc6a","hb":[345,135,648,459],"wb":[607,269,755,660],"lh":0,"lw":0},{"id":"s04","n":"gardener","h":1,"w":1,"c":"#e86001","hb":[369,137,634,384],"wb":[597,444,739,620],"lh":0,"lw":0},{"id":"s05","n":"pirate","h":1,"w":1,"c":"#c23e22","hb":[343,144,630,438],"wb":[589,456,713,604],"lh":0,"lw":0},{"id":"s06","n":"cat","h":0,"w":0,"c":"#583ba9","hb":null,"wb":null,"lh":1,"lw":1},{"id":"s07","n":"aquaman","h":1,"w":1,"c":"#60ccac","hb":[311,133,659,403],"wb":[585,342,733,672],"lh":0,"lw":0},{"id":"s08","n":"paladin","h":1,"w":0,"c":"#72defb","hb":[374,127,602,411],"wb":null,"lh":0,"lw":0},{"id":"s09","n":"phoenix","h":1,"w":0,"c":"#fe6d00","hb":[346,142,651,376],"wb":null,"lh":0,"lw":0},{"id":"s10","n":"wizard","h":1,"w":0,"c":"#b42d93","hb":[286,148,675,335],"wb":null,"lh":0,"lw":0},{"id":"s11","n":"bat","h":1,"w":0,"c":"#6838be","hb":[422,177,579,300],"wb":null,"lh":0,"lw":0},{"id":"s12","n":"snow outfit","h":1,"w":0,"c":"#5d9efa","hb":[421,156,586,314],"wb":null,"lh":0,"lw":0},{"id":"s13","n":"unicorn","h":1,"w":1,"c":"#f272fc","hb":[415,170,589,299],"wb":[592,473,703,616],"lh":0,"lw":0},{"id":"s14","n":"phoenix","h":1,"w":0,"c":"#fe6c00","hb":[348,163,642,371],"wb":null,"lh":0,"lw":0},{"id":"s15","n":"beetle","h":1,"w":1,"c":"#d65c9e","hb":[374,139,631,356],"wb":[595,471,691,620],"lh":0,"lw":0},{"id":"s16","n":"racer","h":1,"w":1,"c":"#e32445","hb":[378,196,630,418],"wb":[631,458,783,591],"lh":0,"lw":0},{"id":"s17","n":"dragon","h":1,"w":1,"c":"#ac2720","hb":[303,138,647,420],"wb":[597,364,701,575],"lh":0,"lw":0},{"id":"s18","n":"robot","h":1,"w":0,"c":"#f5ce1f","hb":[351,190,613,423],"wb":null,"lh":0,"lw":0},{"id":"s19","n":"illusionist","h":1,"w":1,"c":"#612c7e","hb":[346,131,634,346],"wb":[597,426,702,596],"lh":0,"lw":0}]};
+  const tr = siteLocale.text;
   const BASE = "images/projects/wardrobe/";
+  const outfitLabels = {
+    "aquaman": "аквамен",
+    "base character": "базовый персонаж",
+    "bat": "летучая мышь",
+    "beetle": "жук",
+    "cat": "кот",
+    "dragon": "дракон",
+    "elf": "эльф",
+    "gardener": "садовник",
+    "genie": "джинн",
+    "ghost": "призрак",
+    "illusionist": "иллюзионист",
+    "paladin": "паладин",
+    "phoenix": "феникс",
+    "pirate": "пират",
+    "racer": "гонщик",
+    "robot": "робот",
+    "set 14": "костюм 14",
+    "set 9": "костюм 9",
+    "snow outfit": "зимний костюм",
+    "unicorn": "единорог",
+    "wizard": "волшебник"
+  };
+  const outfitLabel = value => tr(outfitLabels[value] ?? value, value);
   const HAIR_COLORS = [
-    { name: "dark", swatch: "#3A2A48" },
-    { name: "ginger", swatch: "#ED5A28" },
-    { name: "chestnut", swatch: "#3A1A14" },
-    { name: "blond", swatch: "#E1B943" }
+    { name: tr("тёмный", "dark"), swatch: "#3A2A48" },
+    { name: tr("рыжий", "ginger"), swatch: "#ED5A28" },
+    { name: tr("каштановый", "chestnut"), swatch: "#3A1A14" },
+    { name: tr("светлый", "blond"), swatch: "#E1B943" }
   ];
-  const CATEGORIES = { base: "sets", hat: "hats", top: "tops", bottom: "pants", wep: "weapons" };
+  const CATEGORIES = { base: tr("костюмы", "sets"), hat: tr("головные уборы", "hats"), top: tr("верх", "tops"), bottom: tr("брюки", "pants"), wep: tr("оружие", "weapons") };
   const CLOTHING = {
     boy: {
       top: {
@@ -239,42 +264,42 @@
     const look = () => looks[gender];
     const sets = () => WD[gender].slice(1);
     const active = () => getSet(gender, look().base);
-    const nameOf = id => getSet(gender, id)?.n || "none";
+    const nameOf = id => outfitLabel(getSet(gender, id)?.n ?? tr("нет", "none"));
 
     root.innerHTML = `
-      <section class="wardrobe-fit" aria-label="fitting room">
+      <section class="wardrobe-fit" aria-label="${tr("примерочная", "fitting room")}">
         <div class="wardrobe-window-bar">
-          <span>fitting room</span>
-          <button class="wardrobe-fullscreen" type="button" data-action="fullscreen" aria-label="full screen" aria-pressed="false" hidden>${icon("fullscreen")}</button>
+          <span>${tr("примерочная", "fitting room")}</span>
+          <button class="wardrobe-fullscreen" type="button" data-action="fullscreen" aria-label="${tr("на весь экран", "full screen")}" aria-pressed="false" hidden>${icon("fullscreen")}</button>
         </div>
         <header class="wardrobe-fit-head">
-          <div class="wardrobe-modes" role="group" aria-label="fitting room tabs">
-            <button type="button" data-mode="clothes">${icon("clothes")}<span>clothes</span></button>
-            <button type="button" data-mode="appearance">${icon("appearance")}<span>appearance</span></button>
+          <div class="wardrobe-modes" role="group" aria-label="${tr("вкладки примерочной", "fitting room tabs")}">
+            <button type="button" data-mode="clothes">${icon("clothes")}<span>${tr("одежда", "clothes")}</span></button>
+            <button type="button" data-mode="appearance">${icon("appearance")}<span>${tr("внешность", "appearance")}</span></button>
           </div>
         </header>
         <div class="wardrobe-stage">
           <div class="wardrobe-viewport"><div class="wardrobe-char" role="img"></div></div>
           <div class="wardrobe-look-actions">
-            <div class="wardrobe-sw" role="group" aria-label="character">
-              <button type="button" data-gender="boy">boy</button>
-              <button type="button" data-gender="girl">girl</button>
+            <div class="wardrobe-sw" role="group" aria-label="${tr("персонаж", "character")}">
+              <button type="button" data-gender="boy">${tr("мальчик", "boy")}</button>
+              <button type="button" data-gender="girl">${tr("девочка", "girl")}</button>
             </div>
-            <button type="button" data-action="save">save look</button>
+            <button type="button" data-action="save">${tr("сохранить образ", "save look")}</button>
             <p class="wardrobe-status" role="status"></p>
           </div>
         </div>
         <div class="wardrobe-control">
           <aside class="wardrobe-rail">
-            <div class="wardrobe-categories" role="group" aria-label="clothing categories"></div>
+            <div class="wardrobe-categories" role="group" aria-label="${tr("категории одежды", "clothing categories")}"></div>
             <span class="wardrobe-rail-current" aria-hidden="true" hidden>${icon("hair")}</span>
           </aside>
           <div class="wardrobe-picker">
             <div class="wardrobe-panel"></div>
             <div class="wardrobe-actions">
-              <button class="wardrobe-original" type="button" data-hair="0" hidden>original look</button>
-              <button type="button" data-action="random">random look</button>
-              <button type="button" data-action="reset">reset</button>
+              <button class="wardrobe-original" type="button" data-hair="0" hidden>${tr("исходный образ", "original look")}</button>
+              <button type="button" data-action="random">${tr("случайный образ", "random look")}</button>
+              <button type="button" data-action="reset">${tr("сбросить", "reset")}</button>
             </div>
           </div>
         </div>
@@ -305,36 +330,36 @@
       const garment = isGarment(key);
       const locked = garment ? !canMixClothing(gender, base.id) :
         !mixed && ((key === "hat" && base.lh) || (key === "wep" && base.lw));
-      const heading = key === "base" && mixed ? "mixed look" :
-        garment && state[key] === "blank" ? "none" : nameOf(state[key]);
+      const heading = key === "base" && mixed ? tr("смешанный образ", "mixed look") :
+        garment && state[key] === "blank" ? tr("нет", "none") : nameOf(state[key]);
       const selected = key === "base" && mixed ? null : (state[key] ?? "");
       return { key, garment, locked, heading, selected };
     }
 
     function drawClothes({ key, garment, locked, heading, selected }) {
-      const tileLabel = set => `<span class="wardrobe-tile-label">${set.n}</span>`;
+      const tileLabel = set => `<span class="wardrobe-tile-label">${outfitLabel(set.n)}</span>`;
       let items;
       if (key === "base") {
         items = WD[gender].map(set => button(
-          set.n, `data-base="${set.id}"`, selected === set.id,
+          outfitLabel(set.n), `data-base="${set.id}"`, selected === set.id,
           `<span class="wardrobe-char">${layers(gender, own(set))}</span>${tileLabel(set)}`
         )).join("");
       } else if (garment) {
-        items = button("none", 'data-garment="blank"', selected === "blank", "—");
+        items = button(tr("нет", "none"), 'data-garment="blank"', selected === "blank", "—");
         items += sets().filter(set => hasClothing(gender, key, set.id)).map(set => button(
-          set.n, `data-garment="${set.id}"`, selected === set.id,
+          outfitLabel(set.n), `data-garment="${set.id}"`, selected === set.id,
           crop(sprite(gender, `${set.id}-${key}`), CLOTHING[gender][key][set.id]) + tileLabel(set)
         )).join("");
       } else {
         const availability = key === "hat" ? "h" : "w";
         const bounds = key === "hat" ? "hb" : "wb";
-        items = button("none", 'data-piece=""', selected === "", "—");
+        items = button(tr("нет", "none"), 'data-piece=""', selected === "", "—");
         items += sets().filter(set => set[availability]).map(set => button(
-          set.n, `data-piece="${set.id}"`, selected === set.id,
+          outfitLabel(set.n), `data-piece="${set.id}"`, selected === set.id,
           crop(src(gender, set.id, key), set[bounds]) + tileLabel(set)
         )).join("");
       }
-      const lockMessage = "selecting an item starts from the base character.";
+      const lockMessage = tr("При выборе вещи будет использован базовый персонаж.", "selecting an item starts from the base character.");
       return `<h3>${heading}</h3>
         <p class="wardrobe-lock"${locked ? "" : " hidden"}>${lockMessage}</p>
         <fieldset class="wardrobe-grid" aria-label="${CATEGORIES[key]}">${items}</fieldset>`;
@@ -344,15 +369,15 @@
       const { hair, color } = look();
       const thumb = (style, shade) => image(hairSource(gender, hairId(style, shade), "thumb"));
       const styles = [1, 2, 3, 4].map(style => button(
-        `hairstyle ${style}`, `data-hair="${style}"`, hair === style, thumb(style, color)
+        `${tr("Причёска", "Hairstyle")} ${style}`, `data-hair="${style}"`, hair === style, thumb(style, color)
       )).join("");
       const colors = HAIR_COLORS.map(({ name, swatch }, index) => {
         const shade = index + 1;
         return button(name, `data-color="${shade}"`, Boolean(hair) && color === shade, "",
           `style="--hair-color:${swatch}"`);
       }).join("");
-      return `<h3>hairstyle</h3><div class="wardrobe-grid wardrobe-hair-grid" role="group" aria-label="hairstyle">${styles}</div>
-        <h3>color</h3><div class="wardrobe-grid wardrobe-color-grid" role="group" aria-label="hair color">${colors}</div>`;
+      return `<h3>${tr("причёска", "hairstyle")}</h3><div class="wardrobe-grid wardrobe-hair-grid" role="group" aria-label="${tr("причёска", "hairstyle")}">${styles}</div>
+        <h3>${tr("цвет", "color")}</h3><div class="wardrobe-grid wardrobe-color-grid" role="group" aria-label="${tr("цвет волос", "hair color")}">${colors}</div>`;
     }
 
     let clothesView = "";
@@ -366,8 +391,8 @@
 
       const next = document.createElement("div");
       next.innerHTML = markup;
-      const outfitName = mixesClothing(state) ? "mixed look" : active().n;
-      const name = `${gender}, ${outfitName}`;
+      const outfitName = mixesClothing(state) ? tr("смешанный образ", "mixed look") : outfitLabel(active().n);
+      const name = `${gender === "boy" ? tr("мальчик", "boy") : tr("девочка", "girl")}, ${outfitName}`;
 
       // Keep the current character visible until the new outfit layers are ready.
       const ready = [...next.querySelectorAll("img")].map(layer => layer.decode());
@@ -438,15 +463,15 @@
 
       if (data.action === "fullscreen") {
         const toggle = document.fullscreenElement === fit ? document.exitFullscreen() : fit.requestFullscreen();
-        toggle.catch(() => { status.textContent = "full screen is unavailable"; });
+        toggle.catch(() => { status.textContent = tr("Полноэкранный режим недоступен", "full screen is unavailable"); });
         return;
       }
       if (data.action === "save") {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...looks, gender }));
-          status.textContent = "look saved in this browser";
+          status.textContent = tr("Образ сохранён в этом браузере", "look saved in this browser");
         } catch {
-          status.textContent = "this browser couldn’t save the look";
+          status.textContent = tr("Браузер не смог сохранить образ", "this browser couldn’t save the look");
           return;
         }
         celebrateSavedLook(stage);

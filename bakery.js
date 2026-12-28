@@ -1,10 +1,11 @@
 /* Zveromania: three houses built from the original floor components. */
 (function () {
+  const tr = siteLocale.text;
   const BASE = "images/projects/bakery/";
   const skins = {
-    bakery: { label: "Пекарня", logo: "pekarnya-logo.svg", logoWidth: 340, logoHeight: 178, logoAlt: "Пекарня призов" },
-    winter: { label: "Зима", logo: "elochka-logo.svg", logoWidth: 370, logoHeight: 194, logoAlt: "Ёлочка призов" },
-    sport: { label: "Спортик", logo: "sportik-logo.svg", logoWidth: 744, logoHeight: 169, logoAlt: "Спортикиада с заврами" }
+    bakery: { label: tr("Пекарня", "Bakery"), logo: "pekarnya-logo.svg", logoWidth: 340, logoHeight: 178, logoAlt: tr("Пекарня призов", "Prize Bakery") },
+    winter: { label: tr("Зима", "Winter"), logo: "elochka-logo.svg", logoWidth: 370, logoHeight: 194, logoAlt: tr("Ёлочка призов", "Prize Tree") },
+    sport: { label: tr("Спортик", "Sports"), logo: "sportik-logo.svg", logoWidth: 744, logoHeight: 169, logoAlt: tr("Спортикиада с заврами", "Zavr Sports Games") }
   };
 
   function assetUrl(path) {
@@ -78,7 +79,7 @@
     layout.style.setProperty("--room-ratio", "510 / " + floor.height);
     layout.style.setProperty("--prize-panel", 'url("' + assetUrl(path + 'panel.svg') + '")');
     layout.innerHTML = '<aside class="zv-prize">' +
-      '<div class="zv-prize-info"><h2>Приз за этаж</h2><p class="zv-progress" role="status"></p>' +
+      '<div class="zv-prize-info"><h2>' + tr("Приз за этаж", "Floor Prize") + '</h2><p class="zv-progress" role="status"></p>' +
       '<div class="zv-locks" aria-hidden="true"></div></div></aside>' +
       '<div class="zv-room"></div>';
     const prize = layout.querySelector(".zv-prize");
@@ -90,7 +91,7 @@
     prize.prepend(prizeImage);
     if (index === 0) {
       const heading = prize.querySelector("h2");
-      heading.textContent = "Суперприз сезона";
+      heading.textContent = tr("Суперприз сезона", "Season Grand Prize");
       prize.prepend(heading);
       prize.append(art(path + "prize-decor.svg", "zv-diamond-prize-decor", "eager"));
     }
@@ -101,7 +102,7 @@
       const control = document.createElement("button");
       control.type = "button";
       control.className = "zv-character";
-      control.setAttribute("aria-label", "Персонаж " + (offset + 1));
+      control.setAttribute("aria-label", tr("Персонаж ", "Character ") + (offset + 1));
       control.setAttribute("aria-pressed", "false");
       control.style.zIndex = actor.closedOrder + 10;
       place(control, actor.closedBox, floor.height);
@@ -127,7 +128,7 @@
 
     function updateFloor() {
       const count = entries.filter(entry => entry.open).length;
-      progress.textContent = count + " из " + entries.length + " открыто";
+      progress.textContent = tr(`${count} из ${entries.length} открыто`, `${count} of ${entries.length} unlocked`);
       prize.classList.toggle("zv-prize-complete", count === entries.length);
       return count;
     }
@@ -207,8 +208,8 @@
     logo.style.setProperty("--logo-ratio", skin.logoWidth / skin.logoHeight);
     view.append(logo);
     view.insertAdjacentHTML("beforeend", '<div class="bk-bar"><span class="bk-count" role="status"></span>' +
-      '<div class="bk-btns"><button type="button" data-action="show">Открыть всех</button>' +
-      '<button type="button" data-action="reset">Сбросить</button></div></div>');
+      '<div class="bk-btns"><button type="button" data-action="show">' + tr("Открыть всех", "Unlock All") + '</button>' +
+      '<button type="button" data-action="reset">' + tr("Сбросить", "Reset") + '</button></div></div>');
 
     const house = document.createElement("div");
     house.className = "bk-stage zv-house";
@@ -217,9 +218,9 @@
     head.append(art(path + "roof.svg", "zv-roof", "eager"), art(path + "sign.svg", "zv-sign", "eager"));
     if (id === "bakery") {
       const plaque = art(path + "plaque.svg", "zv-plaque", "eager");
-      plaque.alt = "Твои персонажи";
+      plaque.alt = tr("Твои персонажи", "Your Characters");
       const text = document.createElement("p");
-      text.textContent = "Открывай персонажей на этажах, чтобы выиграть призы";
+      text.textContent = tr("Открывай персонажей на этажах, чтобы выиграть призы", "Unlock characters on each floor to win prizes");
       text.className = "zv-roof-instruction";
       head.append(plaque, text);
     }
@@ -232,7 +233,7 @@
     house.append(art(path + "base.svg", "zv-base"));
     function updateTotal() {
       const count = controls.reduce((sum, floor) => sum + floor.count, 0);
-      status.textContent = "Открыто " + count + " из " + total;
+      status.textContent = tr(`Открыто ${count} из ${total}`, `Unlocked ${count} of ${total}`);
     }
 
     view.querySelector(".bk-btns").addEventListener("click", event => {
@@ -248,8 +249,7 @@
     const houses = window.zveromaniaHouses;
     const switcher = document.createElement("section");
     switcher.className = "bk-skin-switcher";
-    switcher.lang = "ru";
-    switcher.innerHTML = '<h2 id="bk-skin-heading">Было спроектировано 3 вида скинов</h2>' +
+    switcher.innerHTML = '<h2 id="bk-skin-heading">' + tr("Было спроектировано 3 вида скинов", "Three House Themes") + '</h2>' +
       '<div class="bk-skin-options" role="group" aria-labelledby="bk-skin-heading"></div>';
 
     const views = new Map();
@@ -274,16 +274,15 @@
         const view = document.createElement("div");
         view.className = "bk-skin-view";
         view.dataset.skin = id;
-        view.lang = "ru";
         root.append(view);
         views.set(id, view);
-        view.textContent = "Загружаем этажи…";
+        view.textContent = tr("Загружаем этажи…", "Loading floors…");
       }
       for (const [key, view] of views) view.hidden = key !== id;
       const view = views.get(id);
       if (view.dataset.state === "loading" || view.dataset.state === "ready") return;
       view.dataset.state = "loading";
-      view.textContent = "Загружаем этажи…";
+      view.textContent = tr("Загружаем этажи…", "Loading floors…");
       try {
         await loadComponents(id);
         view.textContent = "";
@@ -291,7 +290,7 @@
         view.dataset.state = "ready";
       } catch {
         view.dataset.state = "error";
-        view.textContent = "Этажи не загрузились. Нажми на название скина, чтобы попробовать ещё раз.";
+        view.textContent = tr("Этажи не загрузились. Нажми на название скина, чтобы попробовать ещё раз.", "The floors didn’t load. Select the theme again to retry.");
       }
     }
     select("bakery");

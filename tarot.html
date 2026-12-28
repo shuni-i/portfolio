@@ -9,6 +9,7 @@
   <script src="site.js" defer></script>
   <script src="tarot-data.js" defer></script>
   <script src="tarot.js" defer></script>
+<script src="locale.js"></script>
 </head>
 <body data-page="tarot">
   <header class="top" id="top"></header>
@@ -16,41 +17,41 @@
     <nav class="nav" id="nav" aria-label="Навигация"></nav>
     <main id="main" class="tarot">
       <header class="tarot-heading">
-        <h1>таро</h1>
-        <p>Выбери колоду и вытяни карту дня или три карты на будущее.</p>
+        <h1 data-en="Tarot">таро</h1>
+        <p data-en="Choose a deck and draw a card of the day or a three-card spread.">Выбери колоду и вытяни карту дня или три карты на будущее.</p>
       </header>
-      <section class="tarot-window" aria-label="Гадание">
-        <div class="tarot-bar"><span>tarot.exe</span><a href="projects.html" aria-label="Вернуться к проектам">×</a></div>
+      <section class="tarot-window" aria-label="Гадание" data-en-label="Tarot Reading">
+        <div class="tarot-bar"><span>tarot.exe</span><a href="projects.html" aria-label="Вернуться к проектам" data-en-label="Back to Projects">×</a></div>
         <div class="tarot-workbench">
           <div class="tarot-controls">
             <fieldset class="tarot-decks" id="tarot-decks">
-              <legend>Колода</legend>
+              <legend data-en="Deck">Колода</legend>
               <div id="tarot-deck-options"></div>
             </fieldset>
             <div class="tarot-actions">
-              <button type="button" data-tarot-action="daily">Карта дня</button>
-              <button type="button" data-tarot-action="future">Расклад на будущее</button>
-              <button type="button" data-tarot-action="gallery" aria-controls="tarot-gallery" aria-expanded="false">Посмотреть колоду</button>
+              <button type="button" data-tarot-action="daily" data-en="Card of the Day">Карта дня</button>
+              <button type="button" data-tarot-action="future" data-en="Future Spread">Расклад на будущее</button>
+              <button type="button" data-tarot-action="gallery" aria-controls="tarot-gallery" aria-expanded="false" data-en="View the Deck">Посмотреть колоду</button>
             </div>
             <p id="tarot-status" role="status"></p>
           </div>
           <div class="tarot-table">
             <div class="tarot-stack" id="tarot-stack">
-              <button type="button" aria-label="Вытянуть карту дня" data-tarot-action="daily"></button>
+              <button type="button" aria-label="Вытянуть карту дня" data-en-label="Draw Card of the Day" data-tarot-action="daily"></button>
             </div>
-            <section id="tarot-reading" class="tarot-reading" aria-label="Вытянутые карты" hidden></section>
+            <section id="tarot-reading" class="tarot-reading" aria-label="Вытянутые карты" data-en-label="Drawn Cards" hidden></section>
           </div>
         </div>
       </section>
       <section id="tarot-gallery" class="tarot-gallery" aria-labelledby="tarot-gallery-title" hidden>
-        <h2 id="tarot-gallery-title">вся колода</h2>
+        <h2 id="tarot-gallery-title" data-en="The Full Deck">вся колода</h2>
         <div class="tarot-actions">
-  <button type="button" id="tarot-reveal-all">Открыть все карты</button>
+  <button type="button" id="tarot-reveal-all" data-en="Reveal All Cards">Открыть все карты</button>
 </div>
         <div id="tarot-cards"></div>
       </section>
-      <dialog id="tarot-lightbox" class="tarot-lightbox" aria-label="Просмотр карты">
-        <form method="dialog"><button type="submit" aria-label="Закрыть">×</button></form>
+      <dialog id="tarot-lightbox" class="tarot-lightbox" aria-label="Просмотр карты" data-en-label="Card Preview">
+        <form method="dialog"><button type="submit" aria-label="Закрыть" data-en-label="Close">×</button></form>
         <div id="tarot-detail"></div>
       </dialog>
     </main>

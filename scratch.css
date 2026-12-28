@@ -186,3 +186,12 @@ body[data-project="scratch-programming"] .project .scratch-hero { margin-inline:
     height: min(57px, 18cqw);
   }
 }
+
+.scratch-localized-copy {
+  max-width: 65ch;
+  line-height: 1.5;
+}
+.scratch-course .scratch-localized-copy,
+.scratch-glitchotron .scratch-localized-copy {
+  margin-inline: auto;
+}
